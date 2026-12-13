@@ -1,0 +1,21 @@
+{
+ "saved": "2026-12-13",
+ "notion": {
+  "url": "https://mcp.notion.com/mcp",
+  "status": 401,
+  "wwwAuthenticate": "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.notion.com/.well-known/oauth-protected-resource/mcp\", scope=\"default\"",
+  "contentType": ""
+ },
+ "context7": {
+  "url": "https://mcp.context7.com/mcp",
+  "status": 200,
+  "wwwAuthenticate": "",
+  "contentType": "text/event-stream"
+ },
+ "gone": {
+  "url": "https://mcp.notion.com/this-path-does-not-exist",
+  "status": 404,
+  "wwwAuthenticate": "",
+  "contentType": "text/plain; charset=UTF-8"
+ }
+}

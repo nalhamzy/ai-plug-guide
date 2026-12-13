@@ -1,0 +1,21 @@
+{
+ "info": {
+  "name": "mcp-server-fetch",
+  "version": "2026.12.11",
+  "summary": "A Model Context Protocol server providing tools to fetch and convert web content for usage by LLMs"
+ },
+ "releases": {
+  "2026.12.11": [
+   {
+    "filename": "mcp_server_fetch-2026.12.11-py3-none-any.whl",
+    "upload_time": "2026-12-11T08:11:27",
+    "upload_time_iso_8601": "2026-12-11T08:11:27.645464Z"
+   },
+   {
+    "filename": "mcp_server_fetch-2026.12.11.tar.gz",
+    "upload_time": "2026-12-11T08:11:29",
+    "upload_time_iso_8601": "2026-12-11T08:11:29.333624Z"
+   }
+  ]
+ }
+}

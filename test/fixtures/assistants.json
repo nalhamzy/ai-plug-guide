@@ -1,0 +1,34 @@
+[
+  {
+    "id": "claude", "name": "Claude", "maker": "Anthropic",
+    "intro": "Test fixture, not real documentation. Claude is an assistant that can add connectors from a list or by address.",
+    "supports": { "hosted": true, "local": true, "note": "Fixture note.", "source": { "url": "https://help.assistant.example/claude", "read": "2026-12-01" } },
+    "methods": [{ "title": "Add a hosted connector by address", "type": "hosted", "steps": [{ "text": "Open Settings." }, { "text": "Paste the address.", "code": "https://example.invalid/mcp", "lang": "text" }], "source": { "url": "https://help.assistant.example/claude", "read": "2026-12-01" } }],
+    "facts": [{ "text": "Fixture fact with `code`.", "source": { "url": "https://help.assistant.example/claude", "read": "2026-12-01" } }],
+    "fixes": [{ "problem": "Fixture problem.", "fix": "Fixture fix.", "source": { "url": "https://help.assistant.example/claude", "read": "2026-12-01" } }]
+  },
+  {
+    "id": "claude-code", "name": "Claude Code", "maker": "Anthropic",
+    "intro": "Test fixture, not real documentation. Claude Code is a coding assistant that runs in a terminal.",
+    "supports": { "hosted": true, "local": true, "note": "Fixture note.", "source": { "url": "https://help.assistant.example/claude-code", "read": "2026-12-01" } },
+    "methods": [{ "title": "Add a server from the terminal", "type": "local", "steps": [{ "text": "Run the add command.", "code": "assistant add example", "lang": "bash" }], "source": { "url": "https://help.assistant.example/claude-code", "read": "2026-12-01" } }]
+  },
+  {
+    "id": "chatgpt", "name": "ChatGPT", "maker": "OpenAI",
+    "intro": "Test fixture, not real documentation. In this fixture ChatGPT adds connectors by address only.",
+    "supports": { "hosted": true, "local": false, "note": "Fixture note.", "source": { "url": "https://help.assistant.example/chatgpt", "read": "2026-12-01" } },
+    "methods": [{ "title": "Add a connector by address", "type": "hosted", "steps": [{ "text": "Open Settings." }], "source": { "url": "https://help.assistant.example/chatgpt", "read": "2026-12-01" } }]
+  },
+  {
+    "id": "cursor", "name": "Cursor", "maker": "Anysphere",
+    "intro": "Test fixture, not real documentation. Cursor is a code editor with an assistant built in.",
+    "supports": { "hosted": true, "local": true, "note": "Fixture note.", "source": { "url": "https://help.assistant.example/cursor", "read": "2026-12-01" } },
+    "methods": [{ "title": "Edit the config file", "type": "local", "steps": [{ "text": "Open the config file." }], "source": { "url": "https://help.assistant.example/cursor", "read": "2026-12-01" } }]
+  },
+  {
+    "id": "vscode", "name": "VS Code", "maker": "Microsoft",
+    "intro": "Test fixture, not real documentation. VS Code is a code editor that can add servers for its assistant.",
+    "supports": { "hosted": true, "local": true, "note": "Fixture note.", "source": { "url": "https://help.assistant.example/vscode", "read": "2026-12-01" } },
+    "methods": [{ "title": "Edit the config file", "type": "local", "steps": [{ "text": "Open the config file." }], "source": { "url": "https://help.assistant.example/vscode", "read": "2026-12-01" } }]
+  }
+]

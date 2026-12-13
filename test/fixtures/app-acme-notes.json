@@ -1,0 +1,92 @@
+{
+  "slug": "acme-notes",
+  "name": "Acme Notes",
+  "status": "ok",
+  "jobs": ["notes-docs"],
+  "about": "Acme Notes is a made-up note-taking app used only by this site's tests.",
+  "summary": "Once connected, your assistant can search your Acme notebooks, read pages and write new ones for you.",
+  "connectors": [
+    {
+      "id": "acme-notes-official",
+      "name": "Acme Notes MCP",
+      "kind": "official",
+      "maker": "Acme Inc.",
+      "type": "hosted",
+      "url": "https://mcp.acme.example/mcp",
+      "altUrls": [{ "url": "https://mcp.acme.example/sse", "note": "Older SSE address." }],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your Acme account in the browser and pick the workspace to share.",
+      "docs": "https://docs.acme.example/mcp",
+      "stage": "ga",
+      "cost": "Works on every Acme plan, including free.",
+      "source": { "url": "https://docs.acme.example/mcp", "read": "2026-12-01" }
+    },
+    {
+      "id": "acme-notes-local",
+      "name": "acme-notes-mcp-server",
+      "kind": "community",
+      "maker": "Jo Example",
+      "type": "package",
+      "package": { "registry": "npm", "name": "@jo/acme-notes-mcp" },
+      "repo": "https://github.com/jo-example/acme-notes-mcp",
+      "transport": "stdio",
+      "auth": "token",
+      "authNote": "Needs an integration token you create in Acme settings.",
+      "docs": "https://github.com/jo-example/acme-notes-mcp",
+      "stage": "unknown",
+      "source": { "url": "https://github.com/jo-example/acme-notes-mcp", "read": "2026-12-01" }
+    }
+  ],
+  "can": {
+    "items": ["Search across pages and databases", "Read a page", "Create a page", "Add a comment"],
+    "source": { "url": "https://docs.acme.example/mcp/tools", "read": "2026-12-01" }
+  },
+  "tools": {
+    "items": [{ "name": "search", "does": "Finds pages and databases by keyword." }, { "name": "create-page", "does": "Writes a new page." }],
+    "source": { "url": "https://docs.acme.example/mcp/tools", "read": "2026-12-01" }
+  },
+  "access": {
+    "items": ["You sign in with your own Acme account. The assistant can see and change what your account can.", "You choose which workspace to share during sign-in."],
+    "source": { "url": "https://docs.acme.example/mcp/permissions", "read": "2026-12-01" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "acme-notes-official",
+      "label": "vendor-docs",
+      "needs": "A paid Claude plan, the doc says.",
+      "steps": [
+        { "text": "Open Settings, then Connectors." },
+        { "text": "Choose Add custom connector and paste this address.", "code": "https://mcp.acme.example/mcp", "lang": "text" },
+        { "text": "Sign in to Acme when the browser window opens and choose the workspace." }
+      ],
+      "source": { "url": "https://docs.acme.example/mcp/claude", "read": "2026-12-01" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "acme-notes-official",
+      "label": "own-run",
+      "steps": [
+        { "text": "Open `.cursor/mcp.json` in your project and add this.", "code": "{\n  \"mcpServers\": {\n    \"acme\": { \"url\": \"https://mcp.acme.example/mcp\" }\n  }\n}", "lang": "json" },
+        { "text": "Restart Cursor and approve the sign-in." }
+      ],
+      "source": { "url": "https://docs.acme.example/mcp/cursor", "read": "2026-12-02" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The sign-in window never opens.",
+      "fix": "Remove the connector, add it again and allow pop-ups for the assistant.",
+      "source": { "url": "https://docs.acme.example/mcp/troubleshooting", "read": "2026-12-01" }
+    }
+  ],
+  "prompts": {
+    "items": ["Find my notes from last week's planning meeting and list the open tasks."],
+    "source": { "url": "https://docs.acme.example/mcp", "read": "2026-12-01" }
+  },
+  "limits": {
+    "items": ["180 requests a minute per user."],
+    "source": { "url": "https://docs.acme.example/mcp/limits", "read": "2026-12-01" }
+  }
+}
