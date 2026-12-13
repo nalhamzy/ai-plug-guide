@@ -1,0 +1,13 @@
+{
+  "name": "ai-plug-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test",
+    "validate": "node tools/validate.mjs",
+    "check": "node tools/check.mjs",
+    "links": "node tools/check-links.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
