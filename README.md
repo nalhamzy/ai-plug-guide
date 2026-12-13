@@ -8,8 +8,9 @@ access it asks for, and shows the result of a nightly check.
 Version 1: 84 pages. 68 app pages at `/connect/<app>/`, 5 assistant hubs, 5 job hubs at `/for/<job>/`,
 `/status/`, `/what-is-mcp/`, `/how-we-check/`, `/about/`, `/privacy/` and the home page.
 
-Status on 2026-12-13: built and tested on this PC. **Not published.** No GitHub remote, no Render site,
-no scheduled task, no Search Console property. Each of those needs the owner's yes.
+Status on 2026-12-13: **live** at https://ai-plug-guide.onrender.com (the owner said yes to publishing).
+Public repo https://github.com/nalhamzy/ai-plug-guide, Render static site, daily rebuild task on this PC.
+Search Console is the one step still open: it needs a Google sign-in.
 
 ## Build
 
@@ -103,22 +104,24 @@ History: a host like Render builds from a clean checkout, so each build reads th
 `/data/history.json` first, carries it forward and writes the new one. `data/history/` in the repo is
 the seed for the first build and the backup. A local build refreshes it.
 
-## Deploy (not done yet)
+## Deploy
 
-Planned, same as the studio's other sites:
+- Public GitHub repo `nalhamzy/ai-plug-guide`, branch `main`. A push deploys by itself.
+- Render static site `ai-plug-guide`, service id `srv-dcfc7a8473hc73a65km0`. Build command
+  `node --test && node src/build.mjs`, publish folder `dist`, `SITE_URL` and `NODE_VERSION=22` set
+  as environment variables. A failed test or a failed check stops the build, and Render keeps the
+  last good one.
+- Daily rebuild: Windows task "AI Plug Guide nightly rebuild", every day at 12:20 local time, runs
+  `ops\growth\ai-plug-guide\rebuild.ps1` in the studio repo. The script asks Render to deploy again
+  and the build runs the check. Log: `%LOCALAPPDATA%\ai-plug-guide-rebuild.log`.
+  **The task only runs while this PC is on.** A missed day is harmless: pages keep the last check with
+  its real date.
+- Search Console: not added yet. When it is, put the verification code in `GSC_TOKEN` on Render and
+  submit `/sitemap.xml`.
 
-- Public GitHub repo `nalhamzy/ai-plug-guide`.
-- Render static site. Build command `node src/build.mjs`, publish folder `dist`, `SITE_URL` set to the
-  site's address.
-- Nightly rebuild: `ops\growth\ai-plug-guide\rebuild.ps1` in the studio repo asks Render to deploy
-  again, and the build runs the check. `$ServiceId` in that script is empty until the Render site
-  exists. **The Windows task only runs while this PC is on.** A missed night is harmless: pages keep the
-  last check with its real date.
-
-Build minutes: the build takes about 35 seconds here (the check is almost all of it). On Render a
-build should bill about 1 minute, so one rebuild a night is about 30 minutes a month, plus about 1
-minute per push. Render's free plan gives 500 minutes a month, shared by all the studio's sites.
-Measure the real figure after the first week.
+Build minutes: the first Render deploy took 24 seconds from start to live (2026-12-13), which bills
+as 1 minute. One rebuild a day is about 30 minutes a month, plus 1 minute per push. Render's free
+plan gives 500 minutes a month, shared by all the studio's sites.
 
 ## Checking the content
 
