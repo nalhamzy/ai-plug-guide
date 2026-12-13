@@ -1,0 +1,177 @@
+{
+  "slug": "perplexity",
+  "name": "Perplexity",
+  "status": "ok",
+  "jobs": ["code-data", "notes-docs"],
+  "about": "Perplexity is an AI search engine that answers questions with live web results and source links.",
+  "summary": "Once connected, your assistant can search the web through Perplexity, fetch web pages as text, and ask Perplexity for quick answers, step-by-step reasoning or deep research with citations.",
+  "connectors": [
+    {
+      "id": "perplexity-hosted",
+      "name": "Perplexity MCP server (hosted)",
+      "kind": "official",
+      "maker": "Perplexity",
+      "type": "hosted",
+      "url": "https://api.perplexity.ai/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Add the server with no credentials and sign in to Perplexity in your browser, where you pick the API organization to bill. Or send a Perplexity API key as a bearer token instead.",
+      "docs": "https://docs.perplexity.ai/guides/mcp-server",
+      "stage": "unknown",
+      "cost": "Tool calls are billed at standard Perplexity API pricing, to the API key you use or the organization you pick at sign-in.",
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "id": "perplexity-local",
+      "name": "@perplexity-ai/mcp-server (runs on your computer)",
+      "kind": "official",
+      "maker": "Perplexity",
+      "type": "package",
+      "package": { "registry": "npm", "name": "@perplexity-ai/mcp-server" },
+      "repo": "https://github.com/perplexityai/modelcontextprotocol",
+      "transport": "stdio",
+      "auth": "api-key",
+      "authNote": "Needs a Perplexity API key in the `PERPLEXITY_API_KEY` environment variable. The docs suggest it for assistants that only support stdio, or when you need to pin a version.",
+      "docs": "https://docs.perplexity.ai/guides/mcp-server",
+      "stage": "unknown",
+      "cost": "Tool calls are billed at standard Perplexity API pricing to your API key.",
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search the web and get ranked results with titles, links and snippets",
+      "Fetch a web page by its URL as Markdown",
+      "Ask a quick question that is answered with a live web search",
+      "Run deep research that returns a detailed report with citations",
+      "Work through a problem step by step with a reasoning model"
+    ],
+    "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "perplexity_search", "does": "Direct web search that returns ranked results with titles, URLs, snippets and metadata." },
+      { "name": "perplexity_context", "does": "Fetches web pages by URL as Markdown, with optional highlights and metadata." },
+      { "name": "perplexity_ask", "does": "General conversational AI with real-time search, for quick questions." },
+      { "name": "perplexity_research", "does": "Deep research with citations, for detailed reports and analysis." },
+      { "name": "perplexity_reason", "does": "Reasoning and problem-solving, for step-by-step logic and decisions." }
+    ],
+    "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "The hosted server signs you in with OAuth in the browser, or takes a Perplexity API key as a bearer token.",
+      "To sign in with OAuth you must be an admin of a Perplexity API organization that can pay.",
+      "The connection can make API calls. It cannot create keys, view balances or manage the organization.",
+      "Every tool call costs money at Perplexity API prices. `perplexity_context` calls are billed at Context API pricing.",
+      "The local server reads your API key from the `PERPLEXITY_API_KEY` environment variable."
+    ],
+    "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "perplexity-hosted",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop. On Team or Enterprise plans an admin adds the connector under Organization settings > Connectors.",
+      "steps": [
+        { "text": "Open **Customize > Connectors**. Select **+ Add**, then **Add custom connector**." },
+        { "text": "Enter `Perplexity` as the name and this as the URL. Select **Continue**.", "code": "https://api.perplexity.ai/mcp", "lang": "text" },
+        { "text": "Look over the authentication settings that were detected and select **Continue** again." },
+        { "text": "Set **Authentication** to **Sign in now** and select **Add**. Then finish the Perplexity authorization in your browser." }
+      ],
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "perplexity-hosted",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Run this command.", "code": "claude mcp add --transport http perplexity https://api.perplexity.ai/mcp", "lang": "bash" },
+        { "text": "Run `/mcp` inside Claude Code and follow the sign-in prompt for `perplexity`." },
+        { "text": "To use an API key instead of signing in, add this to the end of the command.", "code": "--header \"Authorization: Bearer YOUR_API_KEY\"", "lang": "bash" }
+      ],
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "perplexity-hosted",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Add the server to `~/.cursor/mcp.json` on macOS or Linux, or `%USERPROFILE%\\.cursor\\mcp.json` on Windows.", "code": "{\n  \"mcpServers\": {\n    \"perplexity\": {\n      \"url\": \"https://api.perplexity.ai/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Open Cursor's MCP settings and connect `perplexity` to sign in." }
+      ],
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "perplexity-hosted",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Select the Copilot harness in a chat session. Run **Chat: Open Customizations** and select **MCP Servers**." },
+        { "text": "Select **Add Server**, enter this URL and choose **Global > Copilot Global**.", "code": "https://api.perplexity.ai/mcp", "lang": "text" },
+        { "text": "Or edit `$COPILOT_HOME/mcp-config.json` yourself (by default `~/.copilot/mcp-config.json`) and add this.", "code": "{\n  \"mcpServers\": {\n    \"perplexity\": {\n      \"type\": \"http\",\n      \"url\": \"https://api.perplexity.ai/mcp\",\n      \"tools\": [\"*\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "Finish the authorization in your browser when asked, or select **Authenticate** in the session's server actions." }
+      ],
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "perplexity-local",
+      "label": "vendor-docs",
+      "needs": "Node.js 18.17 or later and a Perplexity API key set as `PERPLEXITY_API_KEY` in your shell.",
+      "steps": [
+        { "text": "Run this command.", "code": "claude mcp add perplexity --env 'PERPLEXITY_API_KEY=${PERPLEXITY_API_KEY}' -- npx -y @perplexity-ai/mcp-server", "lang": "bash" },
+        { "text": "Or add this to `.mcp.json` in your project root instead.", "code": "{\n  \"mcpServers\": {\n    \"perplexity\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@perplexity-ai/mcp-server\"],\n      \"env\": {\n        \"PERPLEXITY_API_KEY\": \"${PERPLEXITY_API_KEY}\"\n      }\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "perplexity-local",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop, Node.js 18.17 or later and a Perplexity API key.",
+      "steps": [
+        { "text": "Open the Claude Desktop config file. On macOS it is `~/Library/Application Support/Claude/claude_desktop_config.json`. On Windows it is `%APPDATA%\\Claude\\claude_desktop_config.json`." },
+        { "text": "Add this and put in your API key.", "code": "{\n  \"mcpServers\": {\n    \"perplexity\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@perplexity-ai/mcp-server\"],\n      \"env\": {\n        \"PERPLEXITY_API_KEY\": \"your_key_here\"\n      }\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The assistant never calls `perplexity_search`.",
+      "fix": "Check that `perplexity` is connected and turned on in your assistant. Finish the OAuth sign-in if it asks.",
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The local server does not start.",
+      "fix": "Check that Node.js and `npx` are on the PATH that your assistant sees.",
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The local server logs `Error: PERPLEXITY_API_KEY environment variable is required` and exits with code 1.",
+      "fix": "Set a non-empty API key and restart the assistant. In Claude Code, `claude mcp list` shows if the key is missing.",
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You set up both the hosted and the local server under the name `perplexity`.",
+      "fix": "Do not run both under the same name. Replace the existing entry instead.",
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "VS Code with Copilot rejects the config.",
+      "fix": "Copilot rejects `${input:...}` prompts in `.vscode/mcp.json`, the docs say.",
+      "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "limits": {
+    "items": [
+      "Your Perplexity API organization's rate limits apply.",
+      "The local server needs Node.js 18.17 or later.",
+      "On the local server, `perplexity_context` needs version 1.5.0 or later and the fast search type needs 1.3.0 or later. The hosted server already has both."
+    ],
+    "source": { "url": "https://docs.perplexity.ai/guides/mcp-server", "read": "2026-12-13" }
+  },
+  "notes": "Read docs.perplexity.ai/guides/mcp-server twice today (a search result also listed the same guide at docs.perplexity.ai/docs/getting-started/integrations/mcp-server.md, not opened) and github.com/perplexityai/modelcontextprotocol (repo home; says 'The official MCP server implementation for the Perplexity API Platform', MIT, 183 commits, not archived; latest commit date not shown and I did not open the commits page). No beta/GA label on the docs page, so stage is unknown. This connector is for the Perplexity API platform (pay per call), not the consumer Perplexity app or a Pro subscription: the page should make that plain. No ChatGPT steps on the docs page. The docs page would not be quoted word for word by the fetch tool, so step wording is from its close paraphrase: check the Claude Desktop labels (Customize > Connectors, + Add, Add custom connector, Continue, Sign in now, Add) and the VS Code labels (Chat: Open Customizations, MCP Servers, Add Server, Global > Copilot Global) by eye. The VS Code section uses a Copilot config file at $COPILOT_HOME/mcp-config.json with an `mcpServers` key, which is unusual for VS Code; that is what the page says. For Claude Desktop local setup the page has no own tab: it gives the config file paths and the standard mcpServers block under 'Other Clients'. Docs also cover Codex, Google Antigravity, Windsurf and the Anthropic API (skipped), a Cursor local config, a VS Code local config and a Claude Code plugin install (claude plugin marketplace add perplexityai/modelcontextprotocol). API keys are made at console.perplexity.ai/project/keys (not opened)."
+}

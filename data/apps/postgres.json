@@ -1,0 +1,211 @@
+{
+  "slug": "postgres",
+  "name": "Postgres",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Postgres (PostgreSQL) is an open-source database that many apps and companies store their data in.",
+  "summary": "Once connected, your assistant can list the schemas and tables in your Postgres database, run SQL, explain slow queries, suggest indexes and run health checks. The connectors here are community ones that run on your own computer.",
+  "connectors": [
+    {
+      "id": "postgres-mcp-pro",
+      "name": "Postgres MCP Pro",
+      "kind": "community",
+      "maker": "Crystal DBA",
+      "type": "package",
+      "package": { "registry": "pypi", "name": "postgres-mcp" },
+      "repo": "https://github.com/crystaldba/postgres-mcp",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "No sign-in. You give it a Postgres connection address (`DATABASE_URI`) with a database username and password. It reaches whatever that database user can reach.",
+      "docs": "https://github.com/crystaldba/postgres-mcp",
+      "stage": "unknown",
+      "stageNote": "Also published as the Docker image `crystaldba/postgres-mcp`. Besides stdio it can serve SSE and Streamable HTTP on `localhost:8000`; the README says those two have no sign-in of their own.",
+      "source": { "url": "https://github.com/crystaldba/postgres-mcp", "read": "2026-12-13" }
+    },
+    {
+      "id": "mcp-toolbox-postgres",
+      "name": "MCP Toolbox for Databases (Postgres)",
+      "kind": "community",
+      "maker": "Google",
+      "type": "package",
+      "package": { "registry": "other", "name": "toolbox (binary download from storage.googleapis.com/mcp-toolbox-for-databases)" },
+      "repo": "https://github.com/googleapis/mcp-toolbox",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "No sign-in. You put the database host, port, database name, username and password in the config as `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DATABASE`, `POSTGRES_USER` and `POSTGRES_PASSWORD`.",
+      "docs": "https://mcp-toolbox.dev/documentation/connect-to/ides/postgres_mcp/",
+      "stage": "unknown",
+      "stageNote": "Needs Toolbox V0.6.0 or later. The page says prebuilt tools are pre-1.0, so the tools can change between versions.",
+      "source": { "url": "https://mcp-toolbox.dev/documentation/connect-to/ides/postgres_mcp/", "read": "2026-12-13" }
+    },
+    {
+      "id": "postgres-reference-archived",
+      "name": "PostgreSQL reference server (@modelcontextprotocol/server-postgres)",
+      "kind": "community",
+      "maker": "Model Context Protocol project",
+      "type": "package",
+      "package": { "registry": "npm", "name": "@modelcontextprotocol/server-postgres" },
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "Takes a Postgres connection address. Read-only: it runs every query inside a READ ONLY transaction.",
+      "docs": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres",
+      "stage": "deprecated",
+      "stageNote": "Archived. Its repository was archived by the owner on May 29, 2025 and is now read-only. Many older guides still point to it.",
+      "source": { "url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List the schemas in your Postgres database",
+      "List tables, views, sequences and extensions in a schema",
+      "Show a table's columns, constraints and indexes",
+      "Run SQL statements (read-only when you start it in restricted mode)",
+      "Show how Postgres will run a query, and test it with indexes that do not exist yet",
+      "Find the slowest queries",
+      "Recommend indexes for your workload or for up to 10 chosen queries",
+      "Run health checks on indexes, connections, vacuum, sequences and more"
+    ],
+    "source": { "url": "https://github.com/crystaldba/postgres-mcp", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "list_schemas", "does": "Lists all database schemas in the PostgreSQL instance." },
+      { "name": "list_objects", "does": "Lists tables, views, sequences and extensions in a schema." },
+      { "name": "get_object_details", "does": "Gives details on one object, such as a table's columns, constraints and indexes." },
+      { "name": "execute_sql", "does": "Runs SQL statements, read-only when connected in restricted mode." },
+      { "name": "explain_query", "does": "Gets the execution plan for a SQL query. Can simulate indexes that do not exist yet." },
+      { "name": "get_top_queries", "does": "Reports the slowest SQL queries by total execution time, using `pg_stat_statements` data." },
+      { "name": "analyze_workload_indexes", "does": "Finds the heaviest queries in the workload and recommends indexes for them." },
+      { "name": "analyze_query_indexes", "does": "Recommends indexes for a list of up to 10 SQL queries." },
+      { "name": "analyze_db_health", "does": "Runs health checks: buffer cache hit rates, connections, constraints, indexes, sequence limits and vacuum." }
+    ],
+    "source": { "url": "https://github.com/crystaldba/postgres-mcp", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Postgres MCP Pro runs on your own computer and connects with the database address, username and password you put in `DATABASE_URI`.",
+      "It has two access modes. Unrestricted mode gives full read and write access to data and schema. Restricted mode limits it to read-only transactions and caps how long a query may run.",
+      "The README says unrestricted mode suits development and restricted mode suits production. The example configs use `--access-mode=unrestricted`; change it to `--access-mode=restricted` for read-only.",
+      "The README recommends a database user with only the rights the assistant needs.",
+      "If you run it over SSE or Streamable HTTP, there is no sign-in: any program that can reach the port can use every tool with your database user. The README says to keep the port on localhost."
+    ],
+    "source": { "url": "https://github.com/crystaldba/postgres-mcp", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "postgres-mcp-pro",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app, your database username and password, and Docker or Python 3.12 or higher.",
+      "steps": [
+        { "text": "If you use Docker, pull the image.", "code": "docker pull crystaldba/postgres-mcp", "lang": "bash" },
+        { "text": "Open the Claude Desktop config file. On macOS it is `~/Library/Application Support/Claude/claude_desktop_config.json`, on Windows `%APPDATA%/Claude/claude_desktop_config.json`. The `Settings` menu item in Claude Desktop also leads to it." },
+        { "text": "If you use Docker, add this to the `mcpServers` section.", "code": "{\n  \"mcpServers\": {\n    \"postgres\": {\n      \"command\": \"docker\",\n      \"args\": [\n        \"run\",\n        \"-i\",\n        \"--rm\",\n        \"-e\",\n        \"DATABASE_URI\",\n        \"crystaldba/postgres-mcp\",\n        \"--access-mode=unrestricted\"\n      ],\n      \"env\": {\n        \"DATABASE_URI\": \"postgresql://username:password@localhost:5432/dbname\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "If you use `uvx` instead of Docker, add this.", "code": "{\n  \"mcpServers\": {\n    \"postgres\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"postgres-mcp\",\n        \"--access-mode=unrestricted\"\n      ],\n      \"env\": {\n        \"DATABASE_URI\": \"postgresql://username:password@localhost:5432/dbname\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Replace `postgresql://...` with the connection address of your own database." },
+        { "text": "For read-only use, replace `--access-mode=unrestricted` with `--access-mode=restricted`." }
+      ],
+      "source": { "url": "https://github.com/crystaldba/postgres-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "postgres-mcp-pro",
+      "label": "vendor-docs",
+      "needs": "Docker, and your database username and password.",
+      "steps": [
+        { "text": "Start the server with the SSE transport. This example keeps the port on your own computer only.", "code": "docker run -p 127.0.0.1:8000:8000 \\\n  -e DATABASE_URI=postgresql://username:password@localhost:5432/dbname \\\n  crystaldba/postgres-mcp --access-mode=unrestricted --transport=sse", "lang": "bash" },
+        { "text": "In Cursor, go from the `Command Palette` to `Cursor Settings`, then open the `MCP` tab to reach the configuration file." },
+        { "text": "Put this in Cursor's `mcp.json`.", "code": "{\n    \"mcpServers\": {\n        \"postgres\": {\n            \"type\": \"sse\",\n            \"url\": \"http://localhost:8000/sse\"\n        }\n    }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/crystaldba/postgres-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "mcp-toolbox-postgres",
+      "label": "vendor-docs",
+      "needs": "Toolbox V0.6.0 or later, and a database username and password.",
+      "steps": [
+        { "text": "Download the Toolbox binary for your system. This is the Linux one; the page lists the macOS and Windows addresses too.", "code": "curl -O https://storage.googleapis.com/mcp-toolbox-for-databases/v1.20.0/linux/amd64/toolbox", "lang": "bash" },
+        { "text": "Make the binary executable, then check that it runs.", "code": "chmod +x toolbox\n./toolbox --version", "lang": "bash" },
+        { "text": "Install Claude Code." },
+        { "text": "Create a `.mcp.json` file in your project root if it does not exist." },
+        { "text": "Add this configuration, fill in the environment variables with your values, and save.", "code": "{\n  \"mcpServers\": {\n    \"postgres\": {\n      \"command\": \"./PATH/TO/toolbox\",\n      \"args\": [\"--prebuilt\",\"postgres\",\"--stdio\"],\n      \"env\": {\n        \"POSTGRES_HOST\": \"\",\n        \"POSTGRES_PORT\": \"\",\n        \"POSTGRES_DATABASE\": \"\",\n        \"POSTGRES_USER\": \"\",\n        \"POSTGRES_PASSWORD\": \"\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Restart Claude Code to apply the new configuration." }
+      ],
+      "source": { "url": "https://mcp-toolbox.dev/documentation/connect-to/ides/postgres_mcp/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "mcp-toolbox-postgres",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app, Toolbox V0.6.0 or later, and a database username and password.",
+      "steps": [
+        { "text": "Download the Toolbox binary for your system. This is the Linux one; the page lists the macOS and Windows addresses too.", "code": "curl -O https://storage.googleapis.com/mcp-toolbox-for-databases/v1.20.0/linux/amd64/toolbox", "lang": "bash" },
+        { "text": "Make the binary executable, then check that it runs.", "code": "chmod +x toolbox\n./toolbox --version", "lang": "bash" },
+        { "text": "Open Claude Desktop and go to Settings." },
+        { "text": "Under the Developer tab, choose Edit Config to open the configuration file." },
+        { "text": "Add this configuration, fill in the environment variables with your values, and save.", "code": "{\n  \"mcpServers\": {\n    \"postgres\": {\n      \"command\": \"./PATH/TO/toolbox\",\n      \"args\": [\"--prebuilt\",\"postgres\",\"--stdio\"],\n      \"env\": {\n        \"POSTGRES_HOST\": \"\",\n        \"POSTGRES_PORT\": \"\",\n        \"POSTGRES_DATABASE\": \"\",\n        \"POSTGRES_USER\": \"\",\n        \"POSTGRES_PASSWORD\": \"\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Restart Claude Desktop." },
+        { "text": "On the new chat screen you should see a hammer (MCP) icon with the new server available." }
+      ],
+      "source": { "url": "https://mcp-toolbox.dev/documentation/connect-to/ides/postgres_mcp/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "mcp-toolbox-postgres",
+      "label": "vendor-docs",
+      "needs": "Toolbox V0.6.0 or later, and a database username and password.",
+      "steps": [
+        { "text": "Download the Toolbox binary for your system. This is the Linux one; the page lists the macOS and Windows addresses too.", "code": "curl -O https://storage.googleapis.com/mcp-toolbox-for-databases/v1.20.0/linux/amd64/toolbox", "lang": "bash" },
+        { "text": "Make the binary executable, then check that it runs.", "code": "chmod +x toolbox\n./toolbox --version", "lang": "bash" },
+        { "text": "Create a `.cursor` directory in your project root if it does not exist." },
+        { "text": "Create a `.cursor/mcp.json` file if it does not exist and open it." },
+        { "text": "Add this configuration, fill in the environment variables with your values, and save.", "code": "{\n  \"mcpServers\": {\n    \"postgres\": {\n      \"command\": \"./PATH/TO/toolbox\",\n      \"args\": [\"--prebuilt\",\"postgres\",\"--stdio\"],\n      \"env\": {\n        \"POSTGRES_HOST\": \"\",\n        \"POSTGRES_PORT\": \"\",\n        \"POSTGRES_DATABASE\": \"\",\n        \"POSTGRES_USER\": \"\",\n        \"POSTGRES_PASSWORD\": \"\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "In Cursor, go to Settings > Cursor Settings > MCP. You should see a green active status once the server is connected." }
+      ],
+      "source": { "url": "https://mcp-toolbox.dev/documentation/connect-to/ides/postgres_mcp/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "mcp-toolbox-postgres",
+      "label": "vendor-docs",
+      "needs": "Toolbox V0.6.0 or later, and a database username and password.",
+      "steps": [
+        { "text": "Download the Toolbox binary for your system. This is the Linux one; the page lists the macOS and Windows addresses too.", "code": "curl -O https://storage.googleapis.com/mcp-toolbox-for-databases/v1.20.0/linux/amd64/toolbox", "lang": "bash" },
+        { "text": "Make the binary executable, then check that it runs.", "code": "chmod +x toolbox\n./toolbox --version", "lang": "bash" },
+        { "text": "Open VS Code and create a `.vscode` directory in your project root if it does not exist." },
+        { "text": "Create a `.vscode/mcp.json` file if it does not exist and open it." },
+        { "text": "Add this configuration, fill in the environment variables with your values, and save.", "code": "{\n  \"servers\": {\n    \"postgres\": {\n      \"command\": \"./PATH/TO/toolbox\",\n      \"args\": [\"--prebuilt\",\"postgres\",\"--stdio\"],\n      \"env\": {\n        \"POSTGRES_HOST\": \"\",\n        \"POSTGRES_PORT\": \"\",\n        \"POSTGRES_DATABASE\": \"\",\n        \"POSTGRES_USER\": \"\",\n        \"POSTGRES_PASSWORD\": \"\"\n      }\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://mcp-toolbox.dev/documentation/connect-to/ides/postgres_mcp/", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Postgres MCP Pro over SSE or Streamable HTTP: the assistant says the server is not reachable, or you get HTTP 421 with `Invalid Host header`.",
+      "fix": "By default the server only accepts requests addressed to `localhost`, `127.0.0.1` or `[::1]` with a port. Connect to `http://localhost:8000/sse`, or start the server with `--allowed-hosts` and the other name you use.",
+      "source": { "url": "https://github.com/crystaldba/postgres-mcp", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Postgres MCP Pro: index tuning and the slow-query report do not work.",
+      "fix": "These need the `pg_stat_statements` and `hypopg` extensions in your database. On a managed cloud database, run `CREATE EXTENSION IF NOT EXISTS pg_stat_statements;` and `CREATE EXTENSION IF NOT EXISTS hypopg;` with a role that is allowed to. On your own Postgres install, `pg_stat_statements` must also be listed in `shared_preload_libraries`.",
+      "source": { "url": "https://github.com/crystaldba/postgres-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Check the health of my database and identify any issues.",
+      "What are the slowest queries in my database? And how can I speed them up?",
+      "Analyze my database workload and suggest indexes to improve performance."
+    ],
+    "source": { "url": "https://github.com/crystaldba/postgres-mcp", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Postgres MCP Pro supports and tests Postgres 15 and later. Postgres 12 is tested on a best-effort basis.",
+      "`analyze_query_indexes` takes at most 10 queries at a time."
+    ],
+    "source": { "url": "https://github.com/crystaldba/postgres-mcp", "read": "2026-12-13" }
+  },
+  "notes": "Postgres has no company behind it, so every connector here is 'community'. 1) Reference server: github.com/modelcontextprotocol/servers README still lists PostgreSQL under 'Archived' and links to servers-archived; that repo's page says it was archived by the owner on May 29, 2025. I listed it as a third connector with stage 'deprecated' and no steps so the page can say so; the brief allows 2 community connectors, so remove it if a third is not wanted. 2) Postgres MCP Pro (crystaldba/postgres-mcp): 3.5k stars, latest commits dated Nov 30, 2026, not archived. Exact config blocks were copied from the raw README text. Its README gives full steps for Claude Desktop only; for Cursor it gives the menu path plus an explicit SSE `mcp.json` example, which is what the Cursor block uses. 3) MCP Toolbox for Databases (googleapis/mcp-toolbox, renamed from genai-toolbox, 17.2k stars, page last modified December 11, 2026 for release 1.20.0): made by Google, so community for Postgres. Its Postgres page names only two tools (list_tables, execute_sql) although the prebuilt-configs page lists about 24 postgres-* tools; `can` and `tools` describe Postgres MCP Pro only. The Toolbox download and chmod steps come from the page's 'Install MCP Toolbox' section and are repeated in each assistant block. Package registry 'other' is used for the Toolbox binary; the README also names `npx @toolbox-sdk/server` and `brew install mcp-toolbox` but the Postgres page does not use them. Not checked: pgEdge, Neon and other Postgres servers."
+}

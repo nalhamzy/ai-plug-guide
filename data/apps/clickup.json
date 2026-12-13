@@ -1,0 +1,176 @@
+{
+  "slug": "clickup",
+  "name": "ClickUp",
+  "status": "ok",
+  "jobs": ["notes-docs"],
+  "about": "ClickUp is a work app for tasks, lists, docs, chat and time tracking.",
+  "summary": "Once connected, your assistant can search your ClickUp Workspace, create and update tasks, add comments, read and write Docs, send Chat messages and track time, with the same permissions you have in ClickUp.",
+  "connectors": [
+    {
+      "id": "clickup-official",
+      "name": "ClickUp MCP Server",
+      "kind": "official",
+      "maker": "ClickUp",
+      "type": "hosted",
+      "url": "https://mcp.clickup.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your ClickUp account in the browser (OAuth 2.1). ClickUp says you cannot use your own API keys or access tokens.",
+      "docs": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server",
+      "stage": "unknown",
+      "stageNote": "The docs name no release stage. They say usage and rate limits may change.",
+      "cost": "Available on all ClickUp plans. The number of calls per day depends on your plan and on whether your Workspace has the Everything AI add-on. MCP does not use AI Super Credits.",
+      "source": { "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search the whole Workspace: tasks, Docs, dashboards, attachments, whiteboards, Chats and forms",
+      "Create a task in a List with a name, description, assignees, due date and priority",
+      "Update a task's name, description, status, assignees or due date",
+      "Read task comments and add a comment or a reply",
+      "Create a Doc, read its pages, and add or edit pages",
+      "Read messages in a Chat channel and send a message",
+      "Start and stop a timer, or log time on a task",
+      "Show the Workspace structure: Spaces, Folders and Lists",
+      "Create Lists and Folders",
+      "Create, find and update your personal reminders"
+    ],
+    "source": { "url": "https://developer.clickup.com/docs/mcp-tools", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "clickup_search", "does": "Searches for items across the ClickUp Workspace." },
+      { "name": "clickup_create_task", "does": "Creates a new task in a List. Needs a name and a List." },
+      { "name": "clickup_get_task", "does": "Gets the full details of one task by its task ID." },
+      { "name": "clickup_update_task", "does": "Changes fields on an existing task." },
+      { "name": "clickup_filter_tasks", "does": "Lists tasks by List, Folder, Space, status, assignee, tag, date or custom field." },
+      { "name": "clickup_delete_task", "does": "Sends a task and its subtasks to Trash. Needs Delete permission. Marked Sensitive in the docs." },
+      { "name": "clickup_create_comment", "does": "Adds a comment to a task, List or view, or replies to a comment. Marked Sensitive because it posts as you." },
+      { "name": "clickup_get_task_comments", "does": "Gets all comments from a task." },
+      { "name": "clickup_create_document", "does": "Creates a new Doc in the Workspace." },
+      { "name": "clickup_get_document_pages", "does": "Gets the content of one or more pages of a Doc." },
+      { "name": "clickup_update_document_page", "does": "Edits the content of a page in a Doc. Marked Sensitive in the docs." },
+      { "name": "clickup_send_chat_message", "does": "Sends a message to a Chat channel. Marked Sensitive because it posts as you." },
+      { "name": "clickup_add_time_entry", "does": "Adds a block of time to a task by hand." },
+      { "name": "clickup_get_workspace_hierarchy", "does": "Gets the structure of the Workspace: Spaces, Folders and Lists." },
+      { "name": "clickup_execute_operator", "does": "Runs extra operations such as creating or updating tasks in bulk. Marked Sensitive in the docs." }
+    ],
+    "source": { "url": "https://developer.clickup.com/docs/mcp-tools", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Every tool acts as the signed-in user, with that user's ClickUp permissions, the same as in the app. The server adds no access of its own.",
+      "The tools are a mix of Read and Write. The docs mark each tool as one or the other.",
+      "Some tools are marked Sensitive: they delete or overwrite data, post content as you, or move files. Examples are deleting a task, deleting a comment, merging tasks and sending a Chat message.",
+      "Every tool accepts an optional `workspace_id`. It is required if you belong to more than one Workspace.",
+      "In ChatGPT Team, Enterprise and Edu workspaces, only owners and admins can configure MCP servers."
+    ],
+    "source": { "url": "https://developer.clickup.com/docs/mcp-tools", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "clickup-official",
+      "label": "vendor-docs",
+      "needs": "Claude Pro, Team or Enterprise for the first three steps. On the Free plan, use the last step in the Claude desktop app.",
+      "steps": [
+        { "text": "In a browser or the desktop app, go to Settings in the sidebar." },
+        { "text": "Scroll to Connectors at the bottom and click Add." },
+        { "text": "Enter Name: ClickUp, and this Remote MCP Server URL.", "code": "https://mcp.clickup.com/mcp", "lang": "text" },
+        { "text": "On the Free plan of Claude instead: open the Claude desktop settings page, click the Developer section, click edit config, open `claude_desktop_config.json` in an editor, add this, and restart the Claude desktop app.", "code": "{\n  \"mcpServers\": {\n    \"clickup\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"mcp-remote\", \"https://mcp.clickup.com/mcp\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server-1", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "clickup-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Run this command.", "code": "claude mcp add --transport http clickup https://mcp.clickup.com/mcp", "lang": "bash" },
+        { "text": "Open a Claude Code session and run `/mcp` to go through the sign-in." }
+      ],
+      "source": { "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server-1", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "clickup-official",
+      "label": "vendor-docs",
+      "needs": "In ChatGPT Team, Enterprise and Edu workspaces, only owners and admins have permission to configure MCP servers.",
+      "steps": [
+        { "text": "In ChatGPT, go to Apps." },
+        { "text": "Search for ClickUp, or browse the Productivity category." },
+        { "text": "Select ClickUp, then click Connect." },
+        { "text": "Click Connect ClickUp." },
+        { "text": "Sign in to your ClickUp account and select the Workspace or Workspaces you want to use with ChatGPT." },
+        { "text": "Click Connect Workspace." },
+        { "text": "Click Start Chat to use ClickUp with ChatGPT." }
+      ],
+      "source": { "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server-1", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "clickup-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Install ClickUp from the Cursor marketplace page, or from Cursor's MCP directory page.", "code": "https://cursor.com/marketplace/clickup", "lang": "text" },
+        { "text": "Or set it up by hand: add this to your `mcp.json` file.", "code": "{\n  \"mcpServers\": {\n    \"clickup\": {\n      \"url\": \"https://mcp.clickup.com/mcp\"\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server-1", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "clickup-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Open a terminal and run this command.", "code": "code --add-mcp '{\"type\":\"http\",\"name\":\"clickup\",\"url\":\"https://mcp.clickup.com/mcp\"}'", "lang": "bash" },
+        { "text": "In VS Code, go to your extensions section. ClickUp MCP is at the bottom of the list of MCP servers." },
+        { "text": "Click the settings cogwheel on ClickUp MCP and click Start Server." },
+        { "text": "Follow the links to finish the sign-in." }
+      ],
+      "source": { "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server-1", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You want to sign in with your own API key or access token.",
+      "fix": "This is not possible. ClickUp's MCP server only supports OAuth sign-in.",
+      "source": { "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "A call fails with `RATE_LIMIT_EXCEEDED`.",
+      "fix": "You reached your plan's limit of MCP calls in a rolling 24 hours. The limit is per person across all your assistants. Wait until the 24 hours since your first request have passed. Trying again while limited does not extend the wait, and the limit cannot be reset.",
+      "source": { "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You want to change which ClickUp account or Workspaces ChatGPT uses, or remove the connection.",
+      "fix": "In ChatGPT, open Apps and find the ClickUp app. Click the settings cog icon, then the ellipsis icon, then Reconnect. Click Disconnect to remove the app.",
+      "source": { "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server-1", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Your assistant is not in ClickUp's list.",
+      "fix": "ClickUp says most other assistants can be set up with the command `npx` and the arguments `-y mcp-remote https://mcp.clickup.com/mcp`, with no environment values.",
+      "source": { "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server-1", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Find all tasks related to the 'Q4 Marketing Launch'.",
+      "What's the latest update on the 'Develop new feature' task?",
+      "Log 2 hours of work on the 'Database optimization' task for yesterday.",
+      "Create a new List named 'Sprint 4 Planning' in the 'Product' Space."
+    ],
+    "source": { "url": "https://developer.clickup.com/docs/mcp-tools", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Without the Everything AI add-on, MCP calls per rolling 24 hours by plan: Free Forever 100, Core/Unlimited 300, Business 1,000, Business Plus 2,500, Enterprise 5,000, Enterprise Plus 25,000.",
+      "With the Everything AI add-on, the MCP limits are the same as the limits of ClickUp's public API for your plan.",
+      "The rolling 24-hour limit is per person, not per assistant. Calls from all your assistants count together.",
+      "Each tool call counts as 1. The rolling 24 hours start with your first request.",
+      "It is not possible to search connected apps (Connected Search) through ClickUp MCP."
+    ],
+    "source": { "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server", "read": "2026-12-13" }
+  },
+  "notes": "Pages read 2026-12-13 on developer.clickup.com/docs/ (as the .md version of each page): connect-an-ai-assistant-to-clickups-mcp-server (overview, rate limits, FAQ), connect-an-ai-assistant-to-clickups-mcp-server-1 (setup per assistant), mcp-tools. CONFLICT inside ClickUp's own docs: the overview FAQ says 'we haven't added any deletion tools', but the tools page lists Delete task (`clickup_delete_task`) and Delete Comment (`clickup_delete_comment`). The tools page is newer in detail, so the file follows the tools page and leaves the FAQ line out. An editor may want to re-check. The Claude steps end at entering the name and URL; the doc does not describe the sign-in click that follows. The Cursor manual step does not say where `mcp.json` lives. The VS Code command is given with single quotes as in the doc (a Unix shell form). Stage is 'unknown' because the docs name none. The help centre article help.clickup.com/hc/en-us/articles/33335772678423 and OpenAI's ClickUp connector help page were not opened. No community connector added because the official one exists."
+}

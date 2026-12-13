@@ -1,0 +1,239 @@
+{
+  "slug": "paypal",
+  "name": "PayPal",
+  "status": "ok",
+  "jobs": [
+    "online-stores"
+  ],
+  "about": "PayPal is a service for sending and receiving payments online.",
+  "summary": "Once connected, your assistant can work with your PayPal business tools: create and send invoices, look up orders and transactions, handle refunds and disputes, and manage products and subscription plans.",
+  "connectors": [
+    {
+      "id": "paypal-remote-mcp",
+      "name": "PayPal remote MCP server",
+      "kind": "official",
+      "maker": "PayPal",
+      "type": "hosted",
+      "url": "https://mcp.paypal.com/http",
+      "altUrls": [
+        {
+          "url": "https://mcp.paypal.com/sse",
+          "note": "The SSE address for production."
+        },
+        {
+          "url": "https://mcp.sandbox.paypal.com/http",
+          "note": "Sandbox, for testing with no real money."
+        },
+        {
+          "url": "https://mcp.sandbox.paypal.com/sse",
+          "note": "Sandbox, SSE address."
+        }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "The assistant opens the PayPal login page. You log in and authorize the client. PayPal's page also shows a setup that sends a bearer token made from your client ID and secret.",
+      "docs": "https://developer.paypal.com/ai-tools/mcp-server",
+      "stage": "unknown",
+      "source": {
+        "url": "https://developer.paypal.com/ai-tools/mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "paypal-local-mcp",
+      "name": "PayPal MCP server (local)",
+      "kind": "official",
+      "maker": "PayPal",
+      "type": "package",
+      "package": {
+        "registry": "npm",
+        "name": "@paypal/mcp"
+      },
+      "repo": "https://github.com/paypal/paypal-mcp-server",
+      "transport": "stdio",
+      "auth": "token",
+      "authNote": "Runs on your own computer. Needs a PayPal access token that you make from your app's client ID and client secret.",
+      "docs": "https://developer.paypal.com/ai-tools/mcp-server",
+      "stage": "unknown",
+      "source": {
+        "url": "https://developer.paypal.com/ai-tools/mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Create an invoice, send it and send a reminder",
+      "List invoices and show one invoice's details",
+      "Create an order and look up an order",
+      "Refund a captured payment and look up a refund",
+      "List open disputes, show one dispute and accept a claim",
+      "Add shipment tracking and look it up",
+      "Create, list and update catalog products",
+      "Create and manage subscription plans and subscriptions",
+      "List transactions"
+    ],
+    "source": {
+      "url": "https://github.com/paypal/paypal-mcp-server",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "create_invoice",
+        "does": "Creates an invoice."
+      },
+      {
+        "name": "list_invoices",
+        "does": "Lists invoices, with paging and filters."
+      },
+      {
+        "name": "send_invoice",
+        "does": "Sends an invoice to its recipients."
+      },
+      {
+        "name": "send_invoice_reminder",
+        "does": "Sends a reminder for an invoice."
+      },
+      {
+        "name": "cancel_sent_invoice",
+        "does": "Cancels a sent invoice."
+      },
+      {
+        "name": "create_order",
+        "does": "Creates an order."
+      },
+      {
+        "name": "get_order",
+        "does": "Gets the details of an order."
+      },
+      {
+        "name": "pay_order",
+        "does": "Pays an authorized order."
+      },
+      {
+        "name": "create_refund",
+        "does": "Refunds a captured payment."
+      },
+      {
+        "name": "list_disputes",
+        "does": "Summarizes open disputes."
+      },
+      {
+        "name": "accept_dispute_claim",
+        "does": "Accepts a dispute claim."
+      },
+      {
+        "name": "create_shipment_tracking",
+        "does": "Creates a shipment tracking record."
+      },
+      {
+        "name": "create_product",
+        "does": "Creates a catalog product."
+      },
+      {
+        "name": "create_subscription_plan",
+        "does": "Creates a subscription plan."
+      },
+      {
+        "name": "list_transactions",
+        "does": "Lists transactions, with paging and filters."
+      }
+    ],
+    "source": {
+      "url": "https://github.com/paypal/paypal-mcp-server",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "The local server needs an access token. You get the Client ID and Client Secret from Apps & Credentials in the PayPal Developer Dashboard and exchange them for a token.",
+      "Sandbox tokens last 3 to 8 hours. Production tokens last 8 hours. After that you need a new one.",
+      "`PAYPAL_ENVIRONMENT` is `SANDBOX` or `PRODUCTION`. It is sandbox unless you change it.",
+      "The tools read and write. Some move money, for example paying an order and refunding a payment.",
+      "The server runs with `--tools=all` in PayPal's example, which turns on every tool."
+    ],
+    "source": {
+      "url": "https://github.com/paypal/paypal-mcp-server",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "paypal-remote-mcp",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop, a PayPal account and Node.js (the setup runs `npx`).",
+      "steps": [
+        {
+          "text": "Open the configuration file of your MCP client in a text editor and replace the configuration with this one. PayPal says any MCP client works; for Claude Desktop its page names the file `~/Claude/claude_desktop_config.json`. This setup uses streamable HTTP and points at the sandbox, for testing.",
+          "code": "{\n  \"mcpServers\": {\n    \"paypal-mcp-server\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"mcp-remote\",\n        \"https://mcp.sandbox.paypal.com/http\"\n      ]\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "For a live site, replace the sandbox address with this one.",
+          "code": "https://mcp.paypal.com/http",
+          "lang": "text"
+        },
+        {
+          "text": "Save the file and restart your MCP client. It sends you to the PayPal login page."
+        },
+        {
+          "text": "Log into PayPal, then authorize the client to work with the MCP server."
+        },
+        {
+          "text": "Quit and reopen your MCP client, then ask it to do a supported task to test it."
+        }
+      ],
+      "source": {
+        "url": "https://developer.paypal.com/ai-tools/mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude",
+      "connector": "paypal-local-mcp",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop, Node.js v18 or later and a PayPal access token.",
+      "steps": [
+        {
+          "text": "Add this to `~/Claude/claude_desktop_config.json`.",
+          "code": "{\n   \"mcpServers\": {\n     \"paypal\": {\n       \"command\": \"npx\",\n       \"args\": [\n         \"-y\",\n         \"@paypal/mcp\",\n         \"--tools=all\"\n       ],\n       \"env\": {\n         \"PAYPAL_ACCESS_TOKEN\": \"YOUR_PAYPAL_ACCESS_TOKEN\",\n         \"PAYPAL_ENVIRONMENT\": \"SANDBOX\"\n       }\n     }\n   }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Replace `YOUR_PAYPAL_ACCESS_TOKEN` with your access token. Set `PAYPAL_ENVIRONMENT` to `SANDBOX` for testing or `PRODUCTION` for live use."
+        },
+        {
+          "text": "Quit and restart Claude Desktop. Then ask it to do a supported task, for example to list your PayPal invoices for the last month."
+        }
+      ],
+      "source": {
+        "url": "https://developer.paypal.com/ai-tools/mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Connecting to the remote server fails after setup.",
+      "fix": "Delete the files the integration added to `~/.mcp-auth` by running `rm -rf ~/.mcp-auth`, then connect again.",
+      "source": {
+        "url": "https://developer.paypal.com/ai-tools/mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "notes": "Pages read 2026-12-13 (WebFetch): developer.paypal.com/ai-tools/mcp-server (quickstart, 'last updated June 30, 2026') and github.com/paypal/paypal-mcp-server (README). GAPS: (1) The quickstart gives steps for Claude Desktop only; it names Cursor and Cline as other clients with no steps, and notes a known issue for Windows users of Cursor connecting remotely. No ChatGPT, Claude Code or VS Code steps exist on the pages read. (2) The config blocks were checked against the page's own markdown version (developer.paypal.com/ai-tools/mcp-server.md). The two example prompts are lightly reworded from sentences on the page (\"ask it to create an invoice for landscaping services...\"). The quickstart shows the remote config with /sse and with /http, and one variant with an 'Authorization: Bearer <auth_header>' header. (3) The tool list and token facts are from the GitHub README of the local server. The quickstart says the full catalog is at developer.paypal.com/ai-tools/agent-tools/ and covers local and remote; I did not open that page. (4) The GitHub repo paypal/paypal-mcp-server has 13 stars and its last push was 2025-10-28 (GitHub API), more than 12 months ago; the quickstart links to github.com/paypal/agent-toolkit for making an access token (that repo: 204 stars, last push 2026-09-01, README read today; it lists more tools than the paypal-mcp-server README, for example invoice search and recurring series). It is official, so I kept it, but the editor may want to drop the repo link. (5) No stage label, plan requirement or rate limit found. (6) I did not check whether Claude or ChatGPT list a ready-made PayPal connector on their own help pages, so no builtin entry. 2026-12-13 editor pass: page re-read step by step in a browser, steps match. Our nightly request got HTTP 404 from https://mcp.paypal.com/http and from the sandbox /http address, and 401 from /sse; the doc still gives /http for streamable HTTP. The page reports the answer as it was; we draw no conclusion.",
+  "prompts": {
+    "items": [
+      "Create an invoice for landscaping services for Green Lawns for $200 with a date of last Friday.",
+      "List my PayPal invoices for the last month."
+    ],
+    "source": {
+      "url": "https://developer.paypal.com/ai-tools/mcp-server",
+      "read": "2026-12-13"
+    }
+  }
+}

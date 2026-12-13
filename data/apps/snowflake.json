@@ -1,0 +1,238 @@
+{
+  "slug": "snowflake",
+  "name": "Snowflake",
+  "status": "ok",
+  "jobs": [
+    "code-data"
+  ],
+  "about": "Snowflake is a cloud data platform where companies store their data and query it with SQL.",
+  "summary": "Once connected, your assistant can use the tools your Snowflake admin has put on an MCP server in your account: asking a Cortex Agent, searching with Cortex Search, asking Cortex Analyst, or running SQL. Someone with admin rights has to create that server first.",
+  "connectors": [
+    {
+      "id": "snowflake-managed",
+      "name": "Snowflake-managed MCP server",
+      "kind": "official",
+      "maker": "Snowflake",
+      "type": "hosted",
+      "url": "https://{account_url}/api/v2/databases/{database}/schemas/{schema}/mcp-servers/{name}",
+      "perAccount": true,
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "There is no single shared address. Each MCP server lives in your own Snowflake account, so you fill in your account address, database, schema and server name. Sign-in is Snowflake OAuth by default, with a client ID and secret from an OAuth security integration that an admin creates. The server does not support dynamic client registration.",
+      "docs": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+      "stage": "unknown",
+      "stageNote": "The page does not label the feature as preview or generally available. It says the feature is not available in the People's Republic of China.",
+      "source": {
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Ask a Cortex Agent that your admin has set up a question about your business data",
+      "Search your content with a Cortex Search Service",
+      "Ask Cortex Analyst, which writes SQL from your question and returns the statement",
+      "Run SQL queries (read-only by default)",
+      "Call custom tools your admin built from functions and stored procedures",
+      "Use a Coding Agent tool, if the admin added one"
+    ],
+    "source": {
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "CORTEX_AGENT_RUN",
+        "does": "Tool type: runs a Cortex Agent."
+      },
+      {
+        "name": "CODING_AGENT",
+        "does": "Tool type: a Coding Agent tool, with no stored agent object."
+      },
+      {
+        "name": "CORTEX_SEARCH_SERVICE_QUERY",
+        "does": "Tool type: queries a Cortex Search Service."
+      },
+      {
+        "name": "CORTEX_ANALYST_MESSAGE",
+        "does": "Tool type: sends a question to Cortex Analyst."
+      },
+      {
+        "name": "SYSTEM_EXECUTE_SQL",
+        "does": "Tool type: runs SQL. Read-only unless the admin sets `read_only` to `false`."
+      },
+      {
+        "name": "GENERIC",
+        "does": "Tool type: calls a user-defined function or stored procedure."
+      }
+    ],
+    "source": {
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "Every request runs as a signed-in Snowflake user. By default the session uses that user's `DEFAULT_ROLE`.",
+      "The role needs USAGE on the MCP server to connect, list tools and call tools. Access to the server does not give access to its tools: each tool needs its own grant on the agent, search service, semantic view, function or procedure behind it.",
+      "A tool returns only what the calling role can read.",
+      "The SQL tool is read-only by default (`read_only` defaults to `true`). When an admin turns that off, the role can also insert, update or delete where it has those privileges.",
+      "Tool results leave Snowflake: the answer, any data in it, generated SQL and citations go to the assistant and on to its model provider.",
+      "Snowflake recommends OAuth as the sign-in method. A programmatic access token in an `Authorization: Bearer` header is the other option, for clients that cannot use OAuth.",
+      "If your account uses network policies, an admin must allow the outbound IP addresses of the assistant's provider."
+    ],
+    "source": {
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "snowflake-managed",
+      "label": "vendor-docs",
+      "needs": "An MCP server object and an OAuth security integration already created in your Snowflake account, and the client ID and secret from that integration. For Claude the integration's redirect URI is typically `https://claude.ai/api/mcp/auth_callback`.",
+      "steps": [
+        {
+          "text": "In Claude, open Settings → Connectors."
+        },
+        {
+          "text": "Click Add custom connector, or search for Snowflake in Browse connectors."
+        },
+        {
+          "text": "Give it a Name (for example, `Snowflake`) and enter the MCP Server URL. Fill in your own account address, database, schema and server name. Use hyphens, not underscores, in the account hostname.",
+          "code": "https://<account_url>/api/v2/databases/<database>/schemas/<schema>/mcp-servers/<name>",
+          "lang": "text"
+        },
+        {
+          "text": "Add the client ID and secret from the security integration."
+        },
+        {
+          "text": "Click Add. Claude opens a browser window. Sign in to Snowflake and approve the OAuth consent screen."
+        },
+        {
+          "text": "The Snowflake tools then show in the connector list and work in any Claude conversation."
+        }
+      ],
+      "source": {
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "snowflake-managed",
+      "label": "vendor-docs",
+      "needs": "An MCP server object and an OAuth security integration already created in your Snowflake account, and the client ID and secret from that integration. Set the integration's `OAUTH_REDIRECT_URI` to the redirect URI ChatGPT shows while you create the connector.",
+      "steps": [
+        {
+          "text": "In ChatGPT, open Settings → Connectors → Advanced, and enable Developer mode."
+        },
+        {
+          "text": "Go back to Settings → Connectors and click Create."
+        },
+        {
+          "text": "Fill in the form. Name: `Snowflake` or any label. MCP Server URL: your own server address in this form.",
+          "code": "https://<account_url>/api/v2/databases/<database>/schemas/<schema>/mcp-servers/<name>",
+          "lang": "text"
+        },
+        {
+          "text": "For Authentication, select OAuth. Fill in the client ID and secret from the security integration."
+        },
+        {
+          "text": "Click Create. ChatGPT opens a browser window. Sign in to Snowflake and approve the OAuth consent screen."
+        },
+        {
+          "text": "The Snowflake tools are then available in chats that have the connector enabled."
+        }
+      ],
+      "source": {
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "snowflake-managed",
+      "label": "vendor-docs",
+      "needs": "An MCP server object and an OAuth security integration already created in your Snowflake account, and the client ID and secret from that integration.",
+      "steps": [
+        {
+          "text": "Edit `~/.cursor/mcp.json` (all projects) or `<project>/.cursor/mcp.json` (one project) and add this entry under `mcpServers`. Put in your own server address.",
+          "code": "{\n  \"mcpServers\": {\n    \"snowflake\": {\n      \"url\": \"https://<account_url>/api/v2/databases/<database>/schemas/<schema>/mcp-servers/<name>\",\n      \"auth\": {\n        \"CLIENT_ID\": \"${env:MCP_CLIENT_ID}\",\n        \"CLIENT_SECRET\": \"${env:MCP_CLIENT_SECRET}\"\n      }\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Save the file. Open Cursor Settings → MCP, find the `snowflake` server and click Sign in."
+        },
+        {
+          "text": "Cursor opens a browser window. Finish the Snowflake sign-in there. The Snowflake tools then show in Cursor's tool list."
+        }
+      ],
+      "source": {
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "OAuth consent or the connection fails.",
+      "fix": "The redirect URI does not match. Set `OAUTH_REDIRECT_URI` on the security integration to the exact callback URI your assistant shows.",
+      "source": {
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The assistant reports a connection failure to do with the hostname.",
+      "fix": "The account hostname has underscores in it. Replace each underscore (`_`) with a hyphen (`-`) in the account hostname.",
+      "source": {
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Sign-in works but no tools are visible.",
+      "fix": "Your default role has no access to the MCP server. Ask an admin to grant `USAGE` on the MCP server to your default role.",
+      "source": {
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The session fails to start.",
+      "fix": "Your user has no default warehouse. Set `DEFAULT_WAREHOUSE` on the user and grant the default role `USAGE` on that warehouse.",
+      "source": {
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "A hosted assistant such as Claude or ChatGPT is blocked by a network policy. Snowflake may answer `error: invalid_client`.",
+      "fix": "Add the outbound IP addresses of the assistant's provider to your account network policy.",
+      "source": {
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "limits": {
+    "items": [
+      "Each MCP server holds at most 50 tools.",
+      "A tool call times out after 15 minutes. Long agent calls are moved to the background before that.",
+      "Replies from the SQL tool and from custom tools are cut off at 250 KB.",
+      "Agent calls through the MCP server count against Cortex Agents rate limits.",
+      "The server supports MCP tools only. It does not support resources, prompts, roots or sampling.",
+      "Not available in the People's Republic of China."
+    ],
+    "source": {
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "One page carries everything: docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp (opened with WebFetch; exact blocks copied from the same page's .md version). Points for the editor: 1) The hosted address is per account. The docs write it as https://<account_url>/api/v2/databases/{database}/schemas/{schema}/mcp-servers/{name}; the validator rejects angle brackets in connector.url, so I wrote {account_url} there. The steps keep the docs' own <...> form. 2) An admin must first run CREATE MCP SERVER and CREATE SECURITY INTEGRATION (SQL on the page); I summarised that in 'needs' and did not write the SQL as steps. 3) No steps on the page for Claude Code or VS Code (VS Code is only mentioned in redirect-URI notes), so none written. The page also says Snowflake can be found in Claude's 'Browse connectors' and in the Cursor marketplace as a plugin, without further steps. 4) Stage: the page has no preview/GA label today; a 2025-10-02 release note title seen in search results called it Preview, not opened. 5) The open-source Snowflake-Labs/mcp server: its GitHub page says the repo was archived by the owner on Nov 17, 2026 and the README says it is deprecated and points to the managed server, so it is not listed. 6) 'tools' lists tool TYPES, since the real tool names are whatever each admin defines."
+}

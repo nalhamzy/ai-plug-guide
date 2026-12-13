@@ -1,0 +1,237 @@
+{
+  "slug": "wordpress",
+  "name": "WordPress",
+  "status": "ok",
+  "jobs": ["online-stores", "marketing"],
+  "about": "WordPress is software for building websites and blogs. WordPress.com hosts sites for you, and you can also run WordPress on your own hosting.",
+  "summary": "Once connected, your assistant can read your site's posts, pages, comments and stats, and write drafts, edit pages and manage comments for you. WordPress.com has its own connector for sites it hosts. Sites on other hosting use the MCP Adapter plugin from the WordPress project.",
+  "connectors": [
+    {
+      "id": "wordpress-com-mcp",
+      "name": "WordPress.com MCP server",
+      "kind": "official",
+      "maker": "Automattic (WordPress.com)",
+      "type": "hosted",
+      "url": "https://public-api.wordpress.com/wpcom/v2/mcp/v1",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "For sites on WordPress.com, and for self-hosted sites connected through Jetpack. You log in to WordPress.com in the browser, choose Full access or Read only, and click Allow.",
+      "docs": "https://wordpress.com/support/model-context-protocol-mcp-settings/",
+      "stage": "unknown",
+      "cost": "Included on every WordPress.com site, including free sites. Self-hosted sites connected through Jetpack can use it without a Jetpack plan.",
+      "source": { "url": "https://wordpress.com/support/model-context-protocol-mcp-settings/", "read": "2026-12-13" }
+    },
+    {
+      "id": "wordpress-mcp-adapter",
+      "name": "MCP Adapter",
+      "kind": "official",
+      "maker": "WordPress (open source project)",
+      "type": "package",
+      "package": { "registry": "other", "name": "mcp-adapter (WordPress plugin)" },
+      "repo": "https://github.com/WordPress/mcp-adapter",
+      "transport": "http",
+      "auth": "other",
+      "authNote": "For WordPress sites on your own hosting. It is a plugin you install on the site. The assistant connects as a WordPress user with a username and an Application Password, and acts with that user's role.",
+      "docs": "https://github.com/WordPress/mcp-adapter/blob/trunk/docs/getting-started/site-owners.md",
+      "stage": "unknown",
+      "source": { "url": "https://github.com/WordPress/mcp-adapter/blob/trunk/docs/getting-started/site-owners.md", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Show your site's settings, traffic data, posts and comments",
+      "Write and save a draft post",
+      "Create a new page, or change a post's title, excerpt or status",
+      "Add categories and tags",
+      "Approve, reply to, mark as spam or delete comments",
+      "Update the alt text or caption of an image in your media library",
+      "Move a post back to draft, or put old drafts in the trash"
+    ],
+    "source": { "url": "https://wordpress.com/support/mcp/connect-claude/", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "wpcom-user-sites", "does": "Lists the sites you can work with." },
+      { "name": "wpcom-mcp-posts-list", "does": "Lists posts, with filters such as status, author, search or date." },
+      { "name": "wpcom-mcp-posts-create", "does": "Creates a post, as a draft unless a status is set." },
+      { "name": "wpcom-mcp-posts-update", "does": "Changes the fields you send. A publish status makes the post live." },
+      { "name": "wpcom-mcp-posts-delete", "does": "Moves a post to the trash." },
+      { "name": "wpcom-mcp-pages-create", "does": "Creates a page." },
+      { "name": "wpcom-mcp-media-list", "does": "Lists items in the media library." },
+      { "name": "wpcom-mcp-comments-list", "does": "Lists comments on the site." },
+      { "name": "wpcom-mcp-comments-update", "does": "Changes a comment." },
+      { "name": "wpcom-mcp-categories-create", "does": "Creates a category." },
+      { "name": "wpcom-site-settings", "does": "Gets the site title, tagline, address and other settings." },
+      { "name": "wpcom-jetpack-stats-overview", "does": "Gets views and visitors for today, the week and the month." },
+      { "name": "wpcom-plugin-list", "does": "Lists installed plugins with status and version." },
+      { "name": "wpcom-user-list", "does": "Lists a site's users." },
+      { "name": "wpcom-user-domains", "does": "Lists the domains on your sites." }
+    ],
+    "source": { "url": "https://developer.wordpress.com/docs/mcp/tools-reference/", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You log in to WordPress.com in the browser (OAuth 2.1) and choose an access level before you click Allow.",
+      "Full access turns on all Read and Write tools, except tools marked Turn on separately. Read only turns on the Read tools and turns off all Write tools.",
+      "The access level you pick changes the MCP tool settings for your whole WordPress.com account, so it also applies to any other AI agent you have connected.",
+      "Your role on each site still applies. Administrators have full access. Editors can manage content and comments but not settings or plugins.",
+      "You can turn single tools on or off, and leave single sites out, on the AI and MCP page in your WordPress.com account.",
+      "Depending on your settings, the agent may ask before a write or delete, or make the change without asking.",
+      "Changes are recorded in the site's Activity Log.",
+      "WordPress.com says its MCP server does not use MCP tool data to train AI models."
+    ],
+    "source": { "url": "https://wordpress.com/support/model-context-protocol-mcp-settings/", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "wordpress-com-mcp",
+      "label": "vendor-docs",
+      "needs": "A WordPress.com account. Works with the Claude Desktop app or Claude at claude.ai.",
+      "steps": [
+        { "text": "Open the WordPress connector in Claude and log in to your Claude account.", "code": "https://wp.me/claude", "lang": "text" },
+        { "text": "Click Connect. This opens the WordPress.com authorization page." },
+        { "text": "Under Access, select Full access or Read only. Keep existing access shows only if MCP access is already on and you have customized your tools." },
+        { "text": "Click Allow. If MCP access is off on your account, click Allow & turn on agent access instead." }
+      ],
+      "source": { "url": "https://wordpress.com/support/mcp/connect-claude/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "wordpress-com-mcp",
+      "label": "vendor-docs",
+      "needs": "A WordPress.com account and a ChatGPT account.",
+      "steps": [
+        { "text": "Open the WordPress plugin page and log in to your ChatGPT account.", "code": "https://wp.me/chatgpt", "lang": "text" },
+        { "text": "Click Install plugin. This opens the WordPress.com authorization page." },
+        { "text": "Under Access, choose Full access or Read only. Keep existing access shows only if MCP access is already on and you have customized your tools." },
+        { "text": "Click Allow. If MCP access is off, click Allow & turn on agent access instead." },
+        { "text": "In the ChatGPT prompt box, type `@WordPress` to start chatting with the plugin." }
+      ],
+      "source": { "url": "https://wordpress.com/support/mcp/connect-chatgpt/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "wordpress-com-mcp",
+      "label": "vendor-docs",
+      "needs": "A WordPress.com account.",
+      "steps": [
+        { "text": "Run this command.", "code": "claude mcp add --transport http wpcom-mcp https://public-api.wordpress.com/wpcom/v2/mcp/v1", "lang": "bash" },
+        { "text": "In Claude Code, run `/mcp` to authenticate `wpcom-mcp`. Your browser opens the WordPress.com authorization page." },
+        { "text": "Log in, choose an access level and click Allow." }
+      ],
+      "source": { "url": "https://developer.wordpress.com/docs/mcp/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "wordpress-com-mcp",
+      "label": "vendor-docs",
+      "needs": "A WordPress.com account.",
+      "steps": [
+        { "text": "In Cursor chat, run this command. Or click Add to Cursor on the WordPress page in the Cursor Marketplace.", "code": "/add-plugin wordpress-com", "lang": "text" },
+        { "text": "The sign-in page opens the first time you use it. Log in to WordPress.com, choose an access level and click Allow." }
+      ],
+      "source": { "url": "https://developer.wordpress.com/docs/mcp/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "wordpress-com-mcp",
+      "label": "vendor-docs",
+      "needs": "A WordPress.com account.",
+      "steps": [
+        { "text": "Go to the AI and MCP page in your WordPress.com account.", "code": "https://my.wordpress.com/me/preferences/mcp", "lang": "text" },
+        { "text": "Under Connect an AI tool to your sites, find the VS Code card and click Add server. This opens VS Code and installs the MCP server." },
+        { "text": "Follow the instructions, sign in to WordPress.com and approve." }
+      ],
+      "source": { "url": "https://wordpress.com/support/model-context-protocol-mcp-settings/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "wordpress-mcp-adapter",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop (not claude.ai on the web). WordPress 6.9 or newer with MCP Adapter installed and active, HTTPS on the site, and Node.js on your computer.",
+      "steps": [
+        { "text": "In wp-admin, go to Users > Profile, or edit the user the assistant will use." },
+        { "text": "Scroll to Application Passwords. Type a name you will recognize later and click Add New Application Password." },
+        { "text": "Copy the password that appears. WordPress shows it only once." },
+        { "text": "In Claude Desktop, open Settings > Developer > Edit Config and add this entry with your own site address, username and Application Password.", "code": "{\n  \"mcpServers\": {\n    \"my-wordpress-site\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@automattic/mcp-wordpress-remote@latest\"],\n      \"env\": {\n        \"WP_API_URL\": \"https://example.com/wp-json/mcp/mcp-adapter-default-server\",\n        \"WP_API_USERNAME\": \"your-username\",\n        \"WP_API_PASSWORD\": \"xxxx xxxx xxxx xxxx xxxx xxxx\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Save the file and restart the app." },
+        { "text": "Start a new chat and ask this to test the connection.", "code": "List the WordPress abilities you can use on my site.", "lang": "text" }
+      ],
+      "source": { "url": "https://github.com/WordPress/mcp-adapter/blob/trunk/docs/getting-started/site-owners.md", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "wordpress-mcp-adapter",
+      "label": "vendor-docs",
+      "needs": "WordPress 6.9 or newer with MCP Adapter installed and active, HTTPS on the site, and Node.js on your computer.",
+      "steps": [
+        { "text": "In wp-admin, go to Users > Profile, scroll to Application Passwords, type a name and click Add New Application Password. Copy the password. WordPress shows it only once." },
+        { "text": "Open `~/.cursor/mcp.json` and add this entry with your own site address, username and Application Password.", "code": "{\n  \"mcpServers\": {\n    \"my-wordpress-site\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@automattic/mcp-wordpress-remote@latest\"],\n      \"env\": {\n        \"WP_API_URL\": \"https://example.com/wp-json/mcp/mcp-adapter-default-server\",\n        \"WP_API_USERNAME\": \"your-username\",\n        \"WP_API_PASSWORD\": \"xxxx xxxx xxxx xxxx xxxx xxxx\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Save the file and restart the app." }
+      ],
+      "source": { "url": "https://github.com/WordPress/mcp-adapter/blob/trunk/docs/getting-started/site-owners.md", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "wordpress-mcp-adapter",
+      "label": "vendor-docs",
+      "needs": "WordPress 6.9 or newer with MCP Adapter installed and active, and HTTPS on the site.",
+      "steps": [
+        { "text": "In wp-admin, go to Users > Profile, scroll to Application Passwords, type a name and click Add New Application Password. Copy the password. WordPress shows it only once." },
+        { "text": "Join your username and the Application Password with a colon and encode them in base64 as one line. On macOS or Linux:", "code": "printf 'your-username:xxxx xxxx xxxx xxxx xxxx xxxx' | base64 | tr -d '\\n'", "lang": "bash" },
+        { "text": "Add the site to Claude Code with your own site address and the base64 text.", "code": "claude mcp add --transport http my-wordpress-site \\\n  https://example.com/wp-json/mcp/mcp-adapter-default-server \\\n  --header \"Authorization: Basic PASTE_THE_BASE64_HERE\"", "lang": "bash" }
+      ],
+      "source": { "url": "https://github.com/WordPress/mcp-adapter/blob/trunk/docs/getting-started/site-owners.md", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Claude stops responding to requests about your WordPress.com sites.",
+      "fix": "Click the tools icon in the Claude message bar, then click Retry Connection next to the WordPress connector. If it still fails, check that MCP access is on at my.wordpress.com/me/preferences/mcp.",
+      "source": { "url": "https://wordpress.com/support/mcp/connect-claude/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "ChatGPT stops responding about your WordPress.com sites.",
+      "fix": "Uninstall the WordPress plugin from your ChatGPT plugin settings, then connect it again with the same steps.",
+      "source": { "url": "https://wordpress.com/support/mcp/connect-chatgpt/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "WordPress.com tools are missing or fail after you changed settings.",
+      "fix": "Restart your AI client and start a new chat. If that does not help, disconnect and reconnect the connector. If tools still fail, turn the affected ability off in the site's AI tools settings, wait for it to save, and turn it on again.",
+      "source": { "url": "https://wordpress.com/support/model-context-protocol-mcp-settings/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "MCP Adapter on your own site answers 401 Unauthorized.",
+      "fix": "Use the login name or email of the user, not the display name. Check the Application Password was copied in full and has not been revoked. If both are right, ask your host to pass the `Authorization` header to PHP.",
+      "source": { "url": "https://github.com/WordPress/mcp-adapter/blob/trunk/docs/getting-started/site-owners.md", "read": "2026-12-13" }
+    },
+    {
+      "problem": "MCP Adapter connects, but the assistant finds nothing to do.",
+      "fix": "MCP Adapter only shows abilities that a plugin has marked as public. Install or activate a plugin that registers abilities for what you want to do.",
+      "source": { "url": "https://github.com/WordPress/mcp-adapter/blob/trunk/docs/getting-started/site-owners.md", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Which of my sites gets the most traffic?",
+      "Show me my latest posts.",
+      "Summarize recent comments on my blog.",
+      "Write and save a draft post about [topic] in my usual style.",
+      "Create a new page called 'About Me' with a short bio.",
+      "Approve the pending comments on my blog.",
+      "Update the alt text on my most recently uploaded image."
+    ],
+    "source": { "url": "https://wordpress.com/support/mcp/connect-claude/", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Deleted posts and pages stay in the trash for 30 days. Deleted media, categories and tags are gone for good.",
+      "Which tools work depends on your account's MCP settings, the site's plan and your role on the site.",
+      "Restoring a site from a backup needs a Business or Commerce plan.",
+      "AI clients keep a stored copy of the connection and the tool list, so restart the client after you change settings."
+    ],
+    "source": { "url": "https://wordpress.com/support/model-context-protocol-mcp-settings/", "read": "2026-12-13" }
+  },
+  "notes": "Pages read 2026-12-13 (WebFetch): wordpress.com/support/model-context-protocol-mcp-settings/, wordpress.com/support/mcp/connect-claude/, wordpress.com/support/mcp/connect-chatgpt/, developer.wordpress.com/docs/mcp/, developer.wordpress.com/docs/mcp/tools-reference/, github.com/WordPress/mcp-adapter (README), its docs/guides/cli-usage.md and docs/getting-started/site-owners.md (the last three also checked against the raw files; GitHub API: not archived, last push 2026-12-11, 1,966 stars). NOTES: (1) The Claude connector and ChatGPT plugin for WordPress.com are listed under the one hosted connector. The developer docs say the ChatGPT plugin uses its own endpoint and tool list, and the ChatGPT support page also gives steps to add the hosted URL as a custom MCP server (Settings > Plugins > Browse directory > Add > Add custom MCP server) to reach abilities from other plugins; I did not add that second ChatGPT block. (2) Tool names are for clients that get one tool per ability (Claude, Claude Code, ChatGPT custom connector). Other clients, Cursor and VS Code included by the doc's wording, get four tools: search, describe, execute, docs. The reference has roughly 300 abilities; the reader's count was approximate. (3) The VS Code steps rely on a button on a signed-in WordPress.com page that I could not see. The Claude Code command on the support page is behind a Copy command button; the command used here is from the developer docs. (4) To remove a client, the developer docs say to go to Security > Connected applications on WordPress.com. (5) MCP Adapter: the site owner guide says claude.ai and ChatGPT web apps cannot connect to it today because WordPress has no OAuth server. It names VS Code and Windsurf with Claude Desktop and Cursor under one JSON block but gives no VS Code file path, so I wrote no VS Code block. A local site with WP-CLI can skip the password (cli-usage.md). The package entry uses registry 'other' because it is a WordPress plugin, installed from WordPress.org per the guide. (6) Maker of MCP Adapter is the WordPress open-source project (github.com/WordPress), which I marked official. (7) No stage labels or rate limits found."
+}

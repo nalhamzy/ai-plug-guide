@@ -1,0 +1,192 @@
+{
+  "slug": "kubernetes",
+  "name": "Kubernetes",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Kubernetes is open source software that runs and manages containers across a group of servers called a cluster.",
+  "summary": "Once connected, your assistant can look at what runs in your cluster, read logs and events, and create, change or delete resources with the same rights your cluster login has.",
+  "connectors": [
+    {
+      "id": "kubernetes-mcp-server",
+      "name": "Kubernetes MCP Server (containers/kubernetes-mcp-server)",
+      "kind": "community",
+      "maker": "The containers organization on GitHub. Not made by the Kubernetes project.",
+      "type": "package",
+      "package": { "registry": "npm", "name": "kubernetes-mcp-server" },
+      "repo": "https://github.com/containers/kubernetes-mcp-server",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "No separate sign-in. It uses your current `.kube/config` (or the in-cluster configuration) and talks straight to the Kubernetes API. It can do what that login is allowed to do in the cluster.",
+      "docs": "https://github.com/containers/kubernetes-mcp-server",
+      "stage": "unknown",
+      "cost": "Open source under the Apache-2.0 license.",
+      "source": { "url": "https://github.com/containers/kubernetes-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "id": "mcp-server-kubernetes",
+      "name": "MCP Server Kubernetes (Flux159/mcp-server-kubernetes)",
+      "kind": "community",
+      "maker": "Flux159 (Paras Patel and Suyog Sonwalkar). Not made by the Kubernetes project.",
+      "type": "package",
+      "package": { "registry": "npm", "name": "mcp-server-kubernetes" },
+      "repo": "https://github.com/Flux159/mcp-server-kubernetes",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "No separate sign-in. It uses `kubectl` and your kubeconfig (by default `~/.kube/config`) and connects to your current kubectl context, with the rights of those credentials. Two optional modes limit it: one blocks destructive tools, one is read-only.",
+      "docs": "https://github.com/Flux159/mcp-server-kubernetes",
+      "stage": "unknown",
+      "cost": "Open source under the MIT license.",
+      "source": { "url": "https://github.com/Flux159/mcp-server-kubernetes", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List pods, read one pod's details and read its logs",
+      "Run a command inside a pod, start a pod from an image, or delete a pod",
+      "See resource use of pods and nodes",
+      "List, read, create or update, delete and scale any kind of resource",
+      "List events, namespaces and projects",
+      "View your kubeconfig and list its contexts, and pick which cluster a call goes to",
+      "Install, list and uninstall Helm releases (when the helm tool set is on)"
+    ],
+    "source": { "url": "https://github.com/containers/kubernetes-mcp-server", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "pods_list", "does": "Lists pods." },
+      { "name": "pods_get", "does": "Reads one pod." },
+      { "name": "pods_log", "does": "Reads a pod's logs." },
+      { "name": "pods_exec", "does": "Runs a command inside a pod." },
+      { "name": "pods_run", "does": "Starts a pod from an image." },
+      { "name": "pods_delete", "does": "Deletes a pod." },
+      { "name": "resources_list", "does": "Lists resources of any kind." },
+      { "name": "resources_get", "does": "Reads one resource." },
+      { "name": "resources_create_or_update", "does": "Creates or updates a resource from a manifest. The manifest is taken as the full wanted state (Server-Side Apply)." },
+      { "name": "resources_delete", "does": "Deletes a resource." },
+      { "name": "resources_scale", "does": "Scales a resource." },
+      { "name": "events_list", "does": "Lists cluster events." },
+      { "name": "namespaces_list", "does": "Lists namespaces." },
+      { "name": "configuration_view", "does": "Shows the kubeconfig in use." },
+      { "name": "helm_install", "does": "Installs a Helm release (helm tool set)." }
+    ],
+    "source": { "url": "https://github.com/containers/kubernetes-mcp-server", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "There is no separate sign-in. The server uses the kubeconfig on your computer, or the in-cluster configuration.",
+      "The README says the Kubernetes RBAC rights of that login are the access control to rely on.",
+      "The `config` and `core` tool sets are on by default. Others (helm, kubevirt, kiali, tekton and more) are switched on in a TOML config file.",
+      "`read_only = true` and `denied_resources` (for example to hide Secrets) are settings in that TOML file. The README calls them a best-effort guardrail.",
+      "It works with several clusters from your kubeconfig. A `context` argument picks the cluster for a call.",
+      "For production the README points to a setup guide that makes a dedicated ServiceAccount with read-only access."
+    ],
+    "source": { "url": "https://github.com/containers/kubernetes-mcp-server", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "kubernetes-mcp-server",
+      "label": "vendor-docs",
+      "needs": "Access to a Kubernetes cluster, and Node.js for `npx`. These steps are for Claude Desktop.",
+      "steps": [
+        { "text": "Add this to `claude_desktop_config.json`.", "code": "{\n  \"mcpServers\": {\n    \"kubernetes\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"kubernetes-mcp-server@latest\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/containers/kubernetes-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "kubernetes-mcp-server",
+      "label": "vendor-docs",
+      "needs": "The project's Getting Started with Kubernetes guide done first: it makes a ServiceAccount and the kubeconfig file `~/.kube/mcp-viewer.kubeconfig` that these steps use. Claude Code and `npx` installed.",
+      "steps": [
+        { "text": "Create the server's TOML config file with read-only turned on.", "code": "cat > \"$HOME/.config/kubernetes-mcp-server.toml\" <<'EOF'\nread_only = true\nEOF", "lang": "bash" },
+        { "text": "Add the server to Claude Code. `-s user` makes it available in all your projects.", "code": "claude mcp add-json kubernetes-mcp-server \\\n  '{\"command\":\"npx\",\"args\":[\"-y\",\"kubernetes-mcp-server@latest\",\"--config\",\"'\"${HOME}\"'/.config/kubernetes-mcp-server.toml\"],\"env\":{\"KUBECONFIG\":\"'${HOME}'/.kube/mcp-viewer.kubeconfig\"}}' \\\n  -s user", "lang": "bash" },
+        { "text": "Check the connection. The line for `kubernetes-mcp-server` should end in `Connected`.", "code": "claude mcp list", "lang": "bash" },
+        { "text": "Ask Claude something, for example: List all namespaces in my cluster." }
+      ],
+      "source": { "url": "https://github.com/containers/kubernetes-mcp-server/blob/main/docs/getting-started-claude-code.md", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "kubernetes-mcp-server",
+      "label": "vendor-docs",
+      "needs": "Access to a Kubernetes cluster, and Node.js for `npx`.",
+      "steps": [
+        { "text": "Use the install link in the README, or edit `mcp.json` and add this.", "code": "{\n  \"mcpServers\": {\n    \"kubernetes-mcp-server\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"kubernetes-mcp-server@latest\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/containers/kubernetes-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "kubernetes-mcp-server",
+      "label": "vendor-docs",
+      "needs": "Access to a Kubernetes cluster, and Node.js for `npx`.",
+      "steps": [
+        { "text": "Use the one-click install link in the README, or run this command.", "code": "code --add-mcp '{\"name\":\"kubernetes\",\"command\":\"npx\",\"args\":[\"kubernetes-mcp-server@latest\"]}'", "lang": "bash" }
+      ],
+      "source": { "url": "https://github.com/containers/kubernetes-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "mcp-server-kubernetes",
+      "label": "vendor-docs",
+      "needs": "`kubectl` installed and on your PATH, a valid kubeconfig, and a cluster kubectl can reach. Check with `kubectl get pods` first. Helm v3 only if you want Helm actions.",
+      "steps": [
+        { "text": "Run this command.", "code": "claude mcp add kubernetes -- npx mcp-server-kubernetes", "lang": "bash" }
+      ],
+      "source": { "url": "https://github.com/Flux159/mcp-server-kubernetes", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "mcp-server-kubernetes",
+      "label": "vendor-docs",
+      "needs": "`kubectl` installed and on your PATH, a valid kubeconfig, and a cluster kubectl can reach. These steps are for Claude Desktop.",
+      "steps": [
+        { "text": "Easiest: in Claude Desktop, go to **Settings → Extensions → Browse Extensions** and install `mcp-server-kubernetes`." },
+        { "text": "Or add this to the Claude Desktop config file.", "code": "{\n  \"mcpServers\": {\n    \"kubernetes\": {\n      \"command\": \"npx\",\n      \"args\": [\"mcp-server-kubernetes\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "To block the destructive tools (delete, uninstall, drain and so on) while still allowing create and update, use this config instead.", "code": "{\n  \"mcpServers\": {\n    \"kubernetes-non-destructive\": {\n      \"command\": \"npx\",\n      \"args\": [\"mcp-server-kubernetes\"],\n      \"env\": {\n        \"ALLOW_ONLY_NON_DESTRUCTIVE_TOOLS\": \"true\"\n      }\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/Flux159/mcp-server-kubernetes", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "mcp-server-kubernetes",
+      "label": "vendor-docs",
+      "needs": "`kubectl` installed and on your PATH, a valid kubeconfig, and a cluster kubectl can reach.",
+      "steps": [
+        { "text": "Add this to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project).", "code": "{\n  \"mcpServers\": {\n    \"kubernetes\": {\n      \"command\": \"npx\",\n      \"args\": [\"mcp-server-kubernetes\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/Flux159/mcp-server-kubernetes", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "mcp-server-kubernetes",
+      "label": "vendor-docs",
+      "needs": "`kubectl` installed and on your PATH, a valid kubeconfig, and a cluster kubectl can reach.",
+      "steps": [
+        { "text": "Use the one-click install button in the README, or add this to `.vscode/mcp.json` in your workspace. For all workspaces, run **MCP: Open User Configuration** and add it to your user `mcp.json`.", "code": "{\n  \"servers\": {\n    \"kubernetes\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"mcp-server-kubernetes\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/Flux159/mcp-server-kubernetes", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "MCP Server Kubernetes in Claude Desktop on macOS fails with `spawnSync kubectl ENOENT`.",
+      "fix": "Desktop apps often do not get your shell's PATH, so kubectl is not found. Set a PATH in the config's `env` block that includes the folder with kubectl (and helm, if you use it), for example `/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin`.",
+      "source": { "url": "https://github.com/Flux159/mcp-server-kubernetes", "read": "2026-12-13" }
+    },
+    {
+      "problem": "MCP Server Kubernetes cannot reach the cluster.",
+      "fix": "Run `kubectl get pods` in a terminal to check that your credentials and cluster access work.",
+      "source": { "url": "https://github.com/Flux159/mcp-server-kubernetes", "read": "2026-12-13" }
+    }
+  ],
+  "limits": {
+    "items": [
+      "MCP Server Kubernetes in non-destructive mode turns off `kubectl_delete`, `uninstall_helm_chart`, `cleanup`, `cleanup_pods`, `node_management`, `kubectl_generic` and `exec_in_pod`.",
+      "MCP Server Kubernetes in read-only mode (`ALLOW_ONLY_READONLY_TOOLS=true`) offers eight tools only: `kubectl_get`, `kubectl_describe`, `kubectl_logs`, `kubectl_context`, `kubectl_reconnect`, `explain_resource`, `list_api_resources` and `ping`."
+    ],
+    "source": { "url": "https://github.com/Flux159/mcp-server-kubernetes", "read": "2026-12-13" }
+  },
+  "notes": "No official connector found: two searches turned up no MCP server from the Kubernetes project itself (kubernetes.io / kubernetes-sigs). A kubernetes.io dev-list post announced 'mcp-lifecycle-operator v0.1.0' in April 2026; I did not open it and it does not look like a connector for assistants. Both connectors are therefore community. (1) containers/kubernetes-mcp-server: about 2.3k stars, last commit 2026-12-11, Apache-2.0, Go binary also shipped on npm and PyPI. README is 140K chars; I read the first 100K. Its README gives Claude Desktop, Cursor and VS Code configs; the Claude Code steps come from docs/getting-started-claude-code.md, which depends on a separate 'Getting Started with Kubernetes' guide (ServiceAccount + ~/.kube/mcp-viewer.kubeconfig) that I did NOT open. The README's Claude Desktop block does not say where the config file is. `can`, `tools` and `access` describe this connector. The fetch summary noted a tension: a search snippet said the default tool sets are read-only, while the README lists pods_delete, pods_exec and resources_delete in `core`; not resolved, so I did not claim read-only by default. (2) Flux159/mcp-server-kubernetes: about 1.6k stars, last commit 2026-12-07 (v4.2.5), MIT, wraps kubectl. Both fixes are from the Flux159 README; the containers README has no troubleshooting section. Its Claude Code guide notes that runtime flags such as --read-only are no longer accepted (settings go in the TOML file); I did not turn that into a fix. The `limits` block carries Flux159 mode facts because they are stated as hard limits in its README. Other community servers seen in search and not opened: kubectl-mcp-server, giantswarm/mcp-kubernetes, Azure/mcp-kubernetes, alexei-led/k8s-mcp-server."
+}

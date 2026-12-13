@@ -1,0 +1,189 @@
+{
+  "slug": "zapier",
+  "name": "Zapier",
+  "status": "ok",
+  "jobs": ["marketing", "sales-support"],
+  "about": "Zapier is an automation service that links more than 10,000 apps so one app can trigger actions in another.",
+  "summary": "Once connected, your assistant can run actions in the apps you have linked to Zapier, such as finding an email, adding a spreadsheet row or sending a Slack message. Each successful action counts against your Zapier plan's tasks.",
+  "connectors": [
+    {
+      "id": "zapier-mcp",
+      "name": "Zapier MCP",
+      "kind": "official",
+      "maker": "Zapier",
+      "type": "hosted",
+      "url": "https://mcp.zapier.com/api/v1/connect",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "For the listed assistants you add Zapier inside the assistant and sign in to Zapier when asked. Zapier links the assistant to your default server during sign-in and creates one if you have none. Assistants that are not on Zapier's list use a connection token that you create at mcp.zapier.com.",
+      "docs": "https://docs.zapier.com/mcp/get-started/quickstart",
+      "stage": "unknown",
+      "stageNote": "The docs pages read name no release stage.",
+      "cost": "Runs on your existing Zapier plan with no separate MCP billing. Until January 5, 2027 (12 pm ET) successful tool calls use no tasks. After that each successful tool call uses 1 task.",
+      "source": { "url": "https://docs.zapier.com/mcp/overview/how-connections-work", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search for apps and actions that Zapier can add",
+      "Turn an action on so the assistant can call it, or turn it off again",
+      "Run a read or search action, such as finding an email or looking up a contact",
+      "Run a write action, such as sending a message, creating a task or updating a record",
+      "List the app connections you have for an app and choose which one to use",
+      "Set up tools automatically from the apps already connected to your Zapier account",
+      "Save, load, update and delete reusable skills (stored workflow instructions)",
+      "Build Zaps through workflow tools"
+    ],
+    "source": { "url": "https://docs.zapier.com/mcp/overview/how-tools-work", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "inspect_zapier_actions", "does": "Lists your enabled actions with what you need to run them." },
+      { "name": "discover_zapier_actions", "does": "Searches for apps and actions available to add." },
+      { "name": "enable_zapier_action", "does": "Enables a specific action as a callable tool." },
+      { "name": "disable_zapier_action", "does": "Removes an action you no longer need." },
+      { "name": "auto_provision_mcp", "does": "Sets up tools automatically from your existing Zapier app connections." },
+      { "name": "execute_zapier_read_action", "does": "Runs a read or search action (find an email, look up a contact)." },
+      { "name": "execute_zapier_write_action", "does": "Runs a write action (send a message, create a task, update a record)." },
+      { "name": "list_zapier_connections", "does": "Lists the app connections available for an app." },
+      { "name": "manage_zapier_connections", "does": "Returns a URL to add a new connection, or sets an app's default connection." },
+      { "name": "get_configuration_url", "does": "Returns the URL to your Zapier MCP configuration page." },
+      { "name": "list_zapier_skills", "does": "Lists your saved Zapier skills." },
+      { "name": "get_zapier_skill", "does": "Retrieves a specific skill by name." },
+      { "name": "create_zapier_skill", "does": "Creates a new skill." },
+      { "name": "send_feedback", "does": "Sends feedback to Zapier." }
+    ],
+    "source": { "url": "https://docs.zapier.com/mcp/overview/how-tools-work", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "With OAuth you sign in to Zapier from inside the assistant. The assistant stores and refreshes the OAuth token. You can revoke the connection from the assistant or from mcp.zapier.com.",
+      "Every call runs through your existing Zapier app connections. Zapier holds the app credentials, so the assistant never handles another app's API key.",
+      "A connection links one assistant to one MCP server on your Zapier account. The server holds the actions the assistant can call.",
+      "A connection token (used for unlisted clients and your own code) is long-lived and tied to one server. Whoever holds it can run that server's tools and read the data they return.",
+      "If your organisation manages your assistant, an admin or owner may need to approve the Zapier connector first.",
+      "Only Streamable HTTP is supported. A client that can only use SSE cannot connect."
+    ],
+    "source": { "url": "https://docs.zapier.com/mcp/overview/how-connections-work", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "zapier-mcp",
+      "label": "vendor-docs",
+      "needs": "A Zapier account (you can create one during sign-in) and a Claude account on any plan, including Free. On Claude Team and Enterprise plans an Owner must enable Zapier in Organization settings first.",
+      "steps": [
+        { "text": "Paste this into Claude's message box. Claude searches its connectors and shows a Zapier card.", "code": "Connect to Zapier MCP for me. If I haven't already connected to Zapier, prompt me to install the connector. After the connector is installed, use the Zapier MCP list skills tool to find the onboarding skill then run it to set me up in a flash!", "lang": "text" },
+        { "text": "Click Connect on the Zapier card. Zapier's authorization screen opens." },
+        { "text": "Click the Copy prompt button, then click Continue. Continue stays disabled until you copy. Keep the copied text for the last step." },
+        { "text": "Review the access Claude is asking for. If you belong to more than one Zapier account, select the one to connect in the Account field. Click Allow." },
+        { "text": "You land back in Claude with Zapier connected. In Claude Desktop your browser asks first: click Open Claude." },
+        { "text": "Paste the prompt you copied as your next message. It runs Zapier's onboarding." }
+      ],
+      "source": { "url": "https://docs.zapier.com/mcp/get-started/connect/claude", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "zapier-mcp",
+      "label": "vendor-docs",
+      "needs": "A Zapier account and Claude Code installed. On Claude Team or Enterprise plans an Owner may need to approve new MCP servers.",
+      "steps": [
+        { "text": "Copy this prompt.", "code": "Install Zapier MCP for me globally.\n\nRun this command:\n  claude mcp add --transport http \"Zapier-MCP\" https://mcp.zapier.com/api/v1/connect\n\nThen give me step-by-step instructions for how to restart Claude Code. After restarting, use the list_zapier_skills tool to find the onboarding skill and follow it: tell me what Zapier MCP can do, then show me by putting a few of my apps to work together, live.", "lang": "text" },
+        { "text": "Open your terminal, run `claude` to start Claude Code and paste the prompt. Follow the instructions Claude Code gives you to restart it." },
+        { "text": "After Claude Code restarts, run `/mcp`, select Zapier-MCP, then select Authenticate. Zapier's authorization screen opens in your browser." },
+        { "text": "In your browser, sign in with your Zapier account. On the same page click the Copy prompt button, then click Continue." },
+        { "text": "Review the access Claude Code is asking for, then click Allow." },
+        { "text": "Go back to Claude Code in your terminal and paste the prompt you copied. It runs Zapier's onboarding." }
+      ],
+      "source": { "url": "https://docs.zapier.com/mcp/get-started/connect/claude-code", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "zapier-mcp",
+      "label": "vendor-docs",
+      "needs": "A Zapier account and a ChatGPT Plus or Pro plan to create your own plugin. These are the steps for setting it up yourself. If your Business, Enterprise or Edu workspace already has Zapier, the Zapier page has a shorter route.",
+      "steps": [
+        { "text": "In ChatGPT, click Plugins in the sidebar." },
+        { "text": "Click Add, then select Create custom MCP server." },
+        { "text": "In the Name field, enter `Zapier MCP`." },
+        { "text": "In the Connection field, paste this URL.", "code": "https://mcp.zapier.com/api/v1/connect", "lang": "text" },
+        { "text": "Leave Authentication set to OAuth." },
+        { "text": "Select the I understand and want to continue checkbox." },
+        { "text": "Click Create as a plugin." },
+        { "text": "Click Continue to Zapier MCP, then sign in to your Zapier account." }
+      ],
+      "source": { "url": "https://docs.zapier.com/mcp/get-started/connect/chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "zapier-mcp",
+      "label": "vendor-docs",
+      "needs": "A Zapier account and an up-to-date install. Zapier's page is titled \"Zapier MCP for Grok Build (Cursor)\" and uses the name Grok Build in its steps, so that name is kept here. These are the Marketplace steps, for when nobody has shared Zapier with your team.",
+      "steps": [
+        { "text": "Copy this prompt.", "code": "Set up Zapier MCP for me. Call list_zapier_skills to find the onboarding skill, load it with get_zapier_skill, and follow its instructions. If authentication is needed, help me through it, then retry.", "lang": "text" },
+        { "text": "Install the Zapier plugin from the Grok Build marketplace. Zapier's page links to `https://cursor.com/marketplace/zapier` for this." },
+        { "text": "Open a new Agent chat in Grok Build, paste the prompt and follow the instructions." },
+        { "text": "When asked, sign in with your Zapier account." }
+      ],
+      "source": { "url": "https://docs.zapier.com/mcp/get-started/connect/cursor", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "zapier-mcp",
+      "label": "vendor-docs",
+      "needs": "A Zapier account and VS Code with MCP support (GitHub Copilot in Agent mode).",
+      "steps": [
+        { "text": "In VS Code, open the command palette (`Cmd+Shift+P`) and run MCP: Open User Configuration." },
+        { "text": "Add this to your settings.", "code": "{\n  \"servers\": {\n    \"Zapier\": {\n      \"url\": \"https://mcp.zapier.com/api/v1/connect\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "When asked, sign in with your Zapier account." }
+      ],
+      "source": { "url": "https://docs.zapier.com/mcp/get-started/connect/vscode", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "In Claude Desktop the Zapier tools do not appear after you connect.",
+      "fix": "Close and reopen the app to force a sync.",
+      "source": { "url": "https://docs.zapier.com/mcp/get-started/connect/claude", "read": "2026-12-13" }
+    },
+    {
+      "problem": "In Claude Code on WSL (Windows Subsystem for Linux) the browser sign-in does not complete.",
+      "fix": "The browser sign-in may not reach Claude Code on WSL. Use a native Windows or macOS terminal.",
+      "source": { "url": "https://docs.zapier.com/mcp/get-started/connect/claude-code", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in fails again and again in Grok Build (Cursor).",
+      "fix": "Some versions have an RFC 9728 OAuth issue that stops sign-in from completing. Update to the latest version and try again.",
+      "source": { "url": "https://docs.zapier.com/mcp/get-started/connect/cursor", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The Zapier connector does not appear in your assistant.",
+      "fix": "When an organisation manages the assistant, an admin or owner often has to approve a connector before members can add it. Ask them to approve Zapier.",
+      "source": { "url": "https://docs.zapier.com/mcp/get-started/quickstart", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Your client was set up against an SSE address and cannot connect.",
+      "fix": "Zapier MCP supports Streamable HTTP only. Change the address to `https://mcp.zapier.com/api/v1/connect` and choose Streamable HTTP if the client offers a choice.",
+      "source": { "url": "https://docs.zapier.com/mcp/overview/how-connections-work", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Find my last email from [name] and summarize it.",
+      "What rows are in my [spreadsheet name] spreadsheet?",
+      "What meetings do I have tomorrow?"
+    ],
+    "source": { "url": "https://docs.zapier.com/mcp/get-started/quickstart", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "From November 23, 2026 until January 5, 2027 (12 pm ET) successful tool calls use 0 tasks. From then on each successful tool call uses 1 task.",
+      "Failed tool calls use no tasks. Calls to free By Zapier apps, such as Zapier Tables and Zapier Forms, use no tasks.",
+      "Actions with their own price, such as AI by Zapier, use that price, also during the free period.",
+      "A bulk or batch tool call is billed once, however many items it handles.",
+      "There is no limit on tool calls per session or tools per server. The only usage limit is your Zapier plan's task allowance."
+    ],
+    "source": { "url": "https://docs.zapier.com/mcp/overview/usage", "read": "2026-12-13" }
+  },
+  "notes": "Read 2026-12-13 as the .md versions of docs.zapier.com/mcp/get-started/quickstart (docs.zapier.com/mcp/get-started/clients.md redirects there), /get-started/connect/{claude,claude-code,chatgpt,cursor,vscode}, /overview/{how-tools-work,usage,how-connections-work}; source URLs are the HTML pages. CURSOR: Zapier's page at /connect/cursor is titled 'Zapier MCP for Grok Build (Cursor)' and says 'Grok Build' throughout, with the plugin link going to cursor.com/marketplace/zapier. I do not know from these pages whether Cursor has been renamed; I kept the vendor's wording and flagged it in `needs`. Editor should check and decide how to label it. The Cursor page also has a 'Team plugin' tab and the ChatGPT page a 'Your workspace has Zapier' tab; only the do-it-yourself tabs are written. VS Code page also has a one-click 'Add to VS Code' link (vscode:mcp/install deep link), not written as a step. Claude Code page mentions an official Zapier Claude Code plugin (`/plugin install zapier@claude-plugins-official`); not written as steps. The time-limited free period (ends 2027-01-05) appears in `cost` and `limits`; these will go stale in three weeks. `cost` facts are from /overview/usage, not the connector's source URL. The vendor pages contain text addressed to AI agents (routing guidance); treated as page content only. jobs: Zapier is general automation, I picked marketing + sales-support."
+}

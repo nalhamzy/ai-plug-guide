@@ -1,0 +1,125 @@
+{
+  "slug": "intercom",
+  "name": "Intercom",
+  "status": "ok",
+  "jobs": ["sales-support"],
+  "about": "Intercom is a customer service platform with a shared inbox, a Help Center and an AI agent called Fin.",
+  "summary": "Once connected, your assistant can search and read your Intercom conversations, contacts and companies, and read, create and update Help Center articles. It can also add internal notes and close, snooze, reopen or assign conversations.",
+  "connectors": [
+    {
+      "id": "intercom-mcp",
+      "name": "Intercom MCP server",
+      "kind": "official",
+      "maker": "Intercom",
+      "type": "hosted",
+      "url": "https://mcp.intercom.com/mcp",
+      "altUrls": [
+        { "url": "https://mcp.eu.intercom.com/mcp", "note": "For EU hosted workspaces. Your workspace is EU hosted if its address is app.eu.intercom.com." },
+        { "url": "https://mcp.intercom.com/sse", "note": "Older SSE address for US hosted workspaces. Intercom marks it as legacy and deprecated." },
+        { "url": "https://mcp.eu.intercom.com/sse", "note": "Older SSE address for EU hosted workspaces. Intercom marks it as legacy and deprecated." }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Intercom recommends OAuth: you approve the connection in your browser. A Bearer token (an Intercom API token) also works. The server is for US and EU hosted workspaces. AU hosted workspaces are not supported yet.",
+      "docs": "https://developers.intercom.com/docs/guides/mcp",
+      "stage": "unknown",
+      "source": { "url": "https://developers.intercom.com/docs/guides/mcp", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search conversations and contacts",
+      "Read a full conversation or ticket",
+      "Look up contacts and companies",
+      "List, search and read Help Center articles",
+      "Create and update Help Center articles, including translations",
+      "Add an internal note to a conversation (teammates only, nothing is sent to the customer)",
+      "Close, snooze, reopen or assign a conversation",
+      "List teammates and teams"
+    ],
+    "source": { "url": "https://developers.intercom.com/docs/guides/mcp", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "search", "does": "Finds conversations and contacts with a query language. You must say which of the two to search." },
+      { "name": "fetch", "does": "Gets the full details of a conversation, contact or company by its ID." },
+      { "name": "search_conversations", "does": "Searches conversations with filters such as source type, author, state and assignee." },
+      { "name": "get_conversation", "does": "Gets one conversation with all its parts. Also works for tickets." },
+      { "name": "search_contacts", "does": "Searches contacts by ID, name, email, phone, custom attributes or email domain." },
+      { "name": "get_contact", "does": "Gets one contact, with custom attributes, location data and activity timestamps." },
+      { "name": "list_companies", "does": "Lists companies, with optional filters." },
+      { "name": "get_company", "does": "Gets one company with its custom attributes, segments and tags." },
+      { "name": "search_articles", "does": "Searches Help Center articles." },
+      { "name": "get_article", "does": "Gets one article with its full HTML body. Can return a translation." },
+      { "name": "create_article", "does": "Creates a Help Center article. It is a draft unless you ask for published." },
+      { "name": "update_article", "does": "Updates an article or one of its translations." },
+      { "name": "add_internal_note", "does": "Adds a note that only teammates see. It cannot send a reply to the customer." },
+      { "name": "update_conversation", "does": "Closes, snoozes, reopens or assigns a conversation. Nothing is sent to the customer." },
+      { "name": "list_admins", "does": "Lists the workspace's teammates, to turn a name or email into an ID." }
+    ],
+    "source": { "url": "https://developers.intercom.com/docs/guides/mcp", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You connect with OAuth in the browser, or with a Bearer token from an Intercom app.",
+      "During OAuth you first see an Intercom MCP consent page. It names the application asking to connect, lists what it will be able to do, and shows its Client ID and the address it redirects to. Intercom says the application name is supplied by the application itself and is not verified by Intercom.",
+      "Permissions asked for: read and list users and companies, read conversations, write conversations, read and write articles, read audiences, read admins, and use Fin Operator.",
+      "Write conversations is used for internal notes and for closing, snoozing, reopening and assigning. The server cannot send replies that customers see.",
+      "Notes and articles are attributed to the teammate the connection acts as: the admin who authorized OAuth, or the teammate a Bearer token belongs to.",
+      "The Fin Operator tools work only with OAuth, in workspaces that have Fin Operator.",
+      "Requests to the EU address are processed within the EU."
+    ],
+    "source": { "url": "https://developers.intercom.com/docs/guides/mcp", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "intercom-mcp",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "If your workspace is US hosted (its address is `app.intercom.com`), use the Intercom connector in Claude's directory. Intercom says that connector connects to US hosted workspaces." },
+        { "text": "If your workspace is EU hosted (`app.eu.intercom.com`), go to Customize > Connectors > + Add > Add custom connector and use this address.", "code": "https://mcp.eu.intercom.com/mcp", "lang": "text" },
+        { "text": "On Claude Team or Enterprise, an org Owner adds it under Organization settings > Connectors." },
+        { "text": "Your browser shows the Intercom MCP consent page. Check that the Redirects to address belongs to the application you expect, then choose Allow. Cancel grants nothing." },
+        { "text": "Next, Intercom's authorization screen asks you to authorize access for Intercom MCP. After you authorize, you are returned to the application." }
+      ],
+      "source": { "url": "https://developers.intercom.com/docs/guides/mcp", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Allow shows \"Authorization could not be completed\".",
+      "fix": "The consent page expires after 15 minutes, and only one connection can be pending per browser. Start the connection again from your assistant.",
+      "source": { "url": "https://developers.intercom.com/docs/guides/mcp", "read": "2026-12-13" }
+    },
+    {
+      "problem": "After you choose Allow, Intercom shows \"We're having technical difficulties\".",
+      "fix": "You most likely used another region's address, for example the US address for an EU hosted workspace. Remove the connection and connect again with the address for your workspace's region.",
+      "source": { "url": "https://developers.intercom.com/docs/guides/mcp", "read": "2026-12-13" }
+    },
+    {
+      "problem": "An \"Invalid redirect URI\" error appears before the consent page.",
+      "fix": "Clear the saved sign-in for the Intercom server in your assistant and connect again, so it registers its current callback address.",
+      "source": { "url": "https://developers.intercom.com/docs/guides/mcp", "read": "2026-12-13" }
+    },
+    {
+      "problem": "A tool such as add_internal_note or list_audiences returns an error asking you to reconnect.",
+      "fix": "Your OAuth connection was made before the server had that permission. Disconnect and reconnect the Intercom MCP server to grant it.",
+      "source": { "url": "https://developers.intercom.com/docs/guides/mcp", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in problems when you connect through mcp-remote.",
+      "fix": "Stop the running mcp-remote processes with `pkill -f mcp-remote`, delete the saved sign-in with `rm -rf ~/.mcp-auth`, then connect again.",
+      "source": { "url": "https://developers.intercom.com/docs/guides/mcp", "read": "2026-12-13" }
+    }
+  ],
+  "limits": {
+    "items": [
+      "Intercom API rate limits apply. The doc gives no number.",
+      "Search results come in pages of up to 150 items. The default is 5.",
+      "AU hosted workspaces are not supported yet."
+    ],
+    "source": { "url": "https://developers.intercom.com/docs/guides/mcp", "read": "2026-12-13" }
+  },
+  "notes": "One source page: developers.intercom.com/docs/guides/mcp, read in full as its .md twin (curl, 200). The page gives a provider-specific instruction for Claude.ai only. For Claude Desktop, Claude Code, OpenAI, Cursor and VS Code it only links to each provider's own MCP docs, so no steps are written for them. It also gives two generic JSON templates (mcpServers with npx mcp-remote, one for OAuth and one for a Bearer token) that it calls generic templates, not tied to an assistant, so they are not used as steps. The Claude block mixes two cases the page describes (directory connector for US, custom connector for EU). The page says there are 19 tools plus five Fin Operator tools; 15 are listed here (left out: list_articles, list_audiences, list_teams, submit_mcp_feedback and the Fin Operator tools). No stage (beta or GA), plan or price is stated on the page. The marketing page intercom.com/integrations/connectors/intercom-mcp-server still says US-hosted only, which conflicts with the developer doc (US and EU); I followed the developer doc. I did not open Claude's own directory listing for Intercom."
+}

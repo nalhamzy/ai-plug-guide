@@ -1,0 +1,124 @@
+{
+  "id": "vscode",
+  "name": "VS Code",
+  "maker": "Microsoft",
+  "intro": "VS Code is Microsoft's code editor. Its built-in AI chat, GitHub Copilot, can use MCP servers as extra tools. You add a server from the Customizations screen, with a command, or by writing a small config file.",
+  "supports": {
+    "hosted": true,
+    "local": true,
+    "note": "VS Code can add a remote server by address (the option is named \"HTTP (HTTP or Server-Sent Events)\") and a local server started by a command (\"Command (stdio)\"). The page asks you to enable AI features, open a local project folder and select Copilot in the Session Target dropdown. It names no Copilot plan, and says access can depend on your organization's restrictions.",
+    "source": { "url": "https://code.visualstudio.com/docs/agent-customization/mcp-servers", "read": "2026-12-13" }
+  },
+  "methods": [
+    {
+      "title": "Add a remote server by URL",
+      "type": "hosted",
+      "needs": "AI features enabled in VS Code, a local project folder open, and Copilot selected in the Session Target dropdown.",
+      "steps": [
+        { "text": "With Copilot selected, run Chat: Open Customizations from the Command Palette and select MCP Servers. Then select Add Server (+) in the User group." },
+        { "text": "Choose HTTP (HTTP or Server-Sent Events) and enter the server's address. The docs' example is the Microsoft Learn server.", "code": "https://learn.microsoft.com/api/mcp", "lang": "text" },
+        { "text": "Enter a unique server ID, such as `microsoftLearn`." },
+        { "text": "Select Global, then Copilot Global. This keeps the server as a personal setting for all your workspaces." },
+        { "text": "Review any server trust requests before you accept them." },
+        { "text": "Ask Copilot for a task that needs the server, then expand the tool call in the conversation to confirm the server was used." }
+      ],
+      "source": { "url": "https://code.visualstudio.com/docs/agent-customization/mcp-servers", "read": "2026-12-13" }
+    },
+    {
+      "title": "Add a local server by command",
+      "type": "local",
+      "needs": "The same as above. The docs' example also needs Node.js 18 or newer with `npx`.",
+      "steps": [
+        { "text": "With Copilot selected, run Chat: Open Customizations and select MCP Servers. Then select Add Server (+) in the User group." },
+        { "text": "Choose Command (stdio) and enter the command that starts the server. The docs' example is the Playwright server.", "code": "npx -y @playwright/mcp@latest", "lang": "bash" },
+        { "text": "Enter a server ID. The docs use `playwright`." },
+        { "text": "Select Global, then Copilot Global." },
+        { "text": "Review any server trust requests before you accept them." },
+        { "text": "You can also start from the Command Palette: run MCP: Add Server." }
+      ],
+      "source": { "url": "https://code.visualstudio.com/docs/agent-customization/mcp-servers", "read": "2026-12-13" }
+    },
+    {
+      "title": "Find and install a server from the Customization Marketplace (Preview)",
+      "type": "directory",
+      "needs": "The docs mark the GitHub Feed as Experimental and say it may not be available under some organization policies.",
+      "steps": [
+        { "text": "Run Chat: Open Customizations from the Command Palette, then select Browse." },
+        { "text": "Select GitHub Feed from the source menu. Search by name, or type `@type:mcp` to list MCP servers." },
+        { "text": "Review the publisher, what the server can do and what setup it needs, then select Install when it is offered." },
+        { "text": "Finish the publisher's setup, then use the server's tools in chat." },
+        { "text": "Another way in: run MCP: Browse MCP Servers from the Command Palette." }
+      ],
+      "source": { "url": "https://code.visualstudio.com/docs/agent-customization/mcp-servers", "read": "2026-12-13" }
+    },
+    {
+      "title": "Write the config file by hand",
+      "type": "local",
+      "steps": [
+        { "text": "Pick the file. For a personal setup use `~/.copilot/mcp-config.json`. To share with teammates use `.mcp.json` at the root of the workspace." },
+        { "text": "A local server goes under `mcpServers` like this.", "code": "{\n  \"mcpServers\": {\n    \"playwright\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@playwright/mcp@latest\"],\n      \"tools\": [\"*\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "A remote server uses `type` `http` and a `url`.", "code": "{\n  \"mcpServers\": {\n    \"context7\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.context7.com/mcp\",\n      \"tools\": [\"*\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "`\"tools\": [\"*\"]` makes all of the server's tools available. List tool names instead to limit them. Do not put tokens or filled-in sign-in headers in a shared file." },
+        { "text": "Adding a server does not prove it works. Check it with a real tool call in chat." }
+      ],
+      "source": { "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration", "read": "2026-12-13" }
+    }
+  ],
+  "facts": [
+    {
+      "text": "Config files today: the personal Copilot file is `$COPILOT_HOME/mcp-config.json`, or `~/.copilot/mcp-config.json` when `COPILOT_HOME` is not set. The shared file is `.mcp.json` at the workspace root, offered in the guided setup when the `chat.mcp.workspaceRootConfig.enabled` setting is on. Both use the top-level key `mcpServers`.",
+      "source": { "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration", "read": "2026-12-13" }
+    },
+    {
+      "text": "The older files `.vscode/mcp.json` (workspace) and the profile `mcp.json` use the top-level key `servers`. They belong to the Local harness, and the docs say not to use them for new Copilot setups.",
+      "source": { "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration", "read": "2026-12-13" }
+    },
+    {
+      "text": "The docs say: \"The Local harness is deprecated and will be removed in February 2027.\" Move older setups to the Copilot harness before then.",
+      "source": { "url": "https://code.visualstudio.com/docs/agent-customization/mcp-servers", "read": "2026-12-13" }
+    },
+    {
+      "text": "Copilot Global is shared across your workspaces and other Copilot tools on the same machine, including Copilot CLI. It does not sync between machines.",
+      "source": { "url": "https://code.visualstudio.com/docs/agent-customization/mcp-servers", "read": "2026-12-13" }
+    },
+    {
+      "text": "Command Palette commands include MCP: Add Server, MCP: Browse MCP Servers, MCP: List Servers and MCP: Show Installed Servers. MCP: Open User Configuration opens the older profile `mcp.json`, not the Copilot file. MCP: Open Workspace Folder MCP Configuration opens `.vscode/mcp.json`, not `.mcp.json`.",
+      "source": { "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration", "read": "2026-12-13" }
+    },
+    {
+      "text": "Keys in config: the `.mcp.json` and `mcp-config.json` files read environment variables as `${NAME}` or `${NAME:-default}`. The `inputs` list that asks you for a key (`${input:id}`) works only in the older `.vscode/mcp.json` format.",
+      "source": { "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration", "read": "2026-12-13" }
+    },
+    {
+      "text": "Organizations can limit MCP. Admins can set `allowedMcpServers` and `deniedMcpServers` in Copilot enterprise-managed settings, GitHub organization and enterprise policies can restrict access to servers in a set registry, and setting `chat.mcp.access` to `none` turns MCP off.",
+      "source": { "url": "https://code.visualstudio.com/docs/enterprise/manage-ai-settings", "read": "2026-12-13" }
+    },
+    {
+      "text": "To pick which tools are on: in the Copilot harness open the Agent Customizations editor and go to the Tools tab. In the older Local harness select Configure Tools in the chat input. You can also type `#` in the chat input to name a tool.",
+      "source": { "url": "https://code.visualstudio.com/docs/agents/run/tools", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The server does not appear or cannot start.",
+      "fix": "Check where it was saved (its configuration scope), whether the program it needs is installed, and the server's output.",
+      "source": { "url": "https://code.visualstudio.com/docs/agent-customization/mcp-servers", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in or the connection fails.",
+      "fix": "Check the publisher's sign-in instructions and your organization's access restrictions.",
+      "source": { "url": "https://code.visualstudio.com/docs/agent-customization/mcp-servers", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The server runs, but none of its tools is called.",
+      "fix": "Check that its tools are available and how they are being called. After a change, repeat the request and look at the output.",
+      "source": { "url": "https://code.visualstudio.com/docs/agent-customization/mcp-servers", "read": "2026-12-13" }
+    },
+    {
+      "problem": "A request fails with \"Cannot have more than 128 tools per request\" (Local harness).",
+      "fix": "Deselect tools or MCP servers you do not need for that request.",
+      "source": { "url": "https://code.visualstudio.com/docs/agents/run/tools", "read": "2026-12-13" }
+    }
+  ],
+  "notes": "Read 2026-12-13 through WebFetch. The VS Code docs have been reorganised: the old URL /docs/copilot/customization/mcp-servers now serves the page at /docs/agent-customization/mcp-servers. The brief expected `.vscode/mcp.json` with a `servers` key; today's docs call that the deprecated Local harness format (removal February 2027) and point new setups at `~/.copilot/mcp-config.json` and a workspace-root `.mcp.json` with `mcpServers`. NOT FOUND: any statement of which Copilot plan (Free, Pro, Business, Enterprise) is needed, the exact name of the GitHub organization policy that gates MCP, the list of `chat.mcp.access` values other than `none`, an 'agent mode' requirement (the tools page only says its examples pick Agent in the agent picker), and an Extensions-view `@mcp` gallery (the pages describe the Customization Marketplace with `@type:mcp` and MCP: Browse MCP Servers instead). Pages were read as small-model summaries with short quotes; the JSON blocks were asked for character by character."
+}

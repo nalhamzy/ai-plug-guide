@@ -1,0 +1,263 @@
+{
+  "slug": "google-calendar",
+  "name": "Google Calendar",
+  "status": "ok",
+  "jobs": [
+    "notes-docs"
+  ],
+  "about": "Google Calendar is Google's calendar for events, meetings and invitations.",
+  "summary": "Once connected, your assistant can read your calendar, find free time, create and change events and answer invitations for you. Claude and ChatGPT each have a ready-made Google Calendar connector, and Google also runs its own Calendar MCP server.",
+  "connectors": [
+    {
+      "id": "google-calendar-claude-builtin",
+      "name": "Google Calendar connector in Claude",
+      "kind": "community",
+      "maker": "Anthropic",
+      "type": "builtin",
+      "assistant": "claude",
+      "auth": "oauth",
+      "authNote": "You sign in with your own Google account. Claude sees your calendars and the shared calendars you can open. It can create, update and delete events, and asks for your approval before each action unless you use Auto mode.",
+      "docs": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "stage": "ga",
+      "cost": "Available for all users on Claude and Claude Desktop. On Team and Enterprise plans an Owner or Primary Owner may need to enable it first.",
+      "source": {
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "google-calendar-chatgpt-builtin",
+      "name": "Google Calendar app in ChatGPT",
+      "kind": "community",
+      "maker": "OpenAI",
+      "type": "builtin",
+      "assistant": "chatgpt",
+      "auth": "oauth",
+      "authNote": "You connect your Google account. OpenAI's help page says the app asks for the calendar events scope and can create or update events. Its Google Meet actions (meeting records, recordings, transcripts) need a separate read-only Meet scope.",
+      "docs": "https://help.openai.com/en/articles/10408842-google-app-data-controls-faq",
+      "stage": "unknown",
+      "source": {
+        "url": "https://help.openai.com/en/articles/10408842-google-app-data-controls-faq",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "google-calendar-google-mcp",
+      "name": "Google Calendar MCP server",
+      "kind": "official",
+      "maker": "Google",
+      "type": "hosted",
+      "url": "https://calendarmcp.googleapis.com/mcp/v1",
+      "altUrls": [
+        {
+          "url": "https://calendarmcp.googleapis.com/mcp/v1self",
+          "note": "For assistants that cannot show approval forms. It has 8 of the 9 tools: it cannot delete events."
+        }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Google OAuth 2.0. You create your own OAuth client in a Google Cloud project and give its client ID and secret to the assistant. The server does not register clients by itself.",
+      "docs": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "stage": "ga",
+      "source": {
+        "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "List the calendars you own or follow",
+      "List events that match a date range or other limits",
+      "Search the events on your main calendar by meaning",
+      "Open one event and read its details",
+      "Suggest free time slots across several calendars",
+      "Create an event",
+      "Change an event",
+      "Answer an invitation",
+      "Delete an event"
+    ],
+    "source": {
+      "url": "https://developers.google.com/workspace/guides/mcp-server-tools",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "list_calendars",
+        "does": "Lists the calendars you own or subscribe to."
+      },
+      {
+        "name": "list_events",
+        "does": "Lists events that match the limits you give."
+      },
+      {
+        "name": "search_events",
+        "does": "Searches the events on your primary calendar by meaning."
+      },
+      {
+        "name": "get_event",
+        "does": "Gets a single event."
+      },
+      {
+        "name": "suggest_time",
+        "does": "Suggests free time slots across calendars."
+      },
+      {
+        "name": "create_event",
+        "does": "Creates an event on a calendar."
+      },
+      {
+        "name": "update_event",
+        "does": "Updates an event."
+      },
+      {
+        "name": "respond_to_event",
+        "does": "Answers an event invitation."
+      },
+      {
+        "name": "delete_event",
+        "does": "Deletes an event. Not on the `v1self` address."
+      }
+    ],
+    "source": {
+      "url": "https://developers.google.com/workspace/guides/mcp-server-tools",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "Google's Calendar MCP server uses Google OAuth 2.0 sign-in. The assistant acts within what your Google account is allowed to do.",
+      "It asks for four Calendar scopes: `calendar.calendarlist.readonly`, `calendar.events.freebusy`, `calendar.events.readonly` and `calendar.events`.",
+      "The server asks for your approval before sensitive actions. Google lists as known issues that you cannot view or withdraw saved approvals, and that approvals end after 90 days.",
+      "Workspace admins can control OAuth app access, user review rules, data loss prevention and audit logs. Admin rules win over a user's approvals.",
+      "You must create an OAuth client in a Google Cloud project with the setting `Use this client for an AI-powered agent` selected."
+    ],
+    "source": {
+      "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "google-calendar-claude-builtin",
+      "label": "vendor-docs",
+      "needs": "On Team and Enterprise plans, an Owner or Primary Owner may first need to enable the connector in Organization settings > Connectors.",
+      "steps": [
+        {
+          "text": "In a chat, click the plus sign (+) and hover over Connectors."
+        },
+        {
+          "text": "Switch on Google Calendar."
+        },
+        {
+          "text": "Sign in with your Google account when asked. You must do this before Claude can use your calendar."
+        },
+        {
+          "text": "Ask Claude about your schedule. It can view events, create, update and delete them, find a time that suits all attendees, answer invitations (accept, decline or tentative) and set up repeating meetings."
+        }
+      ],
+      "source": {
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude",
+      "connector": "google-calendar-google-mcp",
+      "label": "vendor-docs",
+      "needs": "A Claude Pro, Max, Team or Enterprise plan and a Google Cloud project, the doc says.",
+      "steps": [
+        {
+          "text": "For your own single account, open the Personal mode onboarding page in the Google Cloud console (the Quick setup link on Google's page). A Web application client is already picked."
+        },
+        {
+          "text": "Select a personal-mode project or create one."
+        },
+        {
+          "text": "Name the client and add this callback URI. Check that `Use this client for an AI-powered agent` is selected.",
+          "code": "https://claude.ai/api/mcp/auth_callback",
+          "lang": "text"
+        },
+        {
+          "text": "Accept the Google API Services User Data Policy and click Continue. The console turns on the APIs and MCP services and creates the client."
+        },
+        {
+          "text": "Copy the Client ID and Client Secret."
+        },
+        {
+          "text": "In Claude.ai or Claude Desktop, go to Settings > Connectors (or Admin settings > Connectors)."
+        },
+        {
+          "text": "Click Add custom connector."
+        },
+        {
+          "text": "Enter a Server name and this Remote MCP server URL.",
+          "code": "https://calendarmcp.googleapis.com/mcp/v1",
+          "lang": "text"
+        },
+        {
+          "text": "In Advanced settings, enter the OAuth client ID and OAuth client secret."
+        },
+        {
+          "text": "Click Add."
+        },
+        {
+          "text": "Setting it up for several people? Google's page has a longer path in place of the first five steps: enable the Calendar MCP service and the Calendar API, set up the OAuth consent screen, add the Calendar scopes, then create a Web application client with the same callback URI."
+        }
+      ],
+      "source": {
+        "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The tool list shows, but every tool call fails with 401 or 403 `The caller does not have permission`.",
+      "fix": "Listing tools works without sign-in, so this means the sign-in is not complete. Finish signing in, then check that the Calendar scopes are added, that the Calendar MCP service and the Calendar API are enabled, and that the client has the agent setting.",
+      "source": {
+        "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Google's server answers `invalid token` or rejects every request.",
+      "fix": "Check that your OAuth client has `Use this client for an AI-powered agent` selected. If you cannot change it, create a new client.",
+      "source": {
+        "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Claude's Google connector asks you to reconnect your Google account.",
+      "fix": "Go to Customize > Connectors, open your Google connector, click Disconnect and confirm. Sign in to Google again the next time you use it.",
+      "source": {
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "When is my next meeting with Ariel?"
+    ],
+    "source": {
+      "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "read": "2026-12-13"
+    }
+  },
+  "limits": {
+    "items": [
+      "The `search_events` tool looks only at your primary calendar.",
+      "The fallback address ending in `v1self` has no `delete_event` tool."
+    ],
+    "source": {
+      "url": "https://developers.google.com/workspace/guides/mcp-server-tools",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "Pages read 2026-12-13: developers.google.com/workspace/guides/configure-mcp-servers, developers.google.com/workspace/guides/mcp-server-tools, support.claude.com article 10166901, help.openai.com articles 10408842 and 11487775. GAPS: (1) Built-in connectors are made by Anthropic and OpenAI, not Google, so kind is community per rule 6. (2) ChatGPT Google Calendar app: OpenAI's help centre has no Calendar setup article today; the data controls FAQ confirms the app and its scopes. No ChatGPT steps block written (rule 4); plans not stated. (3) Google's page gives client steps for Antigravity and Claude only. (4) jobs: none of the five fits a calendar well; sales-support chosen. (5) Anthropic's page notes that Claude Meetings (beta) also uses Google Calendar but works differently; not covered here. (6) Nobody on our team ran these steps."
+}

@@ -1,0 +1,17 @@
+{
+ "first": "2026-12-13",
+ "events": [],
+ "endpoint": {
+  "state": "open",
+  "http": 200,
+  "why": "",
+  "since": "2026-12-13",
+  "checked": "2026-12-13"
+ },
+ "docs": {
+  "state": "ok",
+  "http": 200,
+  "since": "2026-12-13",
+  "checked": "2026-12-13"
+ }
+}

@@ -1,0 +1,144 @@
+{
+  "slug": "hubspot",
+  "name": "HubSpot",
+  "status": "ok",
+  "jobs": ["marketing", "sales-support"],
+  "about": "HubSpot is a customer platform with a CRM and tools for marketing, sales and support teams.",
+  "summary": "Once connected, your assistant can search your HubSpot contacts, companies, deals and tickets, create and update records, log notes and tasks, and report on campaigns and marketing emails.",
+  "connectors": [
+    {
+      "id": "hubspot-remote",
+      "name": "HubSpot MCP server",
+      "kind": "official",
+      "maker": "HubSpot",
+      "type": "hosted",
+      "url": "https://mcp.hubspot.com",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your HubSpot account, pick the account to connect and choose the permissions to allow. Claude and ChatGPT use HubSpot's ready-made connectors, which run on this server. Any other assistant needs a custom MCP connector that you create in HubSpot first (Development, then MCP Connectors) to get a client ID and client secret.",
+      "docs": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server",
+      "stage": "unknown",
+      "stageNote": "The docs page gives no overall stage. It marks revenue objects (carts, invoices, orders, quotes and similar) as BETA.",
+      "cost": "Which tools you get depends on your HubSpot subscription. AEO tools need Marketing Hub Professional or Enterprise. Quotes (BETA) need Revenue Hub Professional or Enterprise.",
+      "source": { "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search and filter contacts, companies, deals, tickets and other CRM records",
+      "Create and update CRM records and link records to each other",
+      "Log calls, emails, meetings, notes and tasks on a record",
+      "Read campaign results and revenue attribution for campaigns",
+      "Create and update marketing email drafts and read email send statistics",
+      "Create, edit and publish landing pages",
+      "Create and manage segments (lists)",
+      "Search inbox conversations, call and meeting content, and knowledge base articles",
+      "View, draft and schedule social posts and read their results",
+      "Create custom properties and pipelines"
+    ],
+    "source": { "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "get_user_details", "does": "Returns who is signed in and their account details." },
+      { "name": "discover_hubspot_schema", "does": "Lists the object types, pipelines and stages in the account and whether the user can read or write each one." },
+      { "name": "search_crm_objects", "does": "Searches and filters CRM records. Up to 200 results a page." },
+      { "name": "get_crm_objects", "does": "Fetches CRM records by their IDs. Up to 100 IDs a request." },
+      { "name": "manage_crm_objects", "does": "Creates or updates records and activities and links records. It shows the proposed changes and asks the user to confirm first." },
+      { "name": "query_crm_data", "does": "Runs SQL-style queries on CRM data with filters, totals and sorting." },
+      { "name": "search_properties", "does": "Finds property definitions for an object type by keyword." },
+      { "name": "manage_segment", "does": "Creates, edits, converts, deletes and restores segments. Asks the user to confirm each write." },
+      { "name": "read_campaign_data", "does": "Reads campaign analytics, asset metrics or contact data." },
+      { "name": "manage_campaign_objects", "does": "Creates or updates marketing campaigns and their linked assets, after the user confirms." },
+      { "name": "manage_marketing_email", "does": "Lists templates and creates, updates, clones and previews marketing email drafts." },
+      { "name": "get_marketing_email_analytics", "does": "Gets sends, deliveries, opens, clicks, bounces and unsubscribes for marketing emails in a date range." },
+      { "name": "manage_landing_page", "does": "Creates, edits, styles, publishes and clones landing pages." },
+      { "name": "search_conversations", "does": "Searches conversations and messages from HubSpot inboxes." },
+      { "name": "manage_social_posts", "does": "Creates, updates or cancels posts on connected social accounts." }
+    ],
+    "source": { "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You sign in through OAuth with PKCE. A HubSpot user picks an account, grants permissions and approves the connection.",
+      "Every request acts as that user. The assistant can only view and change what that user can already access in HubSpot.",
+      "The server reads and writes: it can create and update records, activities, campaigns, pages, email drafts, segments and social posts.",
+      "The connector's scopes are not set by hand. They come from the tools on the server at install time and the permissions the user grants.",
+      "If the HubSpot account has Sensitive Data turned on, conversation data is blocked on this server.",
+      "Changes made through HubSpot's ready-made connectors are recorded in the account's audit log under both the user and the connector.",
+      "It is not built for use without a signed-in user. HubSpot points those cases to its REST API."
+    ],
+    "source": { "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "hubspot-remote",
+      "label": "vendor-docs",
+      "needs": "A paid Claude plan (Pro, Max, Team or Enterprise) and an active HubSpot user account. A Super Admin or a user with App Marketplace Access can connect straight away. Other users need a Super Admin to approve the connector first.",
+      "steps": [
+        { "text": "In Claude, click your profile icon in the bottom left, then click Settings." },
+        { "text": "In the left sidebar menu, click Customize." },
+        { "text": "In the search bar, search for HubSpot and click Connect." },
+        { "text": "Sign in to your HubSpot account, or create one, when you are sent to HubSpot." },
+        { "text": "On the Connecting HubSpot Connector for Claude to HubSpot page, select the permissions you want to allow. Then click Connect app." },
+        { "text": "You are sent back to the Claude chat window. To use it in a chat, click + then Connectors in the bottom left and turn the HubSpot switch on." }
+      ],
+      "source": { "url": "https://knowledge.hubspot.com/integrations/set-up-and-use-the-hubspot-connector-for-claude", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "hubspot-remote",
+      "label": "vendor-docs",
+      "needs": "An OpenAI account and a HubSpot account on any tier. A Super Admin or a user with App Marketplace Access can connect straight away. Other users need a Super Admin to approve the connector first.",
+      "steps": [
+        { "text": "In your ChatGPT chat window, click Plugins in the left sidebar menu." },
+        { "text": "Search for and select HubSpot." },
+        { "text": "Click + Install plugin." },
+        { "text": "In the dialog box, click Continue to HubSpot." },
+        { "text": "Sign in with your HubSpot login." },
+        { "text": "Select the HubSpot account you want to connect." },
+        { "text": "On the Connecting HubSpot Connector for ChatGPT to HubSpot page, select the permissions you want to allow. Then click Connect App." },
+        { "text": "You are sent back to the ChatGPT chat window. To use it in a chat, click the + icon and click HubSpot to turn the connector on." }
+      ],
+      "source": { "url": "https://knowledge.hubspot.com/integrations/connect-your-hubspot-account-to-chatgpt", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Your own MCP client shows sign-in errors during the OAuth step.",
+      "fix": "HubSpot's server needs PKCE on every OAuth sign-in. Check that your client creates and sends the PKCE values (code_challenge with the S256 method, then code_verifier at token exchange). Some clients do this for you.",
+      "source": { "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-a-custom-mcp-connector", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Your own MCP client stops working after a period of no use.",
+      "fix": "The access token has expired. Make sure the client uses the latest refresh token to get a new one. If the refresh token has also expired, run the full sign-in again. Check that the redirect URL in the client matches the one set on your MCP connector in HubSpot.",
+      "source": { "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-a-custom-mcp-connector", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The connector cannot see a new object or new data after HubSpot added it.",
+      "fix": "A Super Admin must update the connector's data permissions in HubSpot. After that, each user has to reconnect the connector to get the newly approved data.",
+      "source": { "url": "https://knowledge.hubspot.com/integrations/set-up-and-use-the-hubspot-connector-for-claude", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Show me my active deals by name, amount and stage, sorted by closing date.",
+      "Which campaign generated the most revenue in the last month?",
+      "Update the deal Enterprise Package Q4 to Closed Won.",
+      "Show all open tickets assigned to a rep, sorted by priority and creation date."
+    ],
+    "source": { "url": "https://knowledge.hubspot.com/integrations/set-up-and-use-the-hubspot-connector-for-claude", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Tool calls count against HubSpot's normal API rate limits for OAuth requests. The burst limit is tracked per connector and per HubSpot account.",
+      "Record search returns at most 200 results a page, with up to five filter groups of six filters each.",
+      "Fetching records by ID takes at most 100 IDs a request.",
+      "There are no tools for bulk import or export.",
+      "Free-tools accounts cannot create custom pipelines. They can edit the default pipeline."
+    ],
+    "source": { "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server", "read": "2026-12-13" }
+  },
+  "notes": "Plan fact not in the file: both knowledge base articles list the ready-made Claude and ChatGPT connectors as available with 'All products and plans'. Pages read 2026-12-13 (the .md versions of the developers.hubspot.com pages, plus the two knowledge.hubspot.com articles, both 'Last updated December 10, 2026'). HubSpot gives click-by-click steps only for its ready-made Claude and ChatGPT connectors (also Gemini and Copilot, not in v1). For Cursor, VS Code and Claude Code the docs only give 'general MCP client connection instructions': create a custom MCP connector in HubSpot (Development > MCP Connectors > Create MCP connector) and point the client at https://mcp.hubspot.com with the client ID and secret. No per-client config is given, so no steps blocks were written for those. I modelled the ready-made Claude/ChatGPT connectors and the custom route as ONE hosted connector because HubSpot's docs say the built-in connectors 'are powered by the HubSpot MCP server'; editor may prefer to split. The ChatGPT article says 'Plugins' in the left sidebar, kept as written. Some tools (manage_website_page, manage_blog_post, render_asset, manage_saved_reports) are only in the built-in connectors, not custom ones; the 'can' list avoids them except where the tool is available to both. Stage: a changelog post titled 'Remote HubSpot MCP server is now generally available' showed in search but its page did not open for me (404 on the .md form), so stage is left 'unknown'. A separate 'developer MCP server' (local, for building HubSpot apps and CMS assets) exists and is not covered here. The Claude 'bulk create/update is 10 records at a time' limit is on the knowledge base page, not the limits source page, so it is not in 'limits'."
+}

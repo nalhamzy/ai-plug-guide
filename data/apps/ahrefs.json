@@ -1,0 +1,142 @@
+{
+  "slug": "ahrefs",
+  "name": "Ahrefs",
+  "status": "ok",
+  "jobs": ["marketing"],
+  "about": "Ahrefs is an SEO toolset for researching backlinks, keywords, rankings and site health.",
+  "summary": "Once connected, your assistant can pull live Ahrefs data into its answers: backlinks and referring domains, keyword research, rank tracking, site audits and more. Each call uses API units from your Ahrefs plan.",
+  "connectors": [
+    {
+      "id": "ahrefs-official",
+      "name": "Ahrefs MCP server",
+      "kind": "official",
+      "maker": "Ahrefs",
+      "type": "hosted",
+      "url": "https://api.ahrefs.com/mcp/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in to Ahrefs, pick your workspace and click Allow on a consent screen. Ahrefs then creates an API key for that connection, tagged with the MCP scope. You can also create an MCP key by hand in your Ahrefs account and put it in the assistant's config.",
+      "docs": "https://docs.ahrefs.com/en/mcp/docs/introduction",
+      "stage": "unknown",
+      "stageNote": "The Ahrefs docs name no stage for the server itself. They say MCP support inside ChatGPT is in beta.",
+      "cost": "Available on paid Ahrefs plans starting from Lite. Calls use API units from your plan's monthly allowance.",
+      "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/introduction", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Get a site's domain rating, backlink statistics and organic or paid overview",
+      "List backlinks, referring domains, anchors, organic keywords and top pages for a site",
+      "Find keyword gaps between a site and its competitors",
+      "Research keywords: volume by country, history, matching and related terms",
+      "See the search results overview for a keyword",
+      "Read Rank Tracker overview and competitor reports",
+      "Read Site Audit projects, issues and page content",
+      "Read Web Analytics statistics, traffic sources and top pages",
+      "Read Google Search Console keywords, pages and positions",
+      "Check your subscription limits and usage"
+    ],
+    "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/tool-categories", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You sign in to your Ahrefs account, choose a workspace and approve a consent screen.",
+      "After you approve, the connection shows in your Ahrefs account with its own API key tagged with the MCP scope.",
+      "Keys created through this sign-in start with a limit of 200,000 API units a month per key. Workspace admins can change or remove this limit in the API keys report.",
+      "Calls made by the assistant use API units from your monthly allowance, the same way direct API use does.",
+      "Enterprise customers may also connect with their API keys.",
+      "Ahrefs does not permit using the MCP address from custom scripts, bridges or standalone HTTP clients. It points those uses to the Ahrefs public API."
+    ],
+    "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/introduction", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "ahrefs-official",
+      "label": "vendor-docs",
+      "needs": "A paid Ahrefs plan, Lite or higher.",
+      "steps": [
+        { "text": "Open the Customize section in Claude, select Connectors and click the + (Add) button." },
+        { "text": "Search for Ahrefs in the list of approved Claude connectors and click the card." },
+        { "text": "Click Connect." },
+        { "text": "Choose your Ahrefs workspace and select your account." },
+        { "text": "In the consent popup, click Allow." },
+        { "text": "You see a confirmation message and Ahrefs appears in your list of connectors." },
+        { "text": "Turn the connector on in the chat settings dropdown before you ask a question." }
+      ],
+      "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/claude-desktop-web", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "ahrefs-official",
+      "label": "vendor-docs",
+      "needs": "A paid Ahrefs plan, Lite or higher.",
+      "steps": [
+        { "text": "Run this from a terminal.", "code": "claude mcp add ahrefs https://api.ahrefs.com/mcp/mcp -t http", "lang": "bash" },
+        { "text": "Launch Claude and run `/mcp`." },
+        { "text": "Authenticate the MCP server." },
+        { "text": "Log in to your Ahrefs account, select the workspace and click Allow." },
+        { "text": "A success message is shown. Check the MCP server again: it now shows as connected and authenticated." },
+        { "text": "Ask a question and check that it returns results." }
+      ],
+      "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/claude-code", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "ahrefs-official",
+      "label": "vendor-docs",
+      "needs": "A paid Ahrefs plan, Lite or higher. Ahrefs says this works only in Developer mode for ChatGPT Pro and Plus accounts on the web.",
+      "steps": [
+        { "text": "In ChatGPT, go to Settings > Apps > Advanced settings." },
+        { "text": "Turn on Developer mode." },
+        { "text": "Click the Create app button." },
+        { "text": "For MCP Server URL, enter this address.", "code": "https://api.ahrefs.com/mcp/mcp", "lang": "text" },
+        { "text": "For Authentication, choose OAuth. Leave OAuth Client ID and Client Secret blank." },
+        { "text": "Select the option “I trust this application” and click the Create button." },
+        { "text": "Select your workspace and click Allow." },
+        { "text": "Check that the app shows as connected in ChatGPT." },
+        { "text": "Before you ask a question in a chat, click the + sign, then More, and turn on the connector you created." }
+      ],
+      "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/chatgpt-web", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Your assistant drops some Ahrefs tools because the server lists more tools than the assistant accepts.",
+      "fix": "Add a `tools` option to the server URL to pick only the groups you need, for example `https://api.ahrefs.com/mcp/mcp?tools=site-explorer-overview,brand-radar-entities`. Or use `?tools=essentials` for a short set of the most used tools.",
+      "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/tool-categories", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The connection is rejected with an `invalid tool category` error.",
+      "fix": "A group name in the `tools` option does not exist. Check the spelling against the list of groups. `essentials` must be used on its own and cannot be combined with other groups.",
+      "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/tool-categories", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Claude asks for permission before every Ahrefs query.",
+      "fix": "In Claude's Connectors settings the connector is set to “Always ask permission”. You can choose “Allow unsupervised” so the tools run without asking each time.",
+      "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/claude-desktop-web", "read": "2026-12-13" }
+    },
+    {
+      "problem": "ChatGPT gives weak or wrong answers with the Ahrefs connector.",
+      "fix": "Be explicit in the prompt: name the Ahrefs MCP, name the tool to use, say which fields to pull and how to sort, and ask ChatGPT not to use web search.",
+      "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/chatgpt-web", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "In table form, Using site-explorer-refdomains, display the top 10 referring domains for ahrefs.com from the past 7 days."
+    ],
+    "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/claude-desktop-web", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Available on paid plans starting from Lite.",
+      "Each plan has a maximum number of rows per request that an assistant can get.",
+      "Each plan has a limited number of API units a month. Enterprise customers can buy more.",
+      "Keys created through the sign-in default to 200,000 API units a month per key.",
+      "You can see your usage in Account settings, under Limits and usage."
+    ],
+    "source": { "url": "https://docs.ahrefs.com/en/mcp/docs/introduction", "read": "2026-12-13" }
+  },
+  "notes": "Read 2026-12-13 as the .md versions of docs.ahrefs.com/mcp/docs/{introduction,tool-categories,claude-desktop-web,claude-code,chatgpt-web}; those paths redirect to /en/mcp/docs/... (200), which are the source URLs used. Claude page has a second method (Claude Desktop developer config with `npx mcp-remote` and a hand-made MCP key from Account Settings > API Keys > 'Generate MCP key'); not written as a separate block to keep one block per assistant, config is: {\"mcpServers\":{\"Ahrefs\":{\"command\":\"npx\",\"args\":[\"mcp-remote\",\"https://api.ahrefs.com/mcp/mcp\",\"--header\",\"Authorization:${AUTH_HEADER}\"],\"env\":{\"AUTH_HEADER\":\"Bearer $MCP Key\"}}}}. No Cursor or VS Code pages exist in the Ahrefs MCP docs index (llms.txt lists Claude Web/Desktop, Claude Mobile, Claude Code, Copilot Studio, Gemini Enterprise, ChatGPT Web, Lovable, n8n, Manus, Le Chat, OpenClaw), so no steps for those. No individual tool-name list page was found; 'can' is built from the tool group table, so no 'tools' block. The only tool name seen in the docs is in example prompts (site-explorer-refdomains, keywords-explorer-matching-terms). The ChatGPT button label “I trust this application” is the vendor's wording (the validator allows 'trust'). The archived GitHub repo ahrefs/ahrefs-mcp-server (old local server) showed in search; not opened, not listed. Whether any tools write data: the 'management' group covers 'projects, keyword lists, locations, and Brand Radar configuration' and search results carry read_only/destructive flags, but the docs do not spell out which tools change data, so 'access' does not claim read-only or read-write."
+}

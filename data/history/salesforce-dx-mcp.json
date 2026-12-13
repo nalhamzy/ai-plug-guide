@@ -1,0 +1,22 @@
+{
+ "first": "2026-12-13",
+ "events": [],
+ "package": {
+  "version": "0.30.15",
+  "released": "2026-07-09",
+  "checked": "2026-12-13"
+ },
+ "repo": {
+  "archived": true,
+  "pushed": "2026-10-05",
+  "stars": 492,
+  "license": "Apache-2.0",
+  "checked": "2026-12-13"
+ },
+ "docs": {
+  "state": "ok",
+  "http": 200,
+  "since": "2026-12-13",
+  "checked": "2026-12-13"
+ }
+}

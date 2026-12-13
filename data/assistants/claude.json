@@ -1,0 +1,132 @@
+{
+  "id": "claude",
+  "name": "Claude",
+  "maker": "Anthropic",
+  "intro": "Claude is Anthropic's AI assistant, with web, desktop and phone apps. A connector lets Claude read from an app you use and take actions in it. You can pick a ready-made connector from Claude's directory, add your own by pasting a web address, or run one on your own computer through Claude Desktop.",
+  "supports": {
+    "hosted": true,
+    "local": true,
+    "note": "Anthropic's help page says web connectors are open to all users on Claude, Cowork, Claude Desktop and Claude Mobile (iOS and Android). Custom connectors by web address are open to Free, Pro, Max, Ultra, Team and Enterprise plans on Claude, Cowork and Claude Desktop, and Free users may add one. Desktop extensions, which run on your computer, are open to all users on Claude Desktop.",
+    "source": { "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities", "read": "2026-12-13" }
+  },
+  "methods": [
+    {
+      "title": "Pick a ready-made connector from the Connectors Directory",
+      "type": "directory",
+      "needs": "On Team and Enterprise plans an Owner or Primary Owner must first enable the connector: Organization settings > Connectors, click Browse connectors, select it and click Add to your team. Each member then signs in for themselves.",
+      "steps": [
+        { "text": "Go to Customize, then Connectors. From a chat you can get there too: click the \"+\" button in the lower-left corner (or type \"/\"), hover over Connectors and choose Manage connectors." },
+        { "text": "Click the \"+\" next to Connectors to open the directory." },
+        { "text": "Browse by category or scroll the full list, then open the connector you want and read what it can do." },
+        { "text": "Click Connect or Install." },
+        { "text": "Follow the sign-in prompts and change any settings it shows." },
+        { "text": "To use it in a chat, click \"+\" (or type \"/\"), hover over Connectors and switch on the services you want for that chat." }
+      ],
+      "source": { "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities", "read": "2026-12-13" }
+    },
+    {
+      "title": "Add a custom connector by web address (remote MCP)",
+      "type": "hosted",
+      "needs": "A Free, Pro, Max, Ultra, Team or Enterprise plan. Free users may add one custom connector. On Team and Enterprise an Owner adds it first (see the facts below). These steps sit under the help page's heading \"For Pro and Max plans\".",
+      "steps": [
+        { "text": "Go to Customize > Connectors." },
+        { "text": "Click + Add, then Add custom connector." },
+        { "text": "Enter the connector's remote MCP server URL exactly as its maker's docs give it, including any path, then click Continue." },
+        { "text": "Check the name Claude filled in. This is the name you will see in your connectors list." },
+        { "text": "Under Sign-in method, check the option Claude picked and change it if needed: OAuth, API key or No sign-in." },
+        { "text": "If you chose API key, paste the key and pick how to send it under Send as. If the server needs other headers, click Add extra header under Other options." },
+        { "text": "Click Add." },
+        { "text": "In a chat, click the \"+\" button at the lower left, then Connectors, and switch the connector on for that chat." }
+      ],
+      "source": { "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", "read": "2026-12-13" }
+    },
+    {
+      "title": "Install a desktop extension in Claude Desktop (runs on your computer)",
+      "type": "local",
+      "needs": "The Claude Desktop app.",
+      "steps": [
+        { "text": "Go to Settings > Desktop app, then select Manage next to Extensions. In the older layout this is Settings > Extensions." },
+        { "text": "Click Browse extensions, open the tool you want and click Install." },
+        { "text": "Fill in any settings it asks for, such as API keys. The extension is then ready in your chats." },
+        { "text": "To install an extension file you were given (a `.mcpb` file) instead: on the same Extensions screen click Advanced settings, find the Extension Developer section, click \"Install Extension…\", then select the file and follow the prompts." }
+      ],
+      "source": { "url": "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop", "read": "2026-12-13" }
+    },
+    {
+      "title": "Add a local server by editing claude_desktop_config.json",
+      "type": "local",
+      "needs": "The Claude Desktop app. The example server in the guide also needs Node.js.",
+      "steps": [
+        { "text": "Click the Claude menu in your computer's menu bar (not the settings inside the Claude window) and select \"Settings...\"." },
+        { "text": "Open the Developer tab in the left sidebar and click Edit Config. This creates the file if it does not exist yet. On macOS the file is `~/Library/Application Support/Claude/claude_desktop_config.json`. On Windows it is `%APPDATA%\\Claude\\claude_desktop_config.json`." },
+        { "text": "Put the server's settings in the file under `mcpServers`. This is the guide's macOS example for its Filesystem Server. Replace `username` with your own computer username.", "code": "{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-filesystem@2.4.1\",\n        \"/Users/username/Desktop\",\n        \"/Users/username/Downloads\"\n      ]\n    }\n  }\n}", "lang": "json" },
+        { "text": "On Windows the same example uses Windows paths.", "code": "{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-filesystem@2.4.1\",\n        \"C:\\\\Users\\\\username\\\\Desktop\",\n        \"C:\\\\Users\\\\username\\\\Downloads\"\n      ]\n    }\n  }\n}", "lang": "json" },
+        { "text": "Save the file, then quit Claude Desktop completely and start it again." },
+        { "text": "Click \"Add files, connectors, and more /\" in the bottom-left corner of the message box, move the mouse over Connectors and click Manage connectors. Select the server (here `filesystem`) to see its tools." }
+      ],
+      "source": { "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers", "read": "2026-12-13" }
+    }
+  ],
+  "facts": [
+    {
+      "text": "On Team and Enterprise plans only Owners and Primary Owners can add a custom connector for the organization. They go to Organization settings > Connectors, click Add, hover over Custom and select Web. Members then go to Customize > Connectors, find the connector and click Connect.",
+      "source": { "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", "read": "2026-12-13" }
+    },
+    {
+      "text": "A second Anthropic help page words the personal path with different labels: Customize > Connectors, click Add, hover over Custom, select Web, then enter a name and the server URL and click Continue. Your screen may show either set of labels.",
+      "source": { "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities", "read": "2026-12-13" }
+    },
+    {
+      "text": "Claude reaches a custom connector from Anthropic's cloud, not from your device. The server must be reachable over the public internet on the standard HTTPS port (443). A server on a private network, behind a VPN or blocked by a firewall will not connect.",
+      "source": { "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", "read": "2026-12-13" }
+    },
+    {
+      "text": "Phone apps: a service you connect on the web or desktop is ready the next time you log in on Claude for iOS or Android. The help page says installing connectors on mobile is in beta, and that Claude Desktop and the web remain the main path for custom connectors.",
+      "source": { "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities", "read": "2026-12-13" }
+    },
+    {
+      "text": "Remote connectors work on web, mobile, Cowork, Desktop and Claude Code. Desktop extensions run on your computer and are only available in Claude Desktop and Claude Code, not on web or mobile.",
+      "source": { "url": "https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors", "read": "2026-12-13" }
+    },
+    {
+      "text": "The Claude Desktop config file is at `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS, `%APPDATA%\\Claude\\claude_desktop_config.json` on Windows and `~/.config/Claude/claude_desktop_config.json` on Linux.",
+      "source": { "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers", "read": "2026-12-13" }
+    },
+    {
+      "text": "Plugins: a plugin bundles skills, connectors and sub-agents into one package, and plugins are available on all plans. A plugin's local MCP server runs in Cowork and Claude Code, not in chat.",
+      "source": { "url": "https://support.claude.com/en/articles/13837440-use-plugins-in-claude", "read": "2026-12-13" }
+    },
+    {
+      "text": "Anthropic has not verified custom connectors. Its help page says to connect Claude only to servers built and hosted by organizations and applications you trust, and to review the permissions asked for during sign-in.",
+      "source": { "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "A custom connector does not connect or times out.",
+      "fix": "The server is probably behind a firewall or on a private network. It must be reachable from the public internet on port 443. If it sits behind a firewall, allow Anthropic's IP address ranges, which the help page links to.",
+      "source": { "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You see \"You already have a connector with this URL\" or \"Your organization already has a connector with this URL\".",
+      "fix": "That address is already added. Check your connectors list, or ask an Owner to check Organization settings > Connectors.",
+      "source": { "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in to a connector fails.",
+      "fix": "Disconnect the connector and connect it again in a private browser window with other Claude tabs closed. If that fails, remove Claude's access in the service's own settings and connect again.",
+      "source": { "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities", "read": "2026-12-13" }
+    },
+    {
+      "problem": "A local server from claude_desktop_config.json does not show up in Claude Desktop.",
+      "fix": "Restart Claude Desktop completely. Check the file's JSON syntax. Make sure file paths in it are full (absolute) paths. Look at the logs in `~/Library/Logs/Claude` on macOS or `%APPDATA%\\Claude\\logs` on Windows. Try running the server's command by hand in a terminal to see its error.",
+      "source": { "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers", "read": "2026-12-13" }
+    },
+    {
+      "problem": "A desktop extension is installed but its tools are not available.",
+      "fix": "Restart Claude Desktop, check that no required settings field is empty, and check the API keys or other credentials you entered.",
+      "source": { "url": "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop", "read": "2026-12-13" }
+    }
+  ],
+  "notes": "Read 2026-12-13 through WebFetch, which returns a small model's reading of each page, so menu labels were re-asked as short quotes. Unclear in Anthropic's own pages: the two help articles give different labels for the personal custom-connector path (\"+ Add > Add custom connector\" with a Sign-in method step, versus \"Add > Custom > Web\" with Authentication / OAuth client / Request headers steps). The dedicated article's steps sit under the heading \"For Pro and Max plans\" while the same article says Free, Ultra, Team and Enterprise may also add custom connectors. The desktop-extension help article does not mention claude_desktop_config.json; that file's steps come from modelcontextprotocol.io (the page links to a dated copy under /docs/2026-07-28/). The phone-app articles do not give separate phone steps for adding a custom connector."
+}

@@ -1,0 +1,196 @@
+{
+  "slug": "airtable",
+  "name": "Airtable",
+  "status": "ok",
+  "jobs": [
+    "notes-docs",
+    "code-data"
+  ],
+  "about": "Airtable is an online database app where teams keep records in bases and tables and build interfaces and automations on top.",
+  "summary": "Once connected, your assistant can search your Airtable bases, read records, create and update records, change tables and fields, and build automation drafts, within the permissions you already have in Airtable.",
+  "connectors": [
+    {
+      "id": "airtable-official",
+      "name": "Airtable MCP server",
+      "kind": "official",
+      "maker": "Airtable",
+      "type": "hosted",
+      "url": "https://mcp.airtable.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "OAuth sign-in in the browser is the recommended way. During sign-in you choose exactly which bases, apps and workspaces to connect. A personal access token (PAT) also works and is meant for command-line tools, scripts and servers.",
+      "docs": "https://airtable.com/developers/agents/mcp/getting-started",
+      "stage": "unknown",
+      "stageNote": "The docs name no release stage.",
+      "cost": "Available to all users on all Airtable plans.",
+      "source": {
+        "url": "https://airtable.com/developers/agents/mcp/getting-started",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search bases by name and list the bases you allowed",
+      "Read records and the data shown on Interface pages",
+      "Create records",
+      "Modify records",
+      "Create comments on records",
+      "Create and modify tables, and create fields in tables",
+      "Build and publish interfaces",
+      "List the automations in a base and read their configuration",
+      "Create and update automations, and delete automations that are off"
+    ],
+    "source": {
+      "url": "https://airtable.com/developers/agents/mcp/getting-started",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "The server works within your existing Airtable permissions.",
+      "A base Owner or Creator can change the base structure and change records.",
+      "A base Editor can only change and update records.",
+      "Interface-only users can only work with the pages and data shown in those Interfaces.",
+      "During OAuth sign-in you choose which bases, apps and workspaces to connect. You can change this later on Airtable's third-party integrations page.",
+      "The full set of scopes is `data.records:read`, `data.records:write`, `schema.bases:read`, `schema.bases:write`, `data.recordComments:read`, `data.recordComments:write` and `workspacesAndBases:read`. With a personal access token you can leave some out to limit what the assistant can do.",
+      "Your AI tool can read and edit your Airtable data for you."
+    ],
+    "source": {
+      "url": "https://airtable.com/developers/agents/mcp/getting-started",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "airtable-official",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "Open the Airtable connector for Claude.",
+          "code": "https://claude.ai/directory/connectors/cb504fab-e494-490f-bff8-bb3ab23a2209",
+          "lang": "text"
+        },
+        {
+          "text": "Select Connect and authorize via OAuth."
+        }
+      ],
+      "source": {
+        "url": "https://airtable.com/developers/agents/mcp/claude",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "airtable-official",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "Recommended way, the official plugin: run this command in your terminal.",
+          "code": "claude plugin install airtable@claude-plugins-official",
+          "lang": "bash"
+        },
+        {
+          "text": "Restart Claude Code with `claude`. Inside Claude Code, open the plugin menu with `/plugin`."
+        },
+        {
+          "text": "Press the right arrow key and open the `Installed` tab. Find `Airtable MCP` and press Enter to open its MCP server details. Press Enter on `Authenticate` and authorize via OAuth in the browser window."
+        },
+        {
+          "text": "Manual way instead: run this command in your terminal.",
+          "code": "claude mcp add --transport http airtable https://mcp.airtable.com/mcp",
+          "lang": "bash"
+        },
+        {
+          "text": "Restart Claude Code with `claude`, then open the MCP server menu with `/mcp`. Find `Airtable` and press Enter, press Enter on `Authenticate`, and authorize via OAuth in the browser window."
+        }
+      ],
+      "source": {
+        "url": "https://airtable.com/developers/agents/mcp/claude-code",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "airtable-official",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "Recommended way: open the Airtable App for ChatGPT.",
+          "code": "https://chatgpt.com/apps/airtable/asdk_app_693ca6ce2db08191bb52d66743c65184",
+          "lang": "text"
+        },
+        {
+          "text": "Select Connect, then Sign in with Airtable, and authorize via OAuth."
+        },
+        {
+          "text": "Custom connector way instead (it lets you connect more than one Airtable account): open Settings, then Apps, then Advanced Settings and enable Developer mode. Select Create app."
+        },
+        {
+          "text": "Enter this MCP Server URL and select Authentication: `OAuth`.",
+          "code": "https://mcp.airtable.com/mcp",
+          "lang": "text"
+        },
+        {
+          "text": "Open Advanced OAuth Settings, then Client Registration, and select Registration Method: `Dynamic Client Registration`."
+        },
+        {
+          "text": "Select Create and authorize via OAuth."
+        }
+      ],
+      "source": {
+        "url": "https://airtable.com/developers/agents/mcp/chatgpt",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The assistant says \"Authentication required\" and shows no tools.",
+      "fix": "Run your assistant's MCP login command and finish the Airtable authorization in the browser.",
+      "source": {
+        "url": "https://support.airtable.com/docs/using-the-airtable-mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Your organization has not allowed the integration.",
+      "fix": "An admin must allow it: Admin Panel > Settings > Integrations & development > Third party integration allowlist, click Allow integration, enter the client ID and click Save.",
+      "source": {
+        "url": "https://support.airtable.com/docs/using-the-airtable-mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The assistant cannot reach certain data, or can read but not write.",
+      "fix": "Check your permissions in Airtable. With read-only or commenter access to a base, the assistant can read but not write. Also check that the base is in the list for your MCP integration under your user profile, Integrations, Third-party integrations.",
+      "source": {
+        "url": "https://support.airtable.com/docs/using-the-airtable-mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "You want to remove the assistant's access.",
+      "fix": "Go to Integrations > Third-party Integrations, then remove bases or delete the integration.",
+      "source": {
+        "url": "https://support.airtable.com/docs/using-the-airtable-mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "limits": {
+    "items": [
+      "MCP calls use Airtable's standard public API rate limits.",
+      "Creating records is limited to 10 records per request. Created records count against base limits.",
+      "MCP creates and updates automation drafts. Turning an automation on happens in Airtable itself.",
+      "Automations with Script actions cannot be created or edited through MCP.",
+      "MCP cannot connect to development apps. Calls to development bases return a 403 error."
+    ],
+    "source": {
+      "url": "https://support.airtable.com/docs/using-the-airtable-mcp-server",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "Pages read 2026-12-13: airtable.com/developers/agents/mcp/getting-started, /claude, /claude-code, /chatgpt, /other (all as the .md version, exact text), and support.airtable.com/docs/using-the-airtable-mcp-server through WebFetch (condensed rendering: fixes and limits come from it, so an editor should check wording against the live article). No cursor or vscode block: Airtable only has a generic 'Other clients' page with one JSON block and no per-tool steps. No `tools` block: the developer overview lists scenarios, not tool names; a few names (create_base, list_workspaces, list_pages_for_base, list_records_for_page, get_record_for_page) appear in the support FAQ but the full tool reference was not opened. No example prompts were found on the pages read. The Claude Code and ChatGPT pages also give personal access token and manual OAuth client variants; only the OAuth paths are written. The Claude page shows no Claude plan requirement. Stage 'unknown': the docs name none. No community connector added because the official one exists."
+}

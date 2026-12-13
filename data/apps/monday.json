@@ -1,0 +1,193 @@
+{
+  "slug": "monday",
+  "name": "monday.com",
+  "status": "ok",
+  "jobs": ["notes-docs"],
+  "about": "monday.com is a work platform where teams plan and track projects on boards, with docs, dashboards and forms.",
+  "summary": "Once connected, your assistant can find your monday.com boards, read and create items, update column values, post updates, and create docs and dashboards, limited to the data your own account can reach.",
+  "connectors": [
+    {
+      "id": "monday-official",
+      "name": "monday MCP (Platform MCP)",
+      "kind": "official",
+      "maker": "monday.com",
+      "type": "hosted",
+      "url": "https://mcp.monday.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your monday.com account and approve access (OAuth) when the assistant asks. monday.com says the old SSE address `https://mcp.monday.com/sse` is deprecated and not supported.",
+      "docs": "https://developer.monday.com/api-reference/docs/compatible-mcp-clients",
+      "stage": "unknown",
+      "stageNote": "The docs name no release stage.",
+      "source": { "url": "https://developer.monday.com/api-reference/docs/compatible-mcp-clients", "read": "2026-12-13" }
+    },
+    {
+      "id": "monday-local",
+      "name": "monday API MCP Server",
+      "kind": "official",
+      "maker": "monday.com",
+      "type": "package",
+      "package": { "registry": "npm", "name": "@mondaydotcomorg/monday-api-mcp" },
+      "repo": "https://github.com/mondaycom/mcp",
+      "transport": "stdio",
+      "auth": "token",
+      "authNote": "Needs your personal monday.com API token, which you copy from the Developers area of your account.",
+      "docs": "https://github.com/mondaycom/mcp",
+      "stage": "unknown",
+      "stageNote": "The README recommends the hosted MCP for most people. It says to run this local one if you want to change the server code, build custom agents or work offline.",
+      "source": { "url": "https://github.com/mondaycom/mcp", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search for boards, documents, forms and folders",
+      "Read a board's details: columns, groups, views and owners",
+      "Go through the items on a board",
+      "Create an item or a subitem, or duplicate an item",
+      "Update one or more column values on an item",
+      "Post a comment or a reply on an item, and read the comments",
+      "Create a new board, group or column",
+      "Create a doc in a workspace or attached to an item, and update it",
+      "Create a dashboard and add widgets to it",
+      "Send a bell notification to a user"
+    ],
+    "source": { "url": "https://developer.monday.com/api-reference/docs/platform-mcp-tools", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "search", "does": "Searches for boards, documents, forms and folders." },
+      { "name": "get_board_info", "does": "Gets board details: columns, groups, views and owners." },
+      { "name": "get_board_items_page", "does": "Goes through all items on a board, page by page." },
+      { "name": "board_insights", "does": "Sums up, filters and groups board data." },
+      { "name": "create_item", "does": "Creates an item or subitem, or duplicates an existing item." },
+      { "name": "change_item_column_values", "does": "Updates one or more column values on an item." },
+      { "name": "create_update", "does": "Posts a comment or reply on an item." },
+      { "name": "get_updates", "does": "Gets updates (comments) from an item or board." },
+      { "name": "create_board", "does": "Creates a new board in a workspace." },
+      { "name": "create_column", "does": "Adds a new column to a board." },
+      { "name": "create_doc", "does": "Creates a new WorkDoc in a workspace or attached to an item." },
+      { "name": "create_dashboard", "does": "Creates a dashboard that combines data from one or more boards." },
+      { "name": "list_workspaces", "does": "Lists all workspaces available to the user." },
+      { "name": "create_notification", "does": "Sends a bell notification, and an email if chosen, to a user." },
+      { "name": "all_monday_api", "does": "Runs any GraphQL query or mutation against the monday.com API." }
+    ],
+    "source": { "url": "https://developer.monday.com/api-reference/docs/platform-mcp-tools", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Each user authorizes MCP on their own with OAuth. MCP only has access to the data that you, as an individual user, can access in monday.com.",
+      "The exact permissions depend on the OAuth scopes you grant during setup.",
+      "monday MCP is available for admins and members on all plans, at no additional cost.",
+      "Viewers do not have MCP access. On Enterprise, admins can let guests use MCP. That is turned off by default.",
+      "MCP is preinstalled on all monday.com accounts. An admin controls it under Admin, Permissions, AI Connectors.",
+      "MCP can take actions for you. monday.com recommends that you review changes the AI suggests before you confirm them."
+    ],
+    "source": { "url": "https://support.monday.com/hc/en-us/articles/28515034903314-Get-started-with-monday-MCP", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "monday-official",
+      "label": "vendor-docs",
+      "needs": "A Claude Pro, Max, Team or Enterprise plan. These steps are for Pro and Max. On Team and Enterprise, a Primary Owner or Owner must first open Claude settings, go to connectors, switch to Organization connectors, find monday.com and click Enable.",
+      "steps": [
+        { "text": "In Claude, click the Connect your tools button at the bottom left of the chat box." },
+        { "text": "Select Add connectors from the menu and find monday.com in the connector directory." },
+        { "text": "Click the Connect button on the monday.com connector page. Authorize monday.com when you are sent to the OAuth page." },
+        { "text": "Go back to the Connect your tools section and enable the monday tools for your conversation." },
+        { "text": "Test with this prompt.", "code": "List my monday.com boards", "lang": "text" }
+      ],
+      "source": { "url": "https://support.monday.com/hc/en-us/articles/28515704603666-Connect-monday-MCP-with-Claude", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "monday-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Open the ChatGPT settings and click Apps & Connectors." },
+        { "text": "Browse apps and click the monday.com option." },
+        { "text": "Click monday.com, then click Connect. Approve access to monday.com when asked." },
+        { "text": "Start a new conversation. Check that monday.com shows in your connected apps and is enabled." },
+        { "text": "Test with a monday action, for example this one.", "code": "list my monday.com boards", "lang": "text" }
+      ],
+      "source": { "url": "https://support.monday.com/hc/en-us/articles/29491695661458-Connect-monday-MCP-with-ChatGPT", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "monday-official",
+      "label": "vendor-docs",
+      "needs": "Cursor installed and logged in.",
+      "steps": [
+        { "text": "Recommended way: open the monday plugin in the Cursor Marketplace and click Add to Cursor.", "code": "https://cursor.com/marketplace/monday", "lang": "text" },
+        { "text": "A browser window opens. Authorize Cursor to access your monday.com account." },
+        { "text": "Manual way instead: open Cursor settings with `Ctrl + Shift + J` (Windows or Linux) or `Cmd + Shift + J` (Mac). Go to Tools & Integrations, click Add Custom MCP and add this configuration.", "code": "{\n  \"mcpServers\": {\n    \"monday-mcp\": {\n      \"url\": \"https://mcp.monday.com/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Save the configuration. Cursor detects the new server and a browser window opens for you to authorize access to your monday.com account." },
+        { "text": "Test with this prompt.", "code": "List my monday.com boards", "lang": "text" }
+      ],
+      "source": { "url": "https://support.monday.com/hc/en-us/articles/28583658774034-Connect-monday-MCP-with-Cursor", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "monday-local",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app and a monday.com personal API token. The config runs the server with `npx`.",
+      "steps": [
+        { "text": "Log in to monday.com. Click your avatar in the bottom-left corner, select Developers, click My access tokens in the left menu and copy your personal access token." },
+        { "text": "Open Claude Desktop and go to Settings, then MCP Servers." },
+        { "text": "Add a new server with this configuration. Put your own token in place of `your_monday_api_token`.", "code": "{\n  \"mcpServers\": {\n    \"monday-api-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"@mondaydotcomorg/monday-api-mcp@latest\"\n      ],\n      \"env\": {\n        \"MONDAY_TOKEN\": \"your_monday_api_token\"\n      }\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/mondaycom/mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "monday-local",
+      "label": "vendor-docs",
+      "needs": "A monday.com personal API token. The config runs the server with `npx`.",
+      "steps": [
+        { "text": "Log in to monday.com. Click your avatar in the bottom-left corner, select Developers, click My access tokens in the left menu and copy your personal access token." },
+        { "text": "Add this to your Cursor MCP settings. Put your own token in place of `your_monday_api_token`.", "code": "{\n  \"mcpServers\": {\n    \"monday-api-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"@mondaydotcomorg/monday-api-mcp@latest\"\n      ],\n      \"env\": {\n        \"MONDAY_TOKEN\": \"your_monday_api_token\"\n      }\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/mondaycom/mcp", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "monday.com is not in Claude's connector directory.",
+      "fix": "Check that you have a Claude Pro, Max, Team or Enterprise plan.",
+      "source": { "url": "https://support.monday.com/hc/en-us/articles/28515704603666-Connect-monday-MCP-with-Claude", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Authorization failed.",
+      "fix": "Ask your monday.com admin to check that AI Connectors are enabled, under Admin, Permissions, AI Connectors.",
+      "source": { "url": "https://support.monday.com/hc/en-us/articles/28515704603666-Connect-monday-MCP-with-Claude", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The monday tools do not show in Claude.",
+      "fix": "Check that the connector is enabled in the Search and tools menu.",
+      "source": { "url": "https://support.monday.com/hc/en-us/articles/28515704603666-Connect-monday-MCP-with-Claude", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You get a permission error.",
+      "fix": "Check that your monday.com account has access to the boards you are asking about.",
+      "source": { "url": "https://support.monday.com/hc/en-us/articles/29491695661458-Connect-monday-MCP-with-ChatGPT", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The connection times out, or the tools do not appear in Cursor.",
+      "fix": "Check your internet connection and your company firewall settings. In Cursor, make sure the server is enabled in Cursor settings.",
+      "source": { "url": "https://support.monday.com/hc/en-us/articles/28583658774034-Connect-monday-MCP-with-Cursor", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "List my monday.com boards"
+    ],
+    "source": { "url": "https://support.monday.com/hc/en-us/articles/28515704603666-Connect-monday-MCP-with-Claude", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "MCP tool calls run as GraphQL API requests and count toward your account's daily API call limit."
+    ],
+    "source": { "url": "https://developer.monday.com/api-reference/docs/mondaycom-mcp", "read": "2026-12-13" }
+  },
+  "notes": "Pages read 2026-12-13: developer.monday.com/api-reference/docs/mondaycom-mcp, /compatible-mcp-clients, /platform-mcp-tools (as .md versions); the mondaycom/mcp README (master branch; repo not archived, last push 2026-12-13); and four support.monday.com articles: 28515034903314 Get started, 28515704603666 Claude, 29491695661458 ChatGPT, 28583658774034 Cursor. IMPORTANT: support.monday.com returned 403 to WebFetch. The four articles were read through the help centre's public article JSON (support.monday.com/api/v2/help_center/en-us/articles/<id>.json), which carries the same article body; screenshots in the articles could not be seen. An editor should open the four pages in a browser. CONFLICT: the Claude article's 'Custom connector method' gives https://mcp.monday.com/sse, but the developer page (updated 2026-11-03) says SSE is deprecated and not supported, so that method was left out. The Claude article spells one button 'Seach and tools' / 'Search and tools' and another 'Connect your tools'; the names are kept as written. No claude-code or vscode block: the developer page only gives one generic JSON block for 'coding tools (Cursor, Claude Code, VS Code, Windsurf, etc.)' with no per-tool steps. The README's Claude Desktop step says 'Settings, then MCP Servers'; kept as written, not checked against Claude. The ChatGPT article shows no plan requirement. The API daily call limit numbers are on the rate-limits page, which was not opened. Stage 'unknown': docs name none."
+}

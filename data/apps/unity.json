@@ -1,0 +1,204 @@
+{
+  "slug": "unity",
+  "name": "Unity",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Unity is a game engine and editor for making 2D and 3D games and apps.",
+  "summary": "Once connected, your assistant can work inside the Unity Editor: build scenes and objects, write and fix C# scripts, manage assets and read the console.",
+  "connectors": [
+    {
+      "id": "unity-official-mcp",
+      "name": "Unity MCP server (in the Unity AI Assistant package)",
+      "kind": "official",
+      "maker": "Unity",
+      "type": "package",
+      "package": { "registry": "other", "name": "com.unity.ai.assistant" },
+      "transport": "stdio",
+      "auth": "none",
+      "authNote": "No account sign-in in the assistant. Your assistant starts a small relay program that Unity installs on your computer, and you approve each new assistant once inside the Unity Editor.",
+      "docs": "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.22/manual/integration/unity-mcp-get-started.html",
+      "stage": "deprecated",
+      "stageNote": "Unity's docs say: \"Unity MCP server is deprecated. Use the Unity command-line interface (CLI) instead.\"",
+      "source": { "url": "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.22/manual/integration/unity-mcp-get-started.html", "read": "2026-12-13" }
+    },
+    {
+      "id": "mcp-for-unity",
+      "name": "MCP for Unity",
+      "kind": "community",
+      "maker": "CoplayDev, sponsored and maintained by Aura. The README says it is not affiliated with Unity Technologies.",
+      "type": "package",
+      "package": { "registry": "other", "name": "com.coplaydev.unity-mcp (OpenUPM, or a Git URL in the Unity Package Manager)" },
+      "repo": "https://github.com/CoplayDev/unity-mcp",
+      "transport": "http",
+      "auth": "none",
+      "authNote": "No sign-in. A Unity package plus a small server run on your own computer. The server listens at `http://localhost:8080/mcp`, or uses stdio for Claude Desktop.",
+      "docs": "https://coplaydev.github.io/unity-mcp/getting-started/install",
+      "stage": "unknown",
+      "cost": "Free and open source under the MIT license. The same company also sells a separate paid product, Aura for Unity.",
+      "source": { "url": "https://github.com/CoplayDev/unity-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Create, read, change and delete GameObjects and scenes",
+      "Add or remove components and set their properties",
+      "Import, create, change and delete assets, materials and prefabs",
+      "Create C# scripts, edit them and check them for errors",
+      "Find objects in the scene by name, tag, layer, component or path",
+      "Read or clear the Unity Editor console",
+      "Run a Unity editor menu item",
+      "Start player builds, switch platforms and manage build settings",
+      "Look up, install and remove packages"
+    ],
+    "source": { "url": "https://coplaydev.github.io/unity-mcp/reference/tools", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "manage_gameobject", "does": "Creates, reads, updates and deletes GameObjects." },
+      { "name": "manage_scene", "does": "Creates, reads, updates and deletes Unity scenes." },
+      { "name": "manage_components", "does": "Adds or removes components and sets their properties." },
+      { "name": "manage_asset", "does": "Imports, creates, changes and deletes assets." },
+      { "name": "manage_material", "does": "Changes material properties, colors and shaders." },
+      { "name": "manage_prefabs", "does": "Handles Prefab assets." },
+      { "name": "create_script", "does": "Creates a new C# script at a project path." },
+      { "name": "script_apply_edits", "does": "Applies structured edits to C# methods and classes." },
+      { "name": "validate_script", "does": "Checks a C# script and returns the problems it finds." },
+      { "name": "find_gameobjects", "does": "Searches the scene by name, tag, layer, component or path." },
+      { "name": "read_console", "does": "Reads or clears the Unity Editor console." },
+      { "name": "execute_menu_item", "does": "Runs a Unity editor menu item by its path." },
+      { "name": "manage_build", "does": "Starts player builds, switches platforms and manages build settings." },
+      { "name": "manage_packages", "does": "Looks up, installs and removes packages and registries." },
+      { "name": "batch_execute", "does": "Runs several commands in one batch." }
+    ],
+    "source": { "url": "https://coplaydev.github.io/unity-mcp/reference/tools", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Unity's own MCP server runs on your computer. Unity installs a relay program to `~/.unity/relay/` and your assistant starts it.",
+      "With Unity's own server, a new assistant shows up under Pending Connections in the Unity Editor. It cannot use tools until you allow it. Assistants you approved before reconnect by themselves.",
+      "By default the relay connects to the first Unity Editor it finds. You can point it at one project with `--project-path`.",
+      "Connections from Unity's own Assistant through the AI gateway are approved automatically."
+    ],
+    "source": { "url": "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.22/manual/integration/unity-mcp-get-started.html", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "unity-official-mcp",
+      "label": "vendor-docs",
+      "needs": "Unity 6 (6000.0) or later with the `com.unity.ai.assistant` package installed. Unity marks this server as deprecated.",
+      "steps": [
+        { "text": "Open your Unity project. Go to **Edit > Project Settings**, then **AI > Unity MCP Server**." },
+        { "text": "Check that **Unity Bridge** shows **Running**. If it shows **Stopped**, select **Start**." },
+        { "text": "Expand **Integrations**, select your client (Claude Code) and select **Configure**." },
+        { "text": "Or set it up by hand: add a server entry that points to the relay program. Unity says to copy the JSON from **Example Configuration** at the bottom of the **Integrations** section. On a Mac with Apple Silicon it looks like this. Use a full path, because `~` may not work. The `--mcp` flag is required. On Windows the relay is at `%USERPROFILE%\\.unity\\relay\\relay_win.exe`.", "code": "{\n  \"mcpServers\": {\n    \"unity-mcp\": {\n      \"command\": \"<HOME_ABSOLUTE_PATH>/.unity/relay/relay_mac_arm64.app/Contents/MacOS/relay_mac_arm64\",\n      \"args\": [\"--mcp\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "Start Claude Code. In Unity, go back to **Edit > Project Settings > AI > Unity MCP Server**. Under **Pending Connections**, check the client details and select **Allow**." },
+        { "text": "Check that the client now appears under **Connected Clients** and that it lists Unity tools." }
+      ],
+      "source": { "url": "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.22/manual/integration/unity-mcp-get-started.html", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "unity-official-mcp",
+      "label": "vendor-docs",
+      "needs": "Unity 6 (6000.0) or later with the `com.unity.ai.assistant` package installed. Unity marks this server as deprecated.",
+      "steps": [
+        { "text": "Open your Unity project. Go to **Edit > Project Settings**, then **AI > Unity MCP Server**." },
+        { "text": "Check that **Unity Bridge** shows **Running**. If it shows **Stopped**, select **Start**." },
+        { "text": "Expand **Integrations**, select your client (Cursor) and select **Configure**." },
+        { "text": "Or set it up by hand: add a server entry that points to the relay program. Unity says to copy the JSON from **Example Configuration** at the bottom of the **Integrations** section. On a Mac with Apple Silicon it looks like this. Use a full path, because `~` may not work. The `--mcp` flag is required. On Windows the relay is at `%USERPROFILE%\\.unity\\relay\\relay_win.exe`.", "code": "{\n  \"mcpServers\": {\n    \"unity-mcp\": {\n      \"command\": \"<HOME_ABSOLUTE_PATH>/.unity/relay/relay_mac_arm64.app/Contents/MacOS/relay_mac_arm64\",\n      \"args\": [\"--mcp\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "Start Cursor. In Unity, go back to **Edit > Project Settings > AI > Unity MCP Server**. Under **Pending Connections**, check the client details and select **Allow**." },
+        { "text": "Check that the client now appears under **Connected Clients** and that it lists Unity tools." }
+      ],
+      "source": { "url": "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.22/manual/integration/unity-mcp-get-started.html", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "mcp-for-unity",
+      "label": "vendor-docs",
+      "needs": "Unity 2021.3 LTS or newer, Python 3.10 or newer with `uv`, and `git` on your PATH for the Git URL install. These steps are for Claude Desktop.",
+      "steps": [
+        { "text": "In Unity, open **Window → Package Manager**. Click the **+** button and choose **Add package from git URL...**. Paste this (the stable version).", "code": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main", "lang": "text" },
+        { "text": "A setup wizard opens after the import. Check that Python and uv are installed, then click **Done**." },
+        { "text": "The wizard lists the assistants it finds. Select Claude Desktop and click **Configure Selected**. Claude Desktop is set up with stdio, the only transport it supports here." },
+        { "text": "To set it up by hand on macOS or Linux instead, add this to the Claude Desktop config. On Windows, replace `command` with the full path to `uvx.exe`.", "code": "{\n  \"mcpServers\": {\n    \"unityMCP\": {\n      \"command\": \"uvx\",\n      \"args\": [\"--from\", \"mcpforunityserver\", \"mcp-for-unity\", \"--transport\", \"stdio\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "In Unity, open **Window → MCP for Unity**. The status panel reads **Connected** when it works." }
+      ],
+      "source": { "url": "https://coplaydev.github.io/unity-mcp/getting-started/install", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "mcp-for-unity",
+      "label": "vendor-docs",
+      "needs": "Unity 2021.3 LTS or newer, Python 3.10 or newer with `uv`, and `git` on your PATH for the Git URL install.",
+      "steps": [
+        { "text": "In Unity, open **Window → Package Manager**. Click the **+** button and choose **Add package from git URL...**. Paste this (the stable version).", "code": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main", "lang": "text" },
+        { "text": "A setup wizard opens after the import. Check that Python and uv are installed, then click **Done**." },
+        { "text": "The wizard lists the assistants it finds. Select Claude Code and click **Configure Selected**. The install page says Claude Code connects by itself after this and gives no manual command." },
+        { "text": "In Unity, open **Window → MCP for Unity**. The status panel reads **Connected** when it works." }
+      ],
+      "source": { "url": "https://coplaydev.github.io/unity-mcp/getting-started/install", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "mcp-for-unity",
+      "label": "vendor-docs",
+      "needs": "Unity 2021.3 LTS or newer, Python 3.10 or newer with `uv`, and `git` on your PATH for the Git URL install.",
+      "steps": [
+        { "text": "In Unity, open **Window → Package Manager**. Click the **+** button and choose **Add package from git URL...**. Paste this (the stable version).", "code": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main", "lang": "text" },
+        { "text": "A setup wizard opens after the import. Check that Python and uv are installed, then click **Done**." },
+        { "text": "The wizard lists the assistants it finds. Select Cursor and click **Configure Selected**." },
+        { "text": "To set it up by hand instead, add this to Cursor's MCP config file. Cursor uses HTTP by default.", "code": "{\n  \"mcpServers\": {\n    \"unityMCP\": {\n      \"url\": \"http://localhost:8080/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Turn on the MCP toggle for it in Cursor's settings. The install page says this is still needed after the automatic setup." },
+        { "text": "In Unity, open **Window → MCP for Unity**. The status panel reads **Connected** when it works." }
+      ],
+      "source": { "url": "https://coplaydev.github.io/unity-mcp/getting-started/install", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "mcp-for-unity",
+      "label": "vendor-docs",
+      "needs": "Unity 2021.3 LTS or newer, Python 3.10 or newer with `uv`, and `git` on your PATH for the Git URL install.",
+      "steps": [
+        { "text": "In Unity, open **Window → Package Manager**. Click the **+** button and choose **Add package from git URL...**. Paste this (the stable version).", "code": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main", "lang": "text" },
+        { "text": "A setup wizard opens after the import. Check that Python and uv are installed, then click **Done**." },
+        { "text": "The wizard lists the assistants it finds. Select VS Code and click **Configure Selected**." },
+        { "text": "To set it up by hand instead, use this config. VS Code uses the `servers` key and a `type` field.", "code": "{\n  \"servers\": {\n    \"unityMCP\": {\n      \"type\": \"http\",\n      \"url\": \"http://localhost:8080/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "In Unity, open **Window → MCP for Unity**. The status panel reads **Connected** when it works." }
+      ],
+      "source": { "url": "https://coplaydev.github.io/unity-mcp/getting-started/install", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Unity's own server: the settings page shows Stopped, or no assistant can connect.",
+      "fix": "Fix any compilation errors in the Console. Select **Start** under **Edit > Project Settings > AI > Unity MCP Server**. Check in **Window > Package Manager** that `com.unity.ai.assistant` is installed. Restart the Editor if needed.",
+      "source": { "url": "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.22/manual/troubleshoot/unity-mcp-troubleshooting.html", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Unity's own server: the assistant reports connection errors or cannot find Unity tools.",
+      "fix": "Check that the bridge is running and that the relay program exists in `~/.unity/relay/`. Make sure the assistant's config has the `--mcp` argument. Set the assistant up again from the **Integrations** section, then restart Unity and the assistant.",
+      "source": { "url": "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.22/manual/troubleshoot/unity-mcp-troubleshooting.html", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Unity's own server: the assistant connects but cannot use any tool.",
+      "fix": "The connection is waiting for approval. Open **Edit > Project Settings > AI > Unity MCP Server**, check the client under **Pending Connections** and select **Allow**.",
+      "source": { "url": "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.22/manual/troubleshoot/unity-mcp-troubleshooting.html", "read": "2026-12-13" }
+    },
+    {
+      "problem": "MCP for Unity: the server does not start.",
+      "fix": "Run `uv --version` in a terminal to check that uv works. Then look at the MCP for Unity log for errors.",
+      "source": { "url": "https://coplaydev.github.io/unity-mcp/getting-started/install", "read": "2026-12-13" }
+    },
+    {
+      "problem": "MCP for Unity: the assistant does not connect.",
+      "fix": "Check that the HTTP server is running on `localhost:8080` and that the URL in your assistant's config matches. In Unity, open **Window → MCP for Unity** and look at the status panel. Restart Unity if needed.",
+      "source": { "url": "https://coplaydev.github.io/unity-mcp/getting-started/install", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": ["Read the Unity console messages and summarize any warnings or errors."],
+    "source": { "url": "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.22/manual/integration/unity-mcp-get-started.html", "read": "2026-12-13" }
+  },
+  "notes": "Official: Unity does have its own MCP server, inside the com.unity.ai.assistant package, but the newest docs I found (package docs @2.22, where the '@latest' link redirects; header shows 2.22.0-pre.2) open with 'Unity MCP server is deprecated. Use the Unity command-line interface (CLI) instead.' The older @2.7 pages have no such note. I did not open the Unity CLI docs (it is not an MCP connector as far as these pages say). The editor may want to decide whether a deprecated official connector should lead the page. Pages read: docs.unity3d.com/Packages/com.unity.ai.assistant@2.22/manual/integration/unity-mcp-overview.html, .../unity-mcp-get-started.html, .../reference/unity-mcp-reference.html, .../troubleshoot/unity-mcp-troubleshooting.html, plus the @2.7 get-started and troubleshooting pages and unity.com/blog/mcp-servers-game-development (finding only). The @2.22 get-started page names Claude Code, Cursor, Windsurf and Claude Desktop as clients but gives ONE generic setup (Integrations > Configure, or a generic mcpServers JSON), not per-client steps. I wrote claude-code and cursor blocks from it (both are also named on the reference page); I did not write a Claude Desktop block; VS Code is not mentioned. The older @2.7 page says Accept/Deny for approval; @2.22 says Allow / Revoke Access (used here). Unity's docs do not list its tool names beyond examples (Unity_ManageScene / Unity.ManageScene, Unity_ManageGameObject, Unity_ReadConsole, Unity_ManageScript) and say tools cover scene management, asset operations, script editing and console access. So `can` and `tools` describe the COMMUNITY connector MCP for Unity (CoplayDev), from its tool reference (50 tools in 10 groups; core group of 30 is on by default). `access` describes Unity's own server. Community: CoplayDev/unity-mcp, about 16.6k stars, latest release v10.3.0 dated 2026-10-04 on the repo page, not archived; I did not open its commits page. Its docs home page says there is no telemetry by default (not re-checked elsewhere). I picked one community connector only; others exist (CoderGamester/mcp-unity, IvanMurzak/Unity-MCP) and were not opened. The MCP for Unity Claude Desktop config file location is not given on the install page."
+}

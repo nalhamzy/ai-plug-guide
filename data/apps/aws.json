@@ -1,0 +1,191 @@
+{
+  "slug": "aws",
+  "name": "AWS",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "AWS (Amazon Web Services) is Amazon's cloud platform, with services for servers, storage, databases and much more.",
+  "summary": "Once connected, your assistant can search and read the AWS documentation, check which services are available in which Region, and run scripts that call AWS APIs in your account with your own permissions. AWS publishes many MCP servers; the hosted AWS MCP Server is the one its docs now point to.",
+  "connectors": [
+    {
+      "id": "aws-mcp-server",
+      "name": "AWS MCP Server",
+      "kind": "official",
+      "maker": "Amazon Web Services",
+      "type": "hosted",
+      "url": "https://aws-mcp.us-east-1.api.aws/mcp",
+      "altUrls": [
+        { "url": "https://aws-mcp.us-east-1.api.aws/mcp?oauth=initialize", "note": "For Claude Desktop, Cursor and VS Code, the docs add `?oauth=initialize` so the server starts the OAuth sign-in itself." },
+        { "url": "https://aws-mcp.eu-west-1.api.aws/mcp", "note": "Same server in another Region. The docs list us-east-1, us-west-2, ap-southeast-1, ap-southeast-2, ap-northeast-1, eu-central-1, eu-west-1 and eu-west-2: swap the Region in the address." }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Two ways to sign in. OAuth: your assistant opens a browser window to AWS Sign-in. SigV4: you sign in with the AWS CLI on your computer and a local program, the MCP Proxy for AWS, signs each request.",
+      "docs": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html",
+      "stage": "unknown",
+      "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+    },
+    {
+      "id": "aws-knowledge-mcp-server",
+      "name": "AWS Knowledge MCP Server",
+      "kind": "official",
+      "maker": "Amazon Web Services",
+      "type": "hosted",
+      "url": "https://knowledge-mcp.global.api.aws",
+      "transport": "http",
+      "auth": "none",
+      "authNote": "No AWS account and no sign-in needed. It only searches and reads public AWS documentation and Region information. It does not touch your account.",
+      "docs": "https://github.com/awslabs/mcp/tree/main/src/aws-knowledge-mcp-server",
+      "stage": "ga",
+      "stageNote": "The README calls it generally available. The AWS MCP Server setup guide recommends switching from this server to the AWS MCP Server, which has the same documentation tools.",
+      "source": { "url": "https://github.com/awslabs/mcp/tree/main/src/aws-knowledge-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "id": "aws-api-mcp-server",
+      "name": "AWS API MCP Server",
+      "kind": "official",
+      "maker": "Amazon Web Services (AWS Labs)",
+      "type": "package",
+      "package": { "registry": "pypi", "name": "awslabs.aws-api-mcp-server" },
+      "repo": "https://github.com/awslabs/mcp",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "Runs on your computer and uses the AWS credentials set up there. It lets the assistant run AWS CLI commands. Setting `READ_OPERATIONS_ONLY` to `true` limits it to read-only commands.",
+      "docs": "https://github.com/awslabs/mcp/tree/main/src/aws-api-mcp-server",
+      "stage": "unknown",
+      "stageNote": "Its README says it is superseded by the official AWS MCP server and links a migration guide.",
+      "source": { "url": "https://github.com/awslabs/mcp/tree/main/src/aws-api-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search all AWS documentation, including API references, service guides and best practices",
+      "Read an AWS documentation page",
+      "List all AWS Regions",
+      "Check whether a service, feature or API is available in a Region",
+      "Fetch an AWS skill: a step-by-step guide for one kind of AWS task",
+      "Run Python code that calls AWS APIs in your account, for example to list resources and check their settings",
+      "Make a pre-signed Amazon S3 link to upload or download a file",
+      "Check on a long-running task it started earlier"
+    ],
+    "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/understanding-mcp-server-tools.html", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "aws___search_documentation", "does": "Searches all AWS documentation, including API references, best practices, service guides and skills." },
+      { "name": "aws___read_documentation", "does": "Fetches an AWS documentation page and converts it to markdown." },
+      { "name": "aws___retrieve_skill", "does": "Gets a skill for one AWS domain: workflows, best practices and step-by-step procedures." },
+      { "name": "aws___list_regions", "does": "Lists all AWS Regions with their identifiers and names." },
+      { "name": "aws___get_regional_availability", "does": "Checks Regional availability of services, features, SDK APIs and CloudFormation resources." },
+      { "name": "aws___run_script", "does": "Runs Python code in a sandbox with AWS API access." },
+      { "name": "aws___get_presigned_url", "does": "Makes pre-signed Amazon S3 URLs for uploading or downloading files." },
+      { "name": "aws___get_tasks", "does": "Checks the status of long-running tasks started by `aws___run_script`." }
+    ],
+    "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/understanding-mcp-server-tools.html", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "With OAuth you sign in to AWS Sign-in in your browser with your existing AWS credentials and authorize access.",
+      "For OAuth, your IAM role or user needs the AWS managed policy `AWSMCPSignInOAuthAccessPolicy` (the `signin:AuthorizeOAuth2Access` and `signin:CreateOAuth2Token` permissions).",
+      "After you agree, access tokens last 1 hour. AWS Sign-in renews them for up to 12 hours.",
+      "With SigV4 the assistant uses the AWS CLI credentials on your computer, through the MCP Proxy for AWS.",
+      "Read-only mode, which hides tools that can write, is listed for SigV4 only.",
+      "Working with several AWS accounts in one session is not supported with OAuth. Use SigV4 for that.",
+      "Searching documentation and finding skills work without AWS credentials. Tools that call AWS APIs in your account need credentials.",
+      "The address you pick decides which Region's server you connect to."
+    ],
+    "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "aws-mcp-server",
+      "label": "vendor-docs",
+      "needs": "An AWS account, and the `AWSMCPSignInOAuthAccessPolicy` managed policy attached to your IAM role or user.",
+      "steps": [
+        { "text": "Attach the OAuth policy to your IAM role or user. Replace `MyRole` with your role name.", "code": "aws iam attach-role-policy \\\n  --role-name MyRole \\\n  --policy-arn arn:aws:iam::aws:policy/AWSMCPSignInOAuthAccessPolicy", "lang": "bash" },
+        { "text": "Add the server to Claude Code.", "code": "claude mcp add aws-mcp https://aws-mcp.us-east-1.api.aws/mcp --transport http", "lang": "bash" },
+        { "text": "The first time a tool is used, a browser window opens to AWS Sign-in. Sign in with your existing credentials and authorize access." },
+        { "text": "Test it by asking: What AWS Regions are available?" }
+      ],
+      "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "aws-mcp-server",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app, an AWS account, and the `AWSMCPSignInOAuthAccessPolicy` managed policy attached to your IAM role or user.",
+      "steps": [
+        { "text": "Attach the OAuth policy to your IAM role or user. Replace `MyRole` with your role name.", "code": "aws iam attach-role-policy \\\n  --role-name MyRole \\\n  --policy-arn arn:aws:iam::aws:policy/AWSMCPSignInOAuthAccessPolicy", "lang": "bash" },
+        { "text": "In Claude Desktop, add a remote MCP server with this URL.", "code": "https://aws-mcp.us-east-1.api.aws/mcp?oauth=initialize", "lang": "text" },
+        { "text": "The first time a tool is used, a browser window opens to AWS Sign-in. Sign in with your existing credentials and authorize access." },
+        { "text": "Wait for the server to start. This can take a few minutes on the first connection. Then test it by asking: What AWS Regions are available?" }
+      ],
+      "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "aws-mcp-server",
+      "label": "vendor-docs",
+      "needs": "An AWS account, and the `AWSMCPSignInOAuthAccessPolicy` managed policy attached to your IAM role or user.",
+      "steps": [
+        { "text": "Attach the OAuth policy to your IAM role or user. Replace `MyRole` with your role name.", "code": "aws iam attach-role-policy \\\n  --role-name MyRole \\\n  --policy-arn arn:aws:iam::aws:policy/AWSMCPSignInOAuthAccessPolicy", "lang": "bash" },
+        { "text": "In Cursor, add a remote MCP server with this URL.", "code": "https://aws-mcp.us-east-1.api.aws/mcp?oauth=initialize", "lang": "text" },
+        { "text": "The first time a tool is used, a browser window opens to AWS Sign-in. Sign in with your existing credentials and authorize access." },
+        { "text": "Wait for the server to start. This can take a few minutes on the first connection. Then test it by asking: What AWS Regions are available?" }
+      ],
+      "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "aws-mcp-server",
+      "label": "vendor-docs",
+      "needs": "An AWS account, and the `AWSMCPSignInOAuthAccessPolicy` managed policy attached to your IAM role or user.",
+      "steps": [
+        { "text": "Attach the OAuth policy to your IAM role or user. Replace `MyRole` with your role name.", "code": "aws iam attach-role-policy \\\n  --role-name MyRole \\\n  --policy-arn arn:aws:iam::aws:policy/AWSMCPSignInOAuthAccessPolicy", "lang": "bash" },
+        { "text": "Add the server to `.vscode/mcp.json` in your workspace. Or run MCP: Open User Configuration from the Command Palette to set it up for every workspace. VS Code uses a `servers` top-level key, not `mcpServers`.", "code": "{\n  \"servers\": {\n    \"aws-mcp\": {\n      \"type\": \"http\",\n      \"url\": \"https://aws-mcp.us-east-1.api.aws/mcp?oauth=initialize\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "The first time a tool is used, a browser window opens to AWS Sign-in. Sign in with your existing credentials and authorize access." }
+      ],
+      "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You see a 400 error page after the OAuth sign-in.",
+      "fix": "Your IAM role or user lacks the OAuth permissions. Attach the `AWSMCPSignInOAuthAccessPolicy` managed policy to it.",
+      "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+    },
+    {
+      "problem": "With OAuth, tool calls fail with credential errors.",
+      "fix": "Add `?oauth=initialize` to the end of the server URL. This tells the server to start the OAuth sign-in itself.",
+      "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+    },
+    {
+      "problem": "`ExpiredTokenException: Your AWS session token has expired.`",
+      "fix": "Your temporary AWS credentials ran out. Run `aws login` again (or `aws sso login --profile your-profile-name` for SSO), then restart your assistant.",
+      "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+    },
+    {
+      "problem": "`No AWS credentials available. Configure credentials or use --skip-auth to send unsigned requests.`",
+      "fix": "The MCP Proxy for AWS found no credentials. Run `aws login`. If your credentials are in a named profile, add `--profile your-profile-name` after the endpoint URL in the server `args`, or set `AWS_PROFILE` in the server `env`. Then restart your assistant.",
+      "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+    },
+    {
+      "problem": "`InvalidSignatureException: The request signature we calculated does not match the signature you provided.`",
+      "fix": "Check that your computer's clock is right: SigV4 needs it within 5 minutes of AWS servers. Check that your credentials are for the right Region and service, then set them up again and restart your assistant.",
+      "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": ["What AWS Regions are available?"],
+    "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "The AWS MCP Server runs in 8 Regions: us-east-1, us-west-2, ap-southeast-1, ap-southeast-2, ap-northeast-1, eu-central-1, eu-west-1 and eu-west-2.",
+      "OAuth access tokens last 1 hour and are renewed for up to 12 hours. After that you sign in again.",
+      "If you still have `aws-api-mcp-server` or `aws-knowledge-mcp-server` set up, the docs say to remove them when you add the AWS MCP Server, to avoid tool conflicts."
+    ],
+    "source": { "url": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html", "read": "2026-12-13" }
+  },
+  "notes": "Pages opened 2026-12-13: docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html (WebFetch returned the whole page), .../understanding-mcp-server-tools (.md version read; the .html URL is used as source, the link check confirms it opens), .../oauth-authentication (.md version read), github.com/awslabs/mcp/tree/main/src/aws-knowledge-mcp-server and .../aws-api-mcp-server (WebFetch). Points for the editor: 1) Stage of the AWS MCP Server is not on the pages I read. A search result showed an AWS News Blog title saying it is generally available; I did not open it, so 'unknown'. 2) The setup page says OAuth works for web clients 'such as Claude.ai and ChatGPT.com' but gives no steps for either, so no ChatGPT block and the 'claude' block is for Claude Desktop only (one line in the docs: 'Add as a remote MCP server with URL'). Cursor is the same one line. 3) Only the OAuth path is written. The page also gives a SigV4 path with exact config for Claude Code (`claude mcp add-json aws-mcp ...`), Cursor/Claude Desktop (uvx mcp-proxy-for-aws-cli@latest) and VS Code; it needs AWS CLI 2.32.0+, `aws login` and uv. The page's decision guide says SigV4 suits terminal agents such as Claude Code and is the only way to get read-only mode: the editor may want to add those blocks. 4) AWS Knowledge MCP Server README: GA, no auth, rate limited (no numbers), tools search_documentation, read_documentation, list_regions, get_regional_availability, retrieve_skill; it gives a Kiro config and one-click links for Cursor and VS Code only, so no steps written for it. 5) AWS API MCP Server README: tools call_aws, suggest_aws_commands, get_execution_plan (experimental); 'superseded by the official AWS MCP server'; only one-click links for Cursor and VS Code, so no steps. Whether to keep connectors 2 and 3 at all is the editor's call, since AWS's own guide says to remove them. 6) `can` and `tools` describe the AWS MCP Server only. 7) I tried one guessed overview URL (what-is-mcp-server) and it was a 404; nothing from it is used."
+}

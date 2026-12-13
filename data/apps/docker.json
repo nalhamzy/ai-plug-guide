@@ -1,0 +1,104 @@
+{
+  "slug": "docker",
+  "name": "Docker",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Docker is a tool for packaging and running software in containers, with Docker Hub as its library of container images.",
+  "summary": "Once connected, your assistant can search Docker Hub for images, read details about repositories and tags, and manage your own Docker Hub repositories.",
+  "connectors": [
+    {
+      "id": "docker-hub-mcp",
+      "name": "Docker Hub MCP Server",
+      "kind": "official",
+      "maker": "Docker",
+      "type": "package",
+      "repo": "https://github.com/docker/hub-mcp",
+      "transport": "stdio",
+      "auth": "token",
+      "authNote": "With no sign-in it can only query public content on Docker Hub. To manage your repositories you give it your Docker Hub username and a personal access token.",
+      "docs": "https://docs.docker.com/docker-hub/mcp-server/",
+      "stage": "unknown",
+      "source": { "url": "https://docs.docker.com/docker-hub/mcp-server/", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search content on Docker Hub",
+      "Get information about a repository",
+      "List the repositories under a namespace",
+      "List the tags of a repository and read the details of one tag",
+      "Check whether a repository or a tag exists",
+      "Create a new repository",
+      "Update a repository's information",
+      "List the organizations and namespaces of a user",
+      "List available Docker Hardened Images in a namespace"
+    ],
+    "source": { "url": "https://docs.docker.com/docker-hub/mcp-server/", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "search", "does": "Searches content on Docker Hub." },
+      { "name": "get-repository-info", "does": "Gets repository info." },
+      { "name": "list-repositories-by-namespace", "does": "Lists repositories under a namespace." },
+      { "name": "list-repository-tags", "does": "Lists repository tags." },
+      { "name": "read-repository-tag", "does": "Reads a repository tag." },
+      { "name": "check-repository", "does": "Checks a repository." },
+      { "name": "check-repository-tag", "does": "Checks a repository tag." },
+      { "name": "check-repository-tags", "does": "Checks repository tags." },
+      { "name": "create-repository", "does": "Creates a new repository." },
+      { "name": "update-repository-info", "does": "Updates repository info." },
+      { "name": "get-namespaces", "does": "Gets organizations and namespaces for a user." },
+      { "name": "get-repository-dockerfile", "does": "Gets the Dockerfile for a repository." },
+      { "name": "set-repository-dockerfile", "does": "Sets the Dockerfile for a repository." },
+      { "name": "docker-hardened-images", "does": "Lists available Docker Hardened Images in a given namespace." }
+    ],
+    "source": { "url": "https://docs.docker.com/docker-hub/mcp-server/", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "By default the server can only query public content on Docker Hub.",
+      "To manage your repositories you provide a Docker Hub username and a personal access token (`HUB_PAT_TOKEN`).",
+      "With a token it can create repositories and change repository information, as well as read.",
+      "It runs on your own computer. The stdio transport can only be reached by the local program that starts it."
+    ],
+    "source": { "url": "https://github.com/docker/hub-mcp", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "docker-hub-mcp",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop, and the hub-mcp repository cloned and built on your computer. The repository asks for Docker and Node.js version 22 or newer.",
+      "steps": [
+        { "text": "Add the Docker Hub MCP Server configuration to your `claude_desktop_config.json`. This version is for public repositories only. Replace `/FULL/PATH/TO/YOUR/docker-hub-mcp-server` with the complete path to where you cloned the repository.", "code": "{\n  \"mcpServers\": {\n    \"docker-hub\": {\n      \"command\": \"node\",\n      \"args\": [\"/FULL/PATH/TO/YOUR/docker-hub-mcp-server/dist/index.js\", \"--transport=stdio\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "For authenticated access, use this version instead. Replace `YOUR_DOCKER_HUB_USERNAME` with your Docker Hub username and `YOUR_DOCKER_HUB_PERSONAL_ACCESS_TOKEN` with your Docker Hub personal access token.", "code": "{\n  \"mcpServers\": {\n    \"docker-hub\": {\n      \"command\": \"node\",\n      \"args\": [\"/FULL/PATH/TO/YOUR/docker-hub-mcp-server/dist/index.js\", \"--transport=stdio\", \"--username=YOUR_DOCKER_HUB_USERNAME\"],\n      \"env\": {\n        \"HUB_PAT_TOKEN\": \"YOUR_DOCKER_HUB_PERSONAL_ACCESS_TOKEN\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Save the configuration file and completely restart Claude Desktop." }
+      ],
+      "source": { "url": "https://docs.docker.com/docker-hub/mcp-server/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "docker-hub-mcp",
+      "label": "vendor-docs",
+      "needs": "The hub-mcp repository cloned and built on your computer. The repository asks for Docker and Node.js version 22 or newer.",
+      "steps": [
+        { "text": "Open the Command Palette and type `Preferences: Open User Settings (JSON)`." },
+        { "text": "Add the Docker Hub MCP Server configuration to that file. This version is for public repositories only. Replace `/FULL/PATH/TO/YOUR/docker-hub-mcp-server` with the complete path to where you cloned the repository.", "code": "{\n  \"mcpServers\": {\n    \"docker-hub\": {\n      \"command\": \"node\",\n      \"args\": [\"/FULL/PATH/TO/YOUR/docker-hub-mcp-server/dist/index.js\", \"--transport=stdio\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "For authenticated access, use this version instead, with your Docker Hub username and personal access token.", "code": "{\n  \"mcpServers\": {\n    \"docker-hub\": {\n      \"command\": \"node\",\n      \"args\": [\"/FULL/PATH/TO/YOUR/docker-hub-mcp-server/dist/index.js\", \"--transport=stdio\"],\n      \"env\": {\n        \"HUB_USERNAME\": \"YOUR_DOCKER_HUB_USERNAME\",\n        \"HUB_PAT_TOKEN\": \"YOUR_DOCKER_HUB_PERSONAL_ACCESS_TOKEN\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Open the Command Palette and type `MCP: List Servers`." },
+        { "text": "Select `docker-hub` and select Start Server." }
+      ],
+      "source": { "url": "https://docs.docker.com/docker-hub/mcp-server/", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Search for official nginx images on Docker Hub",
+      "Search for minimal Node.js images with small footprint",
+      "List all repositories in my namespace",
+      "Which of my repositories haven't had any pushes in the last 60 days?"
+    ],
+    "source": { "url": "https://docs.docker.com/docker-hub/mcp-server/", "read": "2026-12-13" }
+  },
+  "notes": "Read 2026-12-13: docs.docker.com/docker-hub/mcp-server/ (docs.docker.com/ai/mcp-catalog-and-toolkit/hub-mcp/ redirects there), README of github.com/docker/hub-mcp (first 140 lines), docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/ (partly). GitHub API: docker/hub-mcp last push 2026-10-14, not archived. Scope choice: for the app 'Docker' I used the Docker Hub MCP Server, which is Docker's own connector to Docker's service. The Docker MCP Toolkit (Docker Desktop, marked Beta, Desktop 4.62+) is a different thing: a manager that runs many MCP servers in containers and connects them to assistants through `docker mcp gateway run`; it is not written up as a connector here. EASIER ROUTE NOT WRITTEN AS STEPS: the same docs page starts with 'Install Docker Hub MCP server' through Docker Desktop (MCP Toolkit > Profiles > Create profile; Catalog > search Docker Hub > Add to; enter Docker Hub username and personal access token; then under Clients add a client). Those steps name no specific assistant, so I did not put them in an assistant block; the editor may want them. The example prompts on the page are shown as `docker ai \"...\"` commands (Docker's own assistant); only the quoted prompt text is listed. No Claude Code, Cursor or ChatGPT steps on the page ('Using other clients' points to the repo). The build steps (npm install, npm run build) are in the README, not on the docs page; the 'needs' line says cloned and built. No troubleshooting section found for this server, so no fixes. No rate limits stated. The README's section on the http transport contains banned words in its headings; not quoted."
+}

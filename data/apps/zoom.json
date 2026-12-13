@@ -1,0 +1,340 @@
+{
+  "slug": "zoom",
+  "name": "Zoom",
+  "status": "ok",
+  "jobs": [
+    "sales-support"
+  ],
+  "about": "Zoom is a video meeting app that also has team chat, phone, docs and AI meeting notes.",
+  "summary": "Once connected, your assistant can find a Zoom meeting, bring in its transcript, summary, recording and notes, and answer questions about what was decided. It can also search Zoom Chat and docs, create docs and set up meetings.",
+  "connectors": [
+    {
+      "id": "zoom-connector-claude",
+      "name": "Zoom connector for Claude",
+      "kind": "official",
+      "maker": "Zoom",
+      "type": "builtin",
+      "assistant": "claude",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You add it from Claude's connector directory and sign in with your own Zoom account. Zoom says you do not need to build a custom connector or create your own Zoom app. It works in Claude on the web, desktop and mobile, and connectors you add are also available in Claude Code and Cowork when you sign in with the same Claude account.",
+      "docs": "https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/claude-connector/",
+      "stage": "unknown",
+      "cost": "Needs a licensed user on a Zoom Workplace Pro, Pro Plus, Business, Business Plus, Enterprise, Enterprise Plus or Enterprise Bundle account. The Ask tool also needs a ZoomMate license.",
+      "source": {
+        "url": "https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/claude-connector/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "zoom-plugin-chatgpt",
+      "name": "Zoom plugin for ChatGPT and Codex",
+      "kind": "official",
+      "maker": "Zoom",
+      "type": "builtin",
+      "assistant": "chatgpt",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You install it from the Plugins directory in ChatGPT and sign in with your own Zoom account. Zoom says you do not need ChatGPT developer mode or your own Zoom app, and that older instructions that use Settings > Apps & Connectors are out of date.",
+      "docs": "https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/codex-plugin/",
+      "stage": "unknown",
+      "cost": "Same Zoom requirements as the Claude connector: a licensed user on a Zoom Workplace Pro or higher account. The Ask tool also needs a ZoomMate license.",
+      "source": {
+        "url": "https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/codex-plugin/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "zoom-mcp-server",
+      "name": "Zoom MCP server",
+      "kind": "official",
+      "maker": "Zoom",
+      "type": "hosted",
+      "url": "https://mcp.zoom.us/mcp/zoom/streamable",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "This is the same server the Zoom connector and plugin use. To connect your own client to it, you first create a General app in the Zoom App Marketplace, add scopes to it and use that app's Client ID and Client Secret. Zoom says its servers only support this manual client registration. Zoom also lists regional gateway addresses, for example https://mcp-eu.zoom.us/ for the European Union.",
+      "docs": "https://developers.zoom.us/docs/mcp/servers/connect-to-zoom-mcp-servers/",
+      "stage": "unknown",
+      "cost": "Needs a Zoom account with admin or developer authorizations and licenses for the Zoom products you want to use.",
+      "source": {
+        "url": "https://developers.zoom.us/docs/mcp/servers/connect-to-zoom-mcp-servers/",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Find a meeting by topic, attendees or date and bring in its transcript, AI summary, next steps and recording",
+      "Answer what was decided, who said what and who owns the follow-ups",
+      "Open a cloud recording at the point a topic came up",
+      "Bring in your AI meeting notes and transcripts from My Notes, including notes from Microsoft Teams, Google Meet, Webex and in-person meetings",
+      "Search Zoom Chat messages, docs and other Zoom content",
+      "Give one cited answer across Zoom and connected apps with the Ask tool (needs a ZoomMate license)",
+      "Turn a recap into a Canvas doc",
+      "Create, update or cancel meetings"
+    ],
+    "source": {
+      "url": "https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "search",
+        "does": "Searches meetings, chat messages, Zoom Canvas, meeting notes, phone calls, SMS, voicemail, third-party files and calendar in one request."
+      },
+      {
+        "name": "ask",
+        "does": "Sends a plain-language question to Zoom's AI agent, which searches your Zoom data and connected apps and returns an answer with citations. Zoom says it needs Zoom AI Credits."
+      },
+      {
+        "name": "search_meetings",
+        "does": "Finds meetings by keyword and date range, and shows whether a transcript, summary or recording exists."
+      },
+      {
+        "name": "get_meeting_assets",
+        "does": "Gets the assets of one meeting or webinar: summary, cloud recording, whiteboards, Zoom Docs and the agenda document."
+      },
+      {
+        "name": "get_recording_resource",
+        "does": "Returns the transcript, summary, next steps and playback link for a recording."
+      },
+      {
+        "name": "recordings_list",
+        "does": "Lists a user's cloud recordings."
+      },
+      {
+        "name": "my_notes_get_note_content",
+        "does": "Gets a note from My Notes, and its meeting transcript if you ask for it."
+      },
+      {
+        "name": "hub_get_file_content",
+        "does": "Reads the content of a doc, spreadsheet, presentation or Paper doc."
+      },
+      {
+        "name": "hub_create_file_from_content",
+        "does": "Creates a new doc, Paper doc or spreadsheet from text. The content is limited to 100 KB."
+      },
+      {
+        "name": "canvas_add_file_collaborators",
+        "does": "Shares a file with Zoom users or Zoom Team Chat channels."
+      },
+      {
+        "name": "meeting_create",
+        "does": "Creates a meeting."
+      },
+      {
+        "name": "meeting_update",
+        "does": "Changes the details of a meeting."
+      },
+      {
+        "name": "meeting_delete",
+        "does": "Deletes a meeting, or one occurrence of a recurring meeting."
+      },
+      {
+        "name": "in_meeting_control",
+        "does": "For the host of a live meeting: starts, stops, pauses or resumes cloud recording, invites participants and updates the waiting room message."
+      }
+    ],
+    "source": {
+      "url": "https://developers.zoom.us/docs/mcp/zoom/",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "You sign in with your own Zoom account (OAuth). The assistant can only reach content your Zoom account can already access.",
+      "The assistant asks before write actions, such as creating a doc or a meeting, unless you or your admin allow them.",
+      "Admins can turn individual tools off.",
+      "A Zoom account owner or admin may have to approve the app first, if your account requires approval.",
+      "Meeting summary or Smart Recording must be turned on for the meetings you want to search."
+    ],
+    "source": {
+      "url": "https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "zoom-connector-claude",
+      "label": "vendor-docs",
+      "needs": "A licensed user on a Zoom Workplace Pro or higher account, with Meeting summary or Smart Recording turned on. A Zoom admin may need to approve the app.",
+      "steps": [
+        {
+          "text": "In Claude, open Customize > Connectors and select Discover."
+        },
+        {
+          "text": "Find Zoom and select Connect."
+        },
+        {
+          "text": "Sign in to Zoom. If the Zoom App Marketplace asks you, select Add, review the permissions and select Allow."
+        }
+      ],
+      "source": {
+        "url": "https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/claude-connector/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "zoom-plugin-chatgpt",
+      "label": "vendor-docs",
+      "needs": "A licensed user on a Zoom Workplace Pro or higher account, with Meeting summary or Smart Recording turned on. If the Zoom App Marketplace shows Request instead of Add, a Zoom admin must approve the app.",
+      "steps": [
+        {
+          "text": "In ChatGPT, select Plugins in the sidebar."
+        },
+        {
+          "text": "Search for Zoom and open it."
+        },
+        {
+          "text": "Select Install plugin, then Connect."
+        },
+        {
+          "text": "Sign in to Zoom. If the Zoom App Marketplace asks you, select Add, review the permissions and select Allow."
+        }
+      ],
+      "source": {
+        "url": "https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/codex-plugin/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude",
+      "connector": "zoom-mcp-server",
+      "label": "vendor-docs",
+      "needs": "Only for a custom setup. Access to the Claude Custom Connector, a Zoom account with admin or developer authorizations, and licenses for the Zoom products you use.",
+      "steps": [
+        {
+          "text": "Log into the Zoom App Marketplace as a developer or admin. Click Develop > Build app, select General app and click Create."
+        },
+        {
+          "text": "In the app's configuration screen, click Scopes and then Add scopes. Add the scopes for the tools you need (the Zoom MCP server page lists them), then click Done."
+        },
+        {
+          "text": "Log into Claude.ai. Select Customize > Connectors > + (plus), and Add custom connector."
+        },
+        {
+          "text": "Enter a name and this Remote MCP server URL. Zoom's steps say to take the name and the address from the page of the Zoom MCP server you want. This is the address on its Zoom MCP server page.",
+          "code": "https://mcp.zoom.us/mcp/zoom/streamable",
+          "lang": "text"
+        },
+        {
+          "text": "Enter the OAuth Client ID and OAuth Client Secret. You find both on your Zoom app's Basic information page, under App Credentials."
+        },
+        {
+          "text": "Click Add and complete the connector setup."
+        },
+        {
+          "text": "Back in the Zoom App Marketplace, open your app and go to Basic Information > OAuth Information. In the OAuth redirect URL field enter this address, then click Continue.",
+          "code": "https://claude.ai/api/mcp/auth_callback",
+          "lang": "text"
+        }
+      ],
+      "source": {
+        "url": "https://developers.zoom.us/docs/mcp/servers/connect-to-zoom-mcp-servers/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "zoom-mcp-server",
+      "label": "vendor-docs",
+      "needs": "Only for a custom setup. Access to ChatGPT Developer Mode, a Zoom account with admin or developer authorizations, and licenses for the Zoom products you use.",
+      "steps": [
+        {
+          "text": "Log into the Zoom App Marketplace as a developer or admin. Click Develop > Build app, select General app and click Create. Then click Scopes > Add scopes, add the scopes for the tools you need and click Done."
+        },
+        {
+          "text": "In ChatGPT, click Settings > Apps, and Advanced settings. Toggle Developer mode to ON, review the prompt and click Confirm."
+        },
+        {
+          "text": "In ChatGPT, click Create app. In the New App dialog enter a name and this MCP server URL. For Authentication, select OAuth. Zoom's steps say to take the name and the address from the page of the Zoom MCP server you want. This is the address on its Zoom MCP server page.",
+          "code": "https://mcp.zoom.us/mcp/zoom/streamable",
+          "lang": "text"
+        },
+        {
+          "text": "In OAuth > Advanced settings > Client registration, set Registration method to `User-Defined OAuth Client`. Enter the OAuth Client ID and OAuth Client Secret from your Zoom app's Basic information page, under App Credentials. Set Token endpoint auth method to `client_secret_basic`."
+        },
+        {
+          "text": "In the Zoom App Marketplace, open your app and go to Basic Information > OAuth Information. In the OAuth redirect URL field, enter the Call back value shown on the ChatGPT Client registration page. Click Continue."
+        }
+      ],
+      "source": {
+        "url": "https://developers.zoom.us/docs/mcp/servers/connect-to-zoom-mcp-servers/",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "A meeting has no transcript or summary.",
+      "fix": "Check that you were the host, or that the host shared the transcript or summary with you. If you were the host, check that Meeting Summary or Smart Recording was turned on.",
+      "source": {
+        "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0085220",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Ask returns a permission error (403).",
+      "fix": "Check that a ZoomMate license is assigned to you. Search still works without it.",
+      "source": {
+        "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0085220",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "New Zoom tools appear but fail.",
+      "fix": "A Zoom admin must approve the new permissions. Then disconnect, reconnect and start a new chat.",
+      "source": {
+        "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0085220",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Claude cannot create a doc or a meeting, or a tool is blocked.",
+      "fix": "Check your tool permissions. The organization owner may have blocked write tools.",
+      "source": {
+        "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0085220",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Claude shows an expired or not connected message.",
+      "fix": "Under Connectors in Claude, reconnect the Zoom for Claude connector.",
+      "source": {
+        "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0085220",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Find last week's pricing meeting and pull the transcript and summary.",
+      "What did we decide about the launch date, and who owns the follow-ups?",
+      "Find where the budget came up in this week's recordings and play that moment.",
+      "Pull my notes from today's 1:1, including the transcript.",
+      "Turn the action items from yesterday's standup into a doc and share it with the attendees."
+    ],
+    "source": {
+      "url": "https://developers.zoom.us/docs/mcp/plug-ins-and-connectors/claude-connector/",
+      "read": "2026-12-13"
+    }
+  },
+  "limits": {
+    "items": [
+      "Each tool has a rate limit tier, such as LIGHT, MEDIUM or HEAVY.",
+      "Creating meetings is limited to 100 requests a day for each meeting host.",
+      "A meeting can be updated at most 100 times in 24 hours.",
+      "Text used to create a new doc or file is limited to 100 KB."
+    ],
+    "source": {
+      "url": "https://developers.zoom.us/docs/mcp/zoom/",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "All Zoom developer pages were read as their .md twins with curl (developers.zoom.us/docs/mcp.md, /docs/mcp/plug-ins-and-connectors.md, /claude-connector.md, /codex-plugin.md, /servers/connect-to-zoom-mcp-servers.md, /faqs.md). The tool page /docs/mcp/zoom/ has no .md twin: WebFetch got 404 without the trailing slash, curl got 200 with it and the tool list was read from that HTML. The fixes come from Zoom support article KB0085220, read through WebFetch (a summary, not the raw page): the editor should re-open it and check the wording. The same article says to click Plugins in Claude's left navigation and search 'Zoom for Claude'; the developer page says Customize > Connectors > Discover. I used the developer page. Zoom does not state a stage (beta or GA) for the connector, plugin or server, so stage is unknown. The connect page gives custom-connector steps for Claude web/desktop and ChatGPT only; the FAQ says Cursor and VS Code can connect directly but gives no steps, so none are written. The tool page also lists discovery tools (capabilities_discover, capabilities_describe, capabilities_invoke_read, capabilities_invoke_write) and four more doc collaborator and file tools not listed here. Rate limit detail: the FAQ says limits are shared with Zoom APIs at account level and depend on plan. ChatGPT customer guide KB0083574 was not opened. 2026-12-13 editor pass: the connect page does not print the server address; it says \"Get from respective Zoom MCP servers\". The address https://mcp.zoom.us/mcp/zoom/streamable was read in a browser on https://developers.zoom.us/docs/mcp/zoom/ (Server URL, Streamable HTTP). The step text now says so."
+}

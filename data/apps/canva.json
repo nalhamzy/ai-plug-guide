@@ -1,0 +1,326 @@
+{
+  "slug": "canva",
+  "name": "Canva",
+  "status": "ok",
+  "jobs": [
+    "marketing"
+  ],
+  "about": "Canva is an online design tool for making social posts, presentations, documents and other visuals.",
+  "summary": "Once connected, your assistant can search your Canva designs, create new designs from a text description, edit and resize them, add comments and export them as files such as PDF or PNG.",
+  "connectors": [
+    {
+      "id": "canva-ai-connector-claude",
+      "name": "Canva AI Connector in Claude",
+      "kind": "official",
+      "maker": "Canva",
+      "type": "builtin",
+      "assistant": "claude",
+      "auth": "oauth",
+      "authNote": "You pick Canva in Claude's own Connectors list, then sign in to Canva and authorize it. If you are on a Canva team, your admin may need to allow the AI Connector first.",
+      "docs": "https://www.canva.com/help/connect-claude-to-canva/",
+      "stage": "unknown",
+      "cost": "Canva says the AI Connector is available for all Canva accounts, including Canva Free and Canva Education. Some actions, such as using Brand Templates, need a paid plan.",
+      "source": {
+        "url": "https://www.canva.com/help/connect-claude-to-canva/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "canva-ai-connector-chatgpt",
+      "name": "Canva plugin in ChatGPT",
+      "kind": "official",
+      "maker": "Canva",
+      "type": "builtin",
+      "assistant": "chatgpt",
+      "auth": "oauth",
+      "authNote": "You turn Canva on under Plugins in ChatGPT, then sign in to Canva and authorize it. It needs a ChatGPT account. On ChatGPT Business or Enterprise, your workspace admin must enable Apps & Connectors first.",
+      "docs": "https://www.canva.com/help/connect-chatgpt-to-canva/",
+      "stage": "unknown",
+      "cost": "Canva says the plugin is available for all Canva accounts, including Canva Free and Canva Education. Some actions, such as using Brand Templates, need a paid plan.",
+      "source": {
+        "url": "https://www.canva.com/help/connect-chatgpt-to-canva/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "canva-mcp",
+      "name": "Canva MCP server (developer route)",
+      "kind": "official",
+      "maker": "Canva",
+      "type": "hosted",
+      "url": "https://api.canva.com/connect/v1/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Each user logs in to Canva and allows the assistant to access Canva. This is the address Canva's developer docs give. On that route you first create an app in Canva's Developer Portal and turn on Canva MCP, which gives a Client ID and client secret. Most people do not need this route: Canva's AI Connector already works inside Claude and ChatGPT.",
+      "docs": "https://www.canva.dev/docs/apps/quickstart/",
+      "stage": "unknown",
+      "stageNote": "The developer docs name no release stage.",
+      "source": {
+        "url": "https://www.canva.dev/docs/apps/quickstart/",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Create designs from a text description",
+      "Change existing designs by describing the edit in plain language",
+      "Search and open designs, pages and folders in your Canva library",
+      "Upload and organise assets and manage folders",
+      "Use brand kits and templates",
+      "Export designs in formats such as PDF, PNG, JPG, PPTX and MP4",
+      "Resize designs for different channels",
+      "Add comments to designs"
+    ],
+    "source": {
+      "url": "https://www.canva.dev/docs/apps/mcp/",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "search-designs",
+        "does": "In the Designs group. Limit 100 requests a minute. All plans."
+      },
+      {
+        "name": "get-design",
+        "does": "In the Designs group. Limit 100 requests a minute. All plans."
+      },
+      {
+        "name": "generate-design",
+        "does": "Limit 20 requests a minute. All plans."
+      },
+      {
+        "name": "export-design",
+        "does": "Limit 20 requests a minute. All plans. Export quality depends on your Canva plan."
+      },
+      {
+        "name": "resize-design",
+        "does": "Limit 20 requests a minute. Canva Pro and above."
+      },
+      {
+        "name": "autofill-design",
+        "does": "In the Autofill group. Limit 60 requests a minute. Canva Pro and above."
+      },
+      {
+        "name": "search-brand-templates",
+        "does": "In the Brand templates group. Limit 100 requests a minute. Canva Pro and above."
+      },
+      {
+        "name": "list-brand-kits",
+        "does": "In the Brand templates group. Limit 100 requests a minute. Canva Pro and above."
+      },
+      {
+        "name": "comment-on-design",
+        "does": "In the Comments group. Limit 100 requests a minute. All plans."
+      },
+      {
+        "name": "upload-asset-from-url",
+        "does": "In the Assets group. Limit 30 requests a minute. All plans."
+      },
+      {
+        "name": "generate-image",
+        "does": "Limit 10 requests a minute. All plans."
+      },
+      {
+        "name": "create-folder",
+        "does": "Limit 20 requests a minute. All plans."
+      },
+      {
+        "name": "perform-editing-operations",
+        "does": "Limit 50 requests a minute. All plans."
+      },
+      {
+        "name": "copy-design",
+        "does": "Limit 20 requests a minute. All plans."
+      },
+      {
+        "name": "merge-designs",
+        "does": "Limit 100 requests a minute. All plans."
+      }
+    ],
+    "source": {
+      "url": "https://www.canva.dev/docs/apps/mcp/tools/",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "The Canva MCP server uses OAuth. Each user signs in on their own and needs a Canva account.",
+      "Canva does not support one shared login for a whole organisation. Designs, assets and permissions are kept per user.",
+      "What the assistant can do matches that user's access level to each design or asset.",
+      "Editing needs edit permission on the specific design or asset.",
+      "On the developer route, the app identifies itself with the client ID and client secret from its Credentials page in the Developer Portal."
+    ],
+    "source": {
+      "url": "https://www.canva.dev/docs/apps/mcp/access/",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "canva-ai-connector-claude",
+      "label": "vendor-docs",
+      "needs": "Be signed in to the correct Canva account. These are the desktop browser steps.",
+      "steps": [
+        {
+          "text": "Open Claude and go to Settings."
+        },
+        {
+          "text": "Select Connectors."
+        },
+        {
+          "text": "Find Canva in the list and select it."
+        },
+        {
+          "text": "Follow the prompts to connect your Canva account. You may be asked to sign in and authorize Canva."
+        },
+        {
+          "text": "Start a new chat and select the settings icon."
+        },
+        {
+          "text": "In the Connectors section, toggle Canva on."
+        },
+        {
+          "text": "To check it worked: in Settings, then Connectors, Canva shows as connected, and in a chat's settings Canva is toggled on."
+        }
+      ],
+      "source": {
+        "url": "https://www.canva.com/help/connect-claude-to-canva/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "canva-ai-connector-chatgpt",
+      "label": "vendor-docs",
+      "needs": "A ChatGPT account and a Canva account (any plan, including Free). On ChatGPT Business or Enterprise, your workspace admin needs to enable Apps & Connectors first. These are the desktop steps.",
+      "steps": [
+        {
+          "text": "Open ChatGPT and select Settings."
+        },
+        {
+          "text": "Select Plugins."
+        },
+        {
+          "text": "Select the plus button and follow the prompts to connect your Canva account. You may be asked to sign in and authorize Canva."
+        },
+        {
+          "text": "To check it worked: open Plugins in ChatGPT and confirm Canva appears as connected or enabled."
+        },
+        {
+          "text": "In a chat with Canva turned on, describe what you want to create and say you want it in Canva. Preview the options, then select one to open it in Canva."
+        }
+      ],
+      "source": {
+        "url": "https://www.canva.com/help/connect-chatgpt-to-canva/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "canva-mcp",
+      "label": "vendor-docs",
+      "needs": "This is the route from Canva's developer quickstart. It starts with creating an app in Canva's Developer Portal.",
+      "steps": [
+        {
+          "text": "Open Your apps in the Canva Developer Portal and click Create an app. Enter an App name, choose who can use your app, accept the Developer Terms and click Create app."
+        },
+        {
+          "text": "Go to Outside Canva and click Start integrating."
+        },
+        {
+          "text": "On Outside Canva > Configuration, under Integration methods, turn on the Canva MCP toggle."
+        },
+        {
+          "text": "On Outside Canva > Configuration, under Credentials, note the Client ID. Click Generate secret and store the secret. It is not shown again."
+        },
+        {
+          "text": "On Outside Canva > Redirect URLs, enter the URL that Canva sends users back to after they authorize your AI application."
+        },
+        {
+          "text": "In VS Code, add this MCP setup. It reaches Canva's remote server through the `mcp-remote` npm package.",
+          "code": "{\n  \"servers\": {\n    \"Canva\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"mcp-remote@latest\",\n        \"https://api.canva.com/connect/v1/mcp\"\n      ]\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "When you use a Canva tool, you are asked to log in and allow your assistant to access Canva. After the 'authorization successful' message you are sent back to your assistant."
+        },
+        {
+          "text": "Test it with a simple question, for example: Show me my most recently edited Canva design. Approve the tool use when your assistant asks."
+        }
+      ],
+      "source": {
+        "url": "https://www.canva.dev/docs/apps/quickstart/",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Canva will not connect to your assistant.",
+      "fix": "Confirm you are signed in to the correct Canva account. On Teams, Education or Enterprise, ask your admin to check that third-party integrations and Canva's AI Connector are enabled. Then disconnect Canva in your assistant and reconnect it.",
+      "source": {
+        "url": "https://www.canva.com/help/mcp-agent-setup/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "You get \"access denied\".",
+      "fix": "Your admin may have turned off Canva's AI Connector, or your account may not have the feature you are trying to use (for example, autofill). Ask your admin to enable the connector and check your plan has the feature.",
+      "source": {
+        "url": "https://www.canva.com/help/mcp-agent-setup/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "In Claude, Canva is connected but not available in a chat.",
+      "fix": "Start a new chat and make sure Canva is toggled on in the chat's connector settings. If it worked before and stopped, disconnect Canva in Claude, then reconnect it.",
+      "source": {
+        "url": "https://www.canva.com/help/connect-claude-to-canva/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "In ChatGPT, you cannot find Canva under Plugins, or it is connected but not working.",
+      "fix": "On a managed workspace (Business or Enterprise), ask your workspace admin to enable Apps & Connectors. Close and reopen ChatGPT and try again. If that fails, disconnect Canva, then reconnect it.",
+      "source": {
+        "url": "https://www.canva.com/help/connect-chatgpt-to-canva/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "A request times out, most often when generating a design.",
+      "fix": "`generate-design` can take longer than other tools. Canva recommends raising the timeout to 60 seconds.",
+      "source": {
+        "url": "https://www.canva.dev/docs/apps/mcp/troubleshooting/",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Show me my most recently edited Canva design"
+    ],
+    "source": {
+      "url": "https://www.canva.dev/docs/apps/quickstart/",
+      "read": "2026-12-13"
+    }
+  },
+  "limits": {
+    "items": [
+      "Each tool has its own limit in requests a minute. Examples: generating a design 20, exporting a design 20, searching designs 100, generating an image 10.",
+      "Tools with no limit of their own share a default cap of 300 requests a minute per user, counted across all of that user's MCP clients.",
+      "Autofill, brand templates, brand kits and resizing need Canva Pro or above. All other tools work on all plans.",
+      "Free plans export in standard quality. Pro and above get lossless PNG, transparent backgrounds and premium element export.",
+      "On any plan an export may fail with `license_required` if the design contains premium elements."
+    ],
+    "source": {
+      "url": "https://www.canva.dev/docs/apps/mcp/tools/",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "2026-12-13 editor pass: the canva.com help pages block scripts (403) but open in a normal browser. Read by hand in the browser on 2026-12-13: /help/mcp-agent-setup/ (hub: availability, admin controls, two troubleshooting sections), /help/connect-claude-to-canva/ and /help/connect-chatgpt-to-canva/ (steps). Canva's hub lists four assistants: ChatGPT, Claude, Gemini, Microsoft Copilot. It gives no Cursor, VS Code or Claude Code steps; the only route for those is the developer one on canva.dev (create an app in the Developer Portal first), which is what the VS Code block is. The ChatGPT step 'Select the plus button' is an icon with no text on Canva's page (a plus sign). The nightly docs check will show these help links as 'not checked' because Canva refuses scripts. Anthropic's directory page https://claude.com/marketplace/connectors/canva lists the address https://mcp.canva.com/mcp; not used on the page because Canva's own help does not give it. The canva.dev tools page has names, rate limits and plans but no descriptions."
+}

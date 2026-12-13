@@ -1,0 +1,259 @@
+{
+  "slug": "xero",
+  "name": "Xero",
+  "status": "ok",
+  "jobs": [
+    "online-stores"
+  ],
+  "about": "Xero is online accounting software for small businesses and their accountants.",
+  "summary": "Xero publishes a read-only connector for Claude: you can ask about profit, cash, invoices and customers and get links back to the Xero record. For developers, Xero also has a remote MCP server and an open-source MCP server that can read and write.",
+  "connectors": [
+    {
+      "id": "xero-connector-claude",
+      "name": "Xero connector for Claude",
+      "kind": "official",
+      "maker": "Xero",
+      "type": "builtin",
+      "assistant": "claude",
+      "auth": "oauth",
+      "authNote": "You add Xero from Claude's connectors directory, sign in with your Xero login and choose the organization. It is read only.",
+      "docs": "https://www.xero.com/us/ai-in-accounting/claude/",
+      "stage": "unknown",
+      "cost": "Adding the connector is free. You need an active Xero subscription and a Claude account on a free or paid plan.",
+      "source": {
+        "url": "https://www.xero.com/us/ai-in-accounting/claude/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "xero-remote-mcp",
+      "name": "Xero Developer Remote MCP",
+      "kind": "official",
+      "maker": "Xero",
+      "type": "hosted",
+      "url": "https://api.xero.com/mcp/v1",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "For developers who build their own agents and apps. It needs your own Xero developer app and uses OAuth 2.0 with PKCE, with no client secret. It can read and write Xero data.",
+      "docs": "https://developer.xero.com/faq/remote-mcp",
+      "stage": "unknown",
+      "cost": "Included for apps on paid Xero developer plans. Apps on the free plan can use it with the demo organisation only.",
+      "source": {
+        "url": "https://developer.xero.com/faq/remote-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "xero-mcp-server",
+      "name": "Xero MCP Server",
+      "kind": "official",
+      "maker": "Xero",
+      "type": "package",
+      "package": {
+        "registry": "npm",
+        "name": "@xeroapi/xero-mcp-server"
+      },
+      "repo": "https://github.com/XeroAPI/xero-mcp-server",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "For developers. It runs on your own computer. You create a Custom Connection in your Xero developer account and give the server its client ID and client secret. A bearer token is the other option.",
+      "docs": "https://github.com/XeroAPI/xero-mcp-server",
+      "stage": "unknown",
+      "source": {
+        "url": "https://github.com/XeroAPI/xero-mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Answer plain questions about your profit, cash, invoices and customers",
+      "Give links back to the Xero report, invoice or contact it used, so you can check the details",
+      "Compare quarters and draft an agenda to share with your accountant or bookkeeper",
+      "Find invoices with the same customer and amount, to check for duplicates",
+      "List top customers by revenue and show profit and loss over several quarters",
+      "Switch between your organizations, or between clients if you are an accountant or bookkeeper"
+    ],
+    "source": {
+      "url": "https://www.xero.com/us/ai-in-accounting/claude/",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "list-invoices",
+        "does": "Gets a list of invoices."
+      },
+      {
+        "name": "list-contacts",
+        "does": "Gets a list of contacts from Xero."
+      },
+      {
+        "name": "list-accounts",
+        "does": "Gets a list of accounts."
+      },
+      {
+        "name": "list-bank-transactions",
+        "does": "Gets a list of bank account transactions."
+      },
+      {
+        "name": "list-payments",
+        "does": "Gets a list of payments."
+      },
+      {
+        "name": "list-profit-and-loss",
+        "does": "Gets a profit and loss report."
+      },
+      {
+        "name": "list-report-balance-sheet",
+        "does": "Gets a balance sheet report."
+      },
+      {
+        "name": "list-trial-balance",
+        "does": "Gets a trial balance report."
+      },
+      {
+        "name": "list-aged-receivables-by-contact",
+        "does": "Gets aged receivables for a contact."
+      },
+      {
+        "name": "create-invoice",
+        "does": "Creates a new invoice."
+      },
+      {
+        "name": "update-invoice",
+        "does": "Updates an existing draft invoice."
+      },
+      {
+        "name": "create-contact",
+        "does": "Creates a new contact."
+      },
+      {
+        "name": "create-payment",
+        "does": "Creates a new payment."
+      },
+      {
+        "name": "create-quote",
+        "does": "Creates a new quote."
+      },
+      {
+        "name": "create-bank-transaction",
+        "does": "Creates a new bank transaction."
+      }
+    ],
+    "source": {
+      "url": "https://github.com/XeroAPI/xero-mcp-server",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "The connector is read only and follows your Xero permissions.",
+      "Claude cannot create, edit, approve, reconcile or pay anything in Xero. To change something, follow the link back to Xero and do it yourself.",
+      "You sign in with your Xero login and choose which organization to use.",
+      "Xero says connector data is limited to your session and the connected organization, and is not combined across organizations.",
+      "Xero says connector data is not used to train Anthropic models. Your Claude plan and settings control how conversation data is used.",
+      "You can disconnect at any time from Claude or from Xero."
+    ],
+    "source": {
+      "url": "https://www.xero.com/us/ai-in-accounting/claude/",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "xero-connector-claude",
+      "label": "vendor-docs",
+      "needs": "An active Xero subscription and a Claude account on a free or paid plan.",
+      "steps": [
+        {
+          "text": "Sign in to Claude and add Xero from the connectors directory.",
+          "code": "https://claude.ai/directory/connectors/xero",
+          "lang": "text"
+        },
+        {
+          "text": "Sign in with your Xero login to connect your account."
+        },
+        {
+          "text": "Choose the Xero organization you want to use."
+        },
+        {
+          "text": "Start asking Claude about your profit, cash, invoices and customers."
+        }
+      ],
+      "source": {
+        "url": "https://www.xero.com/us/ai-in-accounting/claude/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude",
+      "connector": "xero-mcp-server",
+      "label": "vendor-docs",
+      "needs": "For developers. Claude Desktop, Node.js v18 or higher, and a Xero developer account with a Custom Connection that has all the scopes the README lists.",
+      "steps": [
+        {
+          "text": "Set up a Custom Connection in your Xero developer account and note its client ID and client secret.",
+          "code": "https://developer.xero.com/documentation/guides/oauth2/custom-connections/",
+          "lang": "text"
+        },
+        {
+          "text": "In Claude Desktop go to Settings, then Developer, then Edit config, and add this to your `claude_desktop_config.json` file with your own values.",
+          "code": "{\n  \"mcpServers\": {\n    \"xero\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@xeroapi/xero-mcp-server@latest\"],\n      \"env\": {\n        \"XERO_CLIENT_ID\": \"your_client_id_here\",\n        \"XERO_CLIENT_SECRET\": \"your_client_secret_here\",\n        \"XERO_SCOPES\": \"accounting.invoices accounting.contacts accounting.settings\"\n      }\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "The `XERO_SCOPES` line is optional. If you leave it out, the server uses its default scopes."
+        }
+      ],
+      "source": {
+        "url": "https://github.com/XeroAPI/xero-mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You use Node Version Manager (nvm) and run the local server from Claude Desktop.",
+      "fix": "Change `\"command\": \"npx\"` to the full path of the `npx` program inside your nvm folder.",
+      "source": {
+        "url": "https://github.com/XeroAPI/xero-mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Payroll questions do not work with the local server.",
+      "fix": "Payroll queries need the organisation's region to be NZ or UK.",
+      "source": {
+        "url": "https://github.com/XeroAPI/xero-mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Ask for each client's cash, customer balances and monthly profit changes, to prepare weekly client briefings.",
+      "Ask for invoices with the same customer and amount, to check for duplicate invoices.",
+      "Ask for top customers by revenue and four quarters of profit and loss, then draft agenda items."
+    ],
+    "source": {
+      "url": "https://www.xero.com/us/ai-in-accounting/claude/",
+      "read": "2026-12-13"
+    }
+  },
+  "limits": {
+    "items": [
+      "The Remote MCP has the same limits as the Xero API: 1,000 calls a day per organisation for apps on the free plan and 5,000 a day per organisation on paid plans.",
+      "Each Remote MCP tool call runs against one organisation.",
+      "Version 1 of the Remote MCP tools does not ask you to confirm before changing Xero data. Xero says to tell your agent to confirm with you before it writes anything back.",
+      "Your client must support OAuth 2.0 so it can start the PKCE sign-in."
+    ],
+    "source": {
+      "url": "https://developer.xero.com/faq/remote-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "Pages read 2026-12-13 (WebFetch): xero.com/us/ai-in-accounting/claude/ (connector page), developer.xero.com/faq/remote-mcp (FAQ), github.com/XeroAPI/xero-mcp-server (README; blocks checked against the raw README; GitHub API: not archived, last push 2026-11-10, 401 stars). COULD NOT READ: (1) developer.xero.com/documentation/guides/remote-mcp/overview/ renders only with JavaScript ('This app works with JavaScript enabled'), so the Remote MCP setup steps for Claude Desktop, Claude Code, Cursor and VS Code that the FAQ mentions are NOT in this file. The editor should open that page in a browser and add them. /documentation/guides/remotemcp answered 'Not Authorized'. (2) central.xero.com/s/article/Connect-Xero-using-the-Xero-connector-in-Claude (the full setup guide the connector page links to) came back empty; the Claude steps here are the four short steps on the xero.com page. (3) devblog.xero.com post on Remote MCP general availability returned 403, so I left stage as unknown although a search result title said 'generally available'. (4) The example prompts are the connector page's use cases, summarised by the reader, not word-for-word prompts; the editor should replace them with the page's exact wording or drop the block. (5) A Xero plugin for ChatGPT is mentioned on Xero's blog (search result only); I did not open a Xero page with steps, so no ChatGPT block. (6) `tools` are from the local open-source server (51 commands); the Claude connector's own tool names are not published on the page read. (7) The FAQ summary said Remote MCP is 'included on paid plans' while a search snippet of the same FAQ said 'Core and above' and that Custom Connection apps are not eligible; re-check the plan wording. No community connectors listed since official ones exist."
+}

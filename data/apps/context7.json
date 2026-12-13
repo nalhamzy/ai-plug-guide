@@ -1,0 +1,172 @@
+{
+  "slug": "context7",
+  "name": "Context7",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Context7 is a service from Upstash that keeps current documentation and code examples for software libraries.",
+  "summary": "Once connected, your assistant can look up the current documentation and code examples for a software library, for the version you use, while it writes code.",
+  "connectors": [
+    {
+      "id": "context7-hosted",
+      "name": "Context7 MCP (remote)",
+      "kind": "official",
+      "maker": "Upstash",
+      "type": "hosted",
+      "url": "https://mcp.context7.com/mcp",
+      "altUrls": [{ "url": "https://mcp.context7.com/mcp/oauth", "note": "Address for assistants that sign in with OAuth instead of an API key." }],
+      "transport": "http",
+      "auth": "api-key",
+      "authNote": "You pass a Context7 API key in an `Authorization: Bearer YOUR_API_KEY` header. Assistants that support OAuth can use the `/mcp/oauth` address and sign in instead.",
+      "docs": "https://context7.com/docs/resources/all-clients",
+      "stage": "unknown",
+      "cost": "The Free plan covers the MCP server with 1,000 API calls a month. Pro is $10 per seat a month with 2,000 calls per seat.",
+      "source": { "url": "https://context7.com/docs/resources/all-clients", "read": "2026-12-13" }
+    },
+    {
+      "id": "context7-local",
+      "name": "@upstash/context7-mcp",
+      "kind": "official",
+      "maker": "Upstash",
+      "type": "package",
+      "package": { "registry": "npm", "name": "@upstash/context7-mcp" },
+      "repo": "https://github.com/upstash/context7",
+      "transport": "stdio",
+      "auth": "api-key",
+      "authNote": "Runs on your computer with npx. You pass your API key with `--api-key`. OAuth is not available for local connections.",
+      "docs": "https://context7.com/docs/resources/all-clients",
+      "stage": "unknown",
+      "source": { "url": "https://context7.com/docs/resources/all-clients", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Find a library by name and get its Context7 ID",
+      "Fetch current documentation and code examples for a library",
+      "Get documentation for the version your project uses",
+      "Put code examples in your programming language first"
+    ],
+    "source": { "url": "https://context7.com/docs/resources/all-clients", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "resolve-library-id", "does": "Resolves a library name to a Context7-compatible library ID." },
+      { "name": "query-docs", "does": "Fetches up-to-date documentation and code examples for a library." }
+    ],
+    "source": { "url": "https://context7.com/docs/resources/all-clients", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "The server has two tools. Both look things up and return text: library matches, or documentation and code examples.",
+      "With an API key, you send the key in a header on each request. Keys start with `ctx7sk`.",
+      "With OAuth, you sign in to Context7 in the browser and choose the Context7 teamspace the connection uses.",
+      "OAuth works only for remote connections. Local connections use an API key.",
+      "The local server fetches documentation from `context7.com`. A remote connection goes to `mcp.context7.com`."
+    ],
+    "source": { "url": "https://context7.com/docs/resources/all-clients", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "context7-hosted",
+      "label": "vendor-docs",
+      "needs": "A Context7 API key.",
+      "steps": [
+        { "text": "Run this command for the remote server. Put your own key in place of `YOUR_API_KEY`.", "code": "claude mcp add --scope user --header \"Authorization: Bearer YOUR_API_KEY\" --transport http context7 https://mcp.context7.com/mcp", "lang": "bash" },
+        { "text": "Or run this command to use the local server instead.", "code": "claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp --api-key YOUR_API_KEY", "lang": "bash" }
+      ],
+      "source": { "url": "https://context7.com/docs/resources/all-clients", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "context7-hosted",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Open Claude Desktop and go to Settings, then Connectors, then Add Custom Connector." },
+        { "text": "Enter the name as `Context7` and this as the remote MCP server URL.", "code": "https://mcp.context7.com/mcp", "lang": "text" }
+      ],
+      "source": { "url": "https://context7.com/docs/resources/all-clients", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "context7-hosted",
+      "label": "vendor-docs",
+      "needs": "ChatGPT on the web. Workspace permissions can block custom MCP servers, the doc says.",
+      "steps": [
+        { "text": "Go to ChatGPT Plugins at `https://chatgpt.com/plugins`, select the plus button, then `Add custom MCP server`." },
+        { "text": "Set Name to `Context7`. Set Description to `Fetch up-to-date documentation and code examples for any library directly from the source`. Set Authentication to `OAuth`. Set Server URL to this address.", "code": "https://mcp.context7.com/mcp/oauth", "lang": "text" },
+        { "text": "Select `I understand and want to continue`, then `Create as a plugin`." },
+        { "text": "Find `Context7` in your plugins, install it and complete the one-time OAuth authorization. During authorization you choose the Context7 teamspace the plugin uses." },
+        { "text": "Start a new chat, type `@` in the prompt box and select `Context7`." }
+      ],
+      "source": { "url": "https://context7.com/docs/resources/all-clients", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "context7-hosted",
+      "label": "vendor-docs",
+      "needs": "A Context7 API key.",
+      "steps": [
+        { "text": "Go to `Cursor Settings`, then `Tools & MCP`, then `New MCP Server`." },
+        { "text": "Paste this into your `~/.cursor/mcp.json` file. To install for one project only, create `.cursor/mcp.json` in the project folder instead.", "code": "{\n  \"mcpServers\": {\n    \"context7\": {\n      \"url\": \"https://mcp.context7.com/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer YOUR_API_KEY\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "To run the server on your computer instead, use this configuration.", "code": "{\n  \"mcpServers\": {\n    \"context7\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@upstash/context7-mcp\", \"--api-key\", \"YOUR_API_KEY\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://context7.com/docs/resources/all-clients", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "context7-hosted",
+      "label": "vendor-docs",
+      "needs": "A Context7 API key.",
+      "steps": [
+        { "text": "Add this to your VS Code MCP config file, `.vscode/mcp.json`.", "code": "{\n  \"servers\": {\n    \"context7\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.context7.com/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer YOUR_API_KEY\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "To run the server on your computer instead, use this configuration.", "code": "{\n  \"servers\": {\n    \"context7\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@upstash/context7-mcp\", \"--api-key\", \"YOUR_API_KEY\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://context7.com/docs/resources/all-clients", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You get rate limit errors.",
+      "fix": "Get an API key at `context7.com/dashboard` and add it to your configuration as an `Authorization: Bearer YOUR_API_KEY` header.",
+      "source": { "url": "https://context7.com/docs/resources/troubleshooting", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You see `401 Unauthorized` errors.",
+      "fix": "Check that your API key is correct and starts with `ctx7sk`. Check that the header is `Authorization: Bearer YOUR_API_KEY` for remote connections, or that `--api-key` is in the arguments for local ones.",
+      "source": { "url": "https://context7.com/docs/resources/troubleshooting", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The local server fails to start with Node.js errors such as `ERR_MODULE_NOT_FOUND`.",
+      "fix": "Make sure Node.js is v20.18.1 or higher and use `@upstash/context7-mcp@latest`. You can also try `bunx` instead of `npx`, or switch to the remote server, which needs no Node.js.",
+      "source": { "url": "https://context7.com/docs/resources/troubleshooting", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You get `404 Not Found` for a library.",
+      "fix": "Check that the library ID has the form `/owner/repo` or `/owner/repo/version`. Search for the library first with the `resolve-library-id` tool, and check that it exists at context7.com.",
+      "source": { "url": "https://context7.com/docs/resources/troubleshooting", "read": "2026-12-13" }
+    },
+    {
+      "problem": "ChatGPT says the Context7 sign-in expired.",
+      "fix": "Open your ChatGPT plugins, find `Context7` and reconnect it to run the OAuth authorization again.",
+      "source": { "url": "https://context7.com/docs/resources/all-clients", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Create a Next.js proxy that checks for a valid JWT in cookies and redirects unauthenticated users to `/login`. use context7",
+      "Configure a Cloudflare Worker script to cache JSON API responses for five minutes. use context7",
+      "Implement basic authentication with Supabase. use library /supabase/supabase for API and docs."
+    ],
+    "source": { "url": "https://github.com/upstash/context7", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Free plan: 1,000 API calls each month, shared across the MCP server, the CLI, the Search API and the REST API.",
+      "When a Free account uses all 1,000 calls, requests stop until the next month. Each day until then the account gets 20 bonus calls.",
+      "Pro: 2,000 calls per seat a month, then $5 per 1,000 extra calls.",
+      "Private repositories are not on the Free plan."
+    ],
+    "source": { "url": "https://context7.com/docs/plans-pricing", "read": "2026-12-13" }
+  },
+  "notes": "Read 2026-12-13: github.com/upstash/context7 README (raw), context7.com/docs/resources/all-clients, /docs/resources/troubleshooting, /docs/plans-pricing (read through their .md versions, same content; the HTML URLs return 200). All steps blocks point at the hosted connector; the Claude Code, Cursor and VS Code blocks also give the local-server variant from the same accordion. The Claude Desktop remote step on the page gives no sign-in detail (only name and URL), so nothing more is written; the page also has a local config for Claude Desktop that is not included. The VS Code section recommends a 'Context7 VS Code extension' from the Marketplace first; not written up because the page defers details to another page I did not open. The README also recommends `npx ctx7 setup` (CLI, needs Node.js 22.13+), which can set up MCP mode automatically; not written as steps. Cost on the hosted connector comes from the plans-pricing page, not the all-clients page. Stage not stated."
+}

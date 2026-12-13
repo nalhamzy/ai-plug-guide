@@ -1,0 +1,15 @@
+{
+ "first": "2026-12-13",
+ "events": [],
+ "package": {
+  "version": "0.6.2",
+  "released": "2024-12-04",
+  "checked": "2026-12-13"
+ },
+ "docs": {
+  "state": "ok",
+  "http": 200,
+  "since": "2026-12-13",
+  "checked": "2026-12-13"
+ }
+}

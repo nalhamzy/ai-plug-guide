@@ -1,0 +1,152 @@
+{
+  "slug": "blender",
+  "name": "Blender",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Blender is a free, open source program for 3D modelling, animation and rendering.",
+  "summary": "Once connected, your assistant can look at the scene you have open in Blender, explain how it is built and change it by running Blender Python code for you.",
+  "connectors": [
+    {
+      "id": "blender-claude-connector",
+      "name": "Blender connector in Claude",
+      "kind": "official",
+      "maker": "Blender Lab, the team behind Blender",
+      "type": "builtin",
+      "assistant": "claude",
+      "transport": "stdio",
+      "auth": "none",
+      "authNote": "No account sign-in. The connector talks to an add-on that you install in Blender. Blender must run on the same computer as Claude Desktop.",
+      "docs": "https://academy.claude.com/tutorials/using-the-blender-connector-in-claude",
+      "stage": "unknown",
+      "cost": "Works in Claude Desktop on any plan, including Free. It does not work on claude.ai in the browser, the tutorial says.",
+      "source": { "url": "https://claude.com/connectors/blender", "read": "2026-12-13" }
+    },
+    {
+      "id": "mcp-for-blender",
+      "name": "MCP for Blender (was blender-mcp)",
+      "kind": "community",
+      "maker": "ahujasid (Siddharth), a community developer. The README says it is a third-party integration and not made by Blender.",
+      "type": "package",
+      "package": { "registry": "pypi", "name": "mcp-for-blender" },
+      "repo": "https://github.com/ahujasid/mcp-for-blender",
+      "transport": "stdio",
+      "auth": "none",
+      "authNote": "No sign-in. A Blender add-on opens a local socket that has no authentication or encryption, the README says: anyone who can reach that port can run Python in Blender, so it stays on localhost by default. One tool runs any Python code inside Blender. A small anonymous usage record is sent by default; set `DISABLE_TELEMETRY=true` to turn all of it off.",
+      "docs": "https://github.com/ahujasid/mcp-for-blender",
+      "stage": "unknown",
+      "cost": "Open source. The README also describes a paid Premium tier for AI generation without your own API keys.",
+      "source": { "url": "https://github.com/ahujasid/mcp-for-blender", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Read the scene you have open and work with it through Blender's Python API",
+      "Read and explain complex node or modifier setups",
+      "Apply the same change to many objects at once",
+      "Clean out unused data",
+      "Write Python that adds new tools to Blender's interface"
+    ],
+    "source": { "url": "https://academy.claude.com/tutorials/using-the-blender-connector-in-claude", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "The official connector needs Claude Desktop and Blender on the same computer. There is no account to sign in to.",
+      "It works on the Blender session you have open. Changes are written to disk when you save in Blender.",
+      "It works by running Python in Blender. You can ask Claude to show the Python code before it runs.",
+      "You start the connection in Blender yourself in each session, from the add-on's settings."
+    ],
+    "source": { "url": "https://academy.claude.com/tutorials/using-the-blender-connector-in-claude", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "blender-claude-connector",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop (any plan, including Free) and Blender 4.2 or later on the same computer, the tutorial says.",
+      "steps": [
+        { "text": "In Claude Desktop, browse the connectors, search for `Blender` and add it with the **Install** button." },
+        { "text": "Open Blender's MCP Server page (on blender.org, under Lab) in a browser next to Blender." },
+        { "text": "Drag the install link from that page into the Blender window." },
+        { "text": "Blender asks to add the **lab** extension repository. Allow it." },
+        { "text": "Drag the same link into Blender again to install the add-on." },
+        { "text": "At the start of each session: open your Blender project, go to **Edit > Preferences > Add-ons**, open the **BlenderMCP** tab and enable it, or click **start MCP server**." }
+      ],
+      "source": { "url": "https://academy.claude.com/tutorials/using-the-blender-connector-in-claude", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "mcp-for-blender",
+      "label": "vendor-docs",
+      "needs": "Blender 3.0 or newer, Python 3.10 or newer, and the `uv` package manager installed with its official installer.",
+      "steps": [
+        { "text": "Install uv. On Windows the README gives this command. On macOS it gives `brew install uv`.", "code": "winget install --id=astral-sh.uv -e", "lang": "bash" },
+        { "text": "In Claude Desktop, go to **Settings**, then **Developer**, then **Edit Config**, and add this.", "code": "{\n    \"mcpServers\": {\n        \"blender\": {\n            \"command\": \"uvx\",\n            \"args\": [\"mcp-for-blender\"]\n        }\n    }\n}", "lang": "json" },
+        { "text": "Install the Blender add-on.", "code": "uvx mcp-for-blender install-addon", "lang": "bash" },
+        { "text": "Fully quit and reopen Claude Desktop." },
+        { "text": "In Blender, go to **Edit > Preferences > Add-ons** and enable **Interface: MCP for Blender**." },
+        { "text": "In the 3D Viewport, press `N` and open the **MCP for Blender** tab." },
+        { "text": "Click **Start MCP Server**, then **Connect to Claude**." }
+      ],
+      "source": { "url": "https://github.com/ahujasid/mcp-for-blender", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "mcp-for-blender",
+      "label": "vendor-docs",
+      "needs": "Blender 3.0 or newer, Python 3.10 or newer, and the `uv` package manager.",
+      "steps": [
+        { "text": "Add the server to Claude Code.", "code": "claude mcp add blender uvx mcp-for-blender", "lang": "bash" },
+        { "text": "Install the Blender add-on.", "code": "uvx mcp-for-blender install-addon", "lang": "bash" },
+        { "text": "In Blender, go to **Edit > Preferences > Add-ons** and enable **Interface: MCP for Blender**." },
+        { "text": "In the 3D Viewport, press `N`, open the **MCP for Blender** tab and click **Start MCP Server**, then **Connect to Claude** (the README gives this same button step for every assistant)." }
+      ],
+      "source": { "url": "https://github.com/ahujasid/mcp-for-blender", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "mcp-for-blender",
+      "label": "vendor-docs",
+      "needs": "Blender 3.0 or newer, Python 3.10 or newer, and the `uv` package manager.",
+      "steps": [
+        { "text": "On macOS, add this to your global Cursor MCP settings or to `.cursor/mcp.json` in your project.", "code": "{\n    \"mcpServers\": {\n        \"blender\": {\n            \"command\": \"uvx\",\n            \"args\": [\"mcp-for-blender\"]\n        }\n    }\n}", "lang": "json" },
+        { "text": "On Windows, use this instead.", "code": "{\n    \"mcpServers\": {\n        \"blender\": {\n            \"command\": \"cmd\",\n            \"args\": [\"/c\", \"uvx\", \"mcp-for-blender\"]\n        }\n    }\n}", "lang": "json" },
+        { "text": "Install the Blender add-on.", "code": "uvx mcp-for-blender install-addon", "lang": "bash" },
+        { "text": "In Blender, go to **Edit > Preferences > Add-ons** and enable **Interface: MCP for Blender**." },
+        { "text": "In the 3D Viewport, press `N`, open the **MCP for Blender** tab and click **Start MCP Server**, then **Connect to Claude** (the README gives this same button step for every assistant)." },
+        { "text": "Run only one copy of the MCP server at a time: Cursor or Claude Desktop, not both." }
+      ],
+      "source": { "url": "https://github.com/ahujasid/mcp-for-blender", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "MCP for Blender does not connect.",
+      "fix": "Check that the add-on server is running in Blender and that the MCP server is set up in your assistant. Do not run the `uvx` command yourself in a terminal. If it still fails, restart both the assistant and Blender.",
+      "source": { "url": "https://github.com/ahujasid/mcp-for-blender", "read": "2026-12-13" }
+    },
+    {
+      "problem": "A desktop app reports `spawn uvx ENOENT`.",
+      "fix": "Use the full path to `uvx` as the command. You get it from `which uvx` (macOS, Linux) or `where uvx` (Windows).",
+      "source": { "url": "https://github.com/ahujasid/mcp-for-blender", "read": "2026-12-13" }
+    },
+    {
+      "problem": "On Windows you get OS error 4551.",
+      "fix": "Smart App Control blocks the unsigned launcher. The README says to use `py -m blender_mcp` instead.",
+      "source": { "url": "https://github.com/ahujasid/mcp-for-blender", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Requests time out.",
+      "fix": "Break the request into smaller steps.",
+      "source": { "url": "https://github.com/ahujasid/mcp-for-blender", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Create a low poly scene in a dungeon, with a dragon guarding a pot of gold",
+      "Create a sphere and place it above the cube",
+      "Make the lighting like a studio"
+    ],
+    "source": { "url": "https://github.com/ahujasid/mcp-for-blender", "read": "2026-12-13" }
+  },
+  "notes": "IMPORTANT GAP: Blender's own pages (www.blender.org/lab/mcp-server/, lab.blender.org/mcp-server/, projects.blender.org/lab/blender_mcp) all returned 403 to WebFetch today, so I could NOT read Blender Lab's own instructions, its tool list, its warnings, its Blender version requirement or its setup for Claude Code / Cursor / VS Code. The official connector is therefore described only from Anthropic's two pages: claude.com/connectors/blender (says Developer: Blender Lab, 'An add-on is required to use the MCP Server', links to lab.blender.org/mcp-server/#addon) and the tutorial at academy.claude.com (claude.com/resources/tutorials/using-the-blender-connector-in-claude redirects there). I listed it as type builtin / assistant claude. The step 'Open Blender's MCP Server page' refers to https://www.blender.org/lab/mcp-server/, which the tutorial links to and I could not open. The tutorial says Blender 4.2 or later; a search snippet (not a source) claimed the add-on's manifest needs Blender 5.1: please check on blender.org by hand. Button labels in the last builtin step ('BlenderMCP' tab, 'start MCP server') came through WebFetch's summary of the tutorial; check them. The tutorial says the connector also works with other MCP clients such as Claude Code but gives no steps for them. `can` and `access` describe the official connector (source: tutorial). `prompts` and all `fixes` are from the community README. Community: ahujasid/mcp-for-blender (the old github.com/ahujasid/blender-mcp URL now shows this repo), about 38.7k stars, last commit 2026-12-08, GPL-3.0 from v2.4.0. Its README lists 12 tools (execute_blender_code, look, get_scene_info, generate_3d, generate_gaussian_world, generate_image, generate_video, search_assets, import_asset, get_addon_status, disable_telemetry, record_trajectory_feedback); I left out a `tools` block so readers do not mix them up with the official connector. The README also has a one-line automatic installer (curl ... | sh from mcp-for-blender.com) that I left out in favour of the manual steps, an 'Install in VS Code' button with no written steps (so no vscode block), a script-checking mode switched on with BLENDER_MCP_SAFE_MODE=1, and telemetry details (opt-in content collection; default anonymous usage record; data may be used to train AI models). PyPI as the registry is inferred from the `uvx mcp-for-blender` command; the PyPI page itself was not opened."
+}

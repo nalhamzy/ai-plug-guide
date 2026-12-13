@@ -1,0 +1,326 @@
+{
+  "slug": "quickbooks",
+  "name": "QuickBooks",
+  "status": "ok",
+  "jobs": [
+    "online-stores"
+  ],
+  "about": "QuickBooks is accounting software from Intuit for small businesses.",
+  "summary": "Intuit publishes a QuickBooks plugin for Claude and one for ChatGPT, for US customers. Once connected, you can ask about your books, run reports, sort bank transactions and create and send invoices from the chat. Developers can also run Intuit's QuickBooks Online MCP server on their own computer.",
+  "connectors": [
+    {
+      "id": "quickbooks-plugin-claude",
+      "name": "Intuit QuickBooks plugin for Claude",
+      "kind": "official",
+      "maker": "Intuit",
+      "type": "builtin",
+      "assistant": "claude",
+      "auth": "oauth",
+      "authNote": "You add it from the Claude directory. When Claude asks, you sign in to QuickBooks and approve access.",
+      "docs": "https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/use-quickbooks-connector-claude/L3YBlo6Ht_US_en_US",
+      "stage": "unknown",
+      "stageNote": "Intuit's article says it is available to US customers only for now. An older QuickBooks connector in Claude is marked Retiring and works until January 2027.",
+      "cost": "Works with any Claude plan, free or paid. You need an active QuickBooks or Intuit Enterprise Suite subscription, or a QuickBooks Free account, which you can create during setup.",
+      "source": {
+        "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/use-quickbooks-connector-claude/L3YBlo6Ht_US_en_US",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "quickbooks-plugin-chatgpt",
+      "name": "Intuit QuickBooks plugin in ChatGPT",
+      "kind": "official",
+      "maker": "Intuit",
+      "type": "builtin",
+      "assistant": "chatgpt",
+      "auth": "oauth",
+      "authNote": "You connect it from the Plugins list in ChatGPT and sign in to your QuickBooks Online account.",
+      "docs": "https://quickbooks.intuit.com/learn-support/en-us/help-article/mobile-and-apps/connect-quickbooks-online-chatgpt/L0RDe9RPd_US_en_US",
+      "stage": "unknown",
+      "stageNote": "Intuit's article says it is available to US QuickBooks Online customers for now.",
+      "cost": "Needs an active QuickBooks Online subscription and a ChatGPT account.",
+      "source": {
+        "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/mobile-and-apps/connect-quickbooks-online-chatgpt/L0RDe9RPd_US_en_US",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "quickbooks-online-mcp-server",
+      "name": "QuickBooks Online MCP Server",
+      "kind": "official",
+      "maker": "Intuit",
+      "type": "package",
+      "repo": "https://github.com/intuit/quickbooks-online-mcp-server",
+      "transport": "stdio",
+      "auth": "oauth",
+      "authNote": "For developers. It runs on your own computer. You must register your own app on the Intuit Developer Portal and complete a one-time sign-in in the browser. Intuit does not offer per-user API keys.",
+      "docs": "https://github.com/intuit/quickbooks-online-mcp-server",
+      "stage": "unknown",
+      "source": {
+        "url": "https://github.com/intuit/quickbooks-online-mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Make Profit and Loss and cash flow reports and build dashboards",
+      "Review and categorize bank feed transactions and create bank rules",
+      "Reconcile accounts and manage bills",
+      "Create, update, send, duplicate and delete invoices and estimates",
+      "Send payment reminders and create payment links",
+      "Add customers or products",
+      "Attach receipts to transactions",
+      "Look up payroll data and preview payroll",
+      "Import transactions and check the import status"
+    ],
+    "source": {
+      "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/use-quickbooks-connector-claude/L3YBlo6Ht_US_en_US",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "get_profit_and_loss",
+        "does": "Income and expenses over a period."
+      },
+      {
+        "name": "get_balance_sheet",
+        "does": "A snapshot of assets, liabilities and equity."
+      },
+      {
+        "name": "get_cash_flow",
+        "does": "Cash coming in and going out."
+      },
+      {
+        "name": "get_trial_balance",
+        "does": "Debit and credit balances."
+      },
+      {
+        "name": "get_general_ledger",
+        "does": "The complete transaction history."
+      },
+      {
+        "name": "get_customer_sales",
+        "does": "Sales by customer."
+      },
+      {
+        "name": "get_aged_receivables",
+        "does": "Outstanding customer invoices."
+      },
+      {
+        "name": "get_customer_balance",
+        "does": "Current customer balances."
+      },
+      {
+        "name": "get_aged_payables",
+        "does": "Outstanding vendor bills."
+      },
+      {
+        "name": "get_vendor_expenses",
+        "does": "Expenses by vendor."
+      },
+      {
+        "name": "send_invoice",
+        "does": "Emails an invoice to the customer. This cannot be undone."
+      },
+      {
+        "name": "send_estimate",
+        "does": "Emails an estimate to the customer. This cannot be undone."
+      }
+    ],
+    "source": {
+      "url": "https://github.com/intuit/quickbooks-online-mcp-server",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "You sign in to QuickBooks and approve access. Sign in as the QuickBooks user whose company you want to use.",
+      "Nothing is saved to your books until you approve it. Claude waits for your OK before it creates, updates, deletes, voids or sends anything.",
+      "Every change is recorded in the QuickBooks audit history.",
+      "You can undo bank feed changes and finished reconciliations. Emails sent to customers cannot be unsent.",
+      "Intuit says its agreement limits how Anthropic can use QuickBooks information, including for general-purpose model training. Anthropic may use shared information to improve the connector experience.",
+      "You disconnect and reconnect from the Connectors menu in Claude (Settings, then Connectors)."
+    ],
+    "source": {
+      "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/use-quickbooks-connector-claude/L3YBlo6Ht_US_en_US",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "quickbooks-plugin-claude",
+      "label": "vendor-docs",
+      "needs": "US customers only for now, the article says. Any Claude plan. A QuickBooks or Intuit Enterprise Suite subscription, or a QuickBooks Free account.",
+      "steps": [
+        {
+          "text": "Go to the Claude marketplace and find the Intuit QuickBooks plugin.",
+          "code": "https://claude.ai/directory/connectors/quickbooks",
+          "lang": "text"
+        },
+        {
+          "text": "Select Add."
+        },
+        {
+          "text": "Ask Claude to do a QuickBooks task, such as catching up on your bank feed."
+        },
+        {
+          "text": "When asked, sign in to QuickBooks and approve access."
+        },
+        {
+          "text": "Once connected, ask Claude your financial questions."
+        }
+      ],
+      "source": {
+        "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/use-quickbooks-connector-claude/L3YBlo6Ht_US_en_US",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "quickbooks-plugin-chatgpt",
+      "label": "vendor-docs",
+      "needs": "US QuickBooks Online customers only for now, the article says. An active QuickBooks Online subscription and a ChatGPT account.",
+      "steps": [
+        {
+          "text": "In ChatGPT, open Plugins from the sidebar."
+        },
+        {
+          "text": "Search for Intuit QuickBooks, or go straight to this address. Then select Connect Intuit QuickBooks.",
+          "code": "https://chatgpt.com/plugins/quickbooks",
+          "lang": "text"
+        },
+        {
+          "text": "Sign in to your QuickBooks Online account, or create one. You are sent back to ChatGPT."
+        },
+        {
+          "text": "From the Intuit QuickBooks plugin, select Start chat."
+        },
+        {
+          "text": "To check it works, ask a simple question about your account, such as your company name or your open invoices."
+        }
+      ],
+      "source": {
+        "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/mobile-and-apps/connect-quickbooks-online-chatgpt/L0RDe9RPd_US_en_US",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude",
+      "connector": "quickbooks-online-mcp-server",
+      "label": "vendor-docs",
+      "needs": "For developers. Claude Desktop, Node.js with npm, and an app on the Intuit Developer Portal. A sandbox company is fine.",
+      "steps": [
+        {
+          "text": "Create an Intuit Developer app and note the client ID and client secret."
+        },
+        {
+          "text": "Complete the sign-in once from a clone of the repository. Fill `QUICKBOOKS_CLIENT_ID` and `QUICKBOOKS_CLIENT_SECRET` in `.env` before you run the last two lines.",
+          "code": "cp .env.example .env\n# Fill QUICKBOOKS_CLIENT_ID and QUICKBOOKS_CLIENT_SECRET in .env\nnpm install && npm run build\nnpm run auth",
+          "lang": "bash"
+        },
+        {
+          "text": "Copy the printed `QUICKBOOKS_REFRESH_TOKEN` and `QUICKBOOKS_REALM_ID` values."
+        },
+        {
+          "text": "Build the bundle. This makes a `.mcpb` file in the repository folder.",
+          "code": "npm run bundle",
+          "lang": "bash"
+        },
+        {
+          "text": "Install the `.mcpb` file in Claude Desktop under Settings, then Extensions. Enter the client ID, client secret, refresh token, realm ID and the environment (`sandbox` or `production`)."
+        }
+      ],
+      "source": {
+        "url": "https://github.com/intuit/quickbooks-online-mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "quickbooks-online-mcp-server",
+      "label": "vendor-docs",
+      "needs": "For developers. Node.js with npm, a built copy of the repository, and a refresh token and realm ID from `npm run auth`.",
+      "steps": [
+        {
+          "text": "In a clone of the repository, install and build.",
+          "code": "npm install\nnpm run build",
+          "lang": "bash"
+        },
+        {
+          "text": "Copy `.env.example` to `.env`, fill in your client ID and client secret, then run `npm run auth` and sign in to your QuickBooks company in the browser."
+        },
+        {
+          "text": "Add this to your Claude Code MCP configuration, with your own path and values.",
+          "code": "{\n  \"mcpServers\": {\n    \"quickbooks\": {\n      \"command\": \"node\",\n      \"args\": [\"path/to/mcp-quickbooks-online/dist/index.js\"],\n      \"env\": {\n        \"QUICKBOOKS_CLIENT_ID\": \"your_client_id\",\n        \"QUICKBOOKS_CLIENT_SECRET\": \"your_client_secret\",\n        \"QUICKBOOKS_REFRESH_TOKEN\": \"your_refresh_token\",\n        \"QUICKBOOKS_REALM_ID\": \"your_realm_id\",\n        \"QUICKBOOKS_ENVIRONMENT\": \"sandbox\",\n        \"QUICKBOOKS_DISABLE_WRITE\": \"false\",\n        \"QUICKBOOKS_DISABLE_UPDATE\": \"false\",\n        \"QUICKBOOKS_DISABLE_DELETE\": \"false\"\n      }\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Set any of the `DISABLE_*` values to `\"true\"` to leave out that group of tools. The read tools (`get_*`, `search_*`) are always there."
+        }
+      ],
+      "source": {
+        "url": "https://github.com/intuit/quickbooks-online-mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Claude cannot connect to QuickBooks.",
+      "fix": "Check that you are signed in as the right QuickBooks user. Then disconnect and reconnect from the Connectors menu.",
+      "source": {
+        "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/use-quickbooks-connector-claude/L3YBlo6Ht_US_en_US",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Claude answers without using your QuickBooks data.",
+      "fix": "Check that the plugin is still active under Settings, then Connectors. If it is disconnected, sign in again.",
+      "source": {
+        "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/use-quickbooks-connector-claude/L3YBlo6Ht_US_en_US",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Your old QuickBooks connector in Claude says Retiring.",
+      "fix": "It works until January 2027. Add the new plugin, ask Claude to move your custom skills and workflows, then disconnect the old connector. Do not run both at once.",
+      "source": {
+        "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/use-quickbooks-connector-claude/L3YBlo6Ht_US_en_US",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The plugin in ChatGPT does not connect or stops working.",
+      "fix": "Disconnect and reconnect the Intuit QuickBooks plugin from the plugins list in ChatGPT. Check you are signed in to the right QuickBooks company, and allow pop-ups and third-party cookies for chatgpt.com and quickbooks.intuit.com.",
+      "source": {
+        "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/mobile-and-apps/connect-quickbooks-online-chatgpt/L0RDe9RPd_US_en_US",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The local MCP server gives connection errors.",
+      "fix": "Check that all environment variables are set, that the tokens are valid and not expired, and that the redirect URI in your Intuit app matches exactly. For sandbox testing use `QUICKBOOKS_ENVIRONMENT=sandbox`.",
+      "source": {
+        "url": "https://github.com/intuit/quickbooks-online-mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "limits": {
+    "items": [
+      "The Claude plugin is for US customers only for now.",
+      "The plugin handles only the uses listed in Intuit's article. Other requests are not supported.",
+      "Payroll is submitted in QuickBooks Payroll, not in Claude.",
+      "Payment links need QuickBooks Payments."
+    ],
+    "source": {
+      "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/use-quickbooks-connector-claude/L3YBlo6Ht_US_en_US",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "Pages read 2026-12-13 (WebFetch): the two Intuit help articles (Claude plugin; ChatGPT plugin, 'last updated 8/26/2026') and github.com/intuit/quickbooks-online-mcp-server (README; exact blocks checked against the raw README; GitHub API: not archived, last push 2026-12-08, 473 stars). GAPS: (1) The Claude and ChatGPT plugins are published by Intuit but installed from each assistant's directory, with no MCP URL in Intuit's articles, so I typed them `builtin` with kind `official`. (2) The help articles came through a summarising reader; step wording and button names (Add, Connect Intuit QuickBooks, Start chat) should be re-checked by the editor. (3) `can`, `access` and `limits` describe the Claude plugin. The ChatGPT article gives much less detail on what its plugin can do. (4) `tools` are the report tools of the local developer server, which has 145 tools named {verb}_{entity} over 29 record types; they are not the plugin's tools. (5) Local server: the README says production companies need a public HTTPS redirect address for the first sign-in (localhost is refused), sandbox accepts http://localhost:8000/callback, and the refresh token lasts until a 100-day window lapses. The README's clone command uses a placeholder address (your-username/mcp-quickbooks-online), so I left it out. The README badge says MIT while GitHub shows Apache-2.0. (6) A hosted address seen in a directory (ai-inc.quickbooks.intuit.com/v1/mcp) was NOT verified on any Intuit page and is not used. (7) No community connectors listed since official ones exist."
+}

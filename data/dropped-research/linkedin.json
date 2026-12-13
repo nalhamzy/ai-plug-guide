@@ -1,0 +1,248 @@
+{
+  "slug": "linkedin",
+  "name": "LinkedIn",
+  "status": "ok",
+  "jobs": [
+    "marketing"
+  ],
+  "about": "LinkedIn is a professional network for profiles, company pages, job listings and business messaging.",
+  "summary": "LinkedIn itself has no connector that we could find. A community project lets your assistant read LinkedIn profiles, companies, jobs, posts and your messages by driving a browser signed in as you. Its own README says LinkedIn's User Agreement prohibits automated access.",
+  "connectors": [
+    {
+      "id": "linkedin-stickerdaniel",
+      "name": "linkedin-mcp-server",
+      "kind": "community",
+      "maker": "stickerdaniel (Daniel Sticker), independent open-source project",
+      "type": "package",
+      "package": {
+        "registry": "pypi",
+        "name": "mcp-server-linkedin"
+      },
+      "repo": "https://github.com/stickerdaniel/linkedin-mcp-server",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "No API key and no OAuth. It runs on your own computer and controls a real browser with your own LinkedIn login. On the first tool call that needs sign-in, it reuses a LinkedIn session from a browser on your computer that is already signed in, if it finds one. Otherwise it opens a LinkedIn login browser window.",
+      "docs": "https://github.com/stickerdaniel/linkedin-mcp-server",
+      "stage": "unknown",
+      "stageNote": "Not affiliated with LinkedIn or Microsoft, the README says. Apache-2.0 licence. The repository is not archived and had a commit on the day we read it.",
+      "source": {
+        "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Read a person's profile: experience, education, skills and posts",
+      "Read company information, recent company posts and company employees",
+      "Search for people, companies, jobs and posts",
+      "Read a job posting and list or save your saved jobs",
+      "List your inbox, read a conversation and search your messages",
+      "Send a message or reply in a thread, after you confirm",
+      "Send a connection request or accept one",
+      "Read recent posts from your home feed",
+      "Fill in and send an Easy Apply job form"
+    ],
+    "source": {
+      "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "get_person_profile",
+        "does": "Reads profile sections: experience, education, skills, projects, volunteering, posts."
+      },
+      {
+        "name": "search_people",
+        "does": "Finds people by keyword, location, degree, company and mutual connections."
+      },
+      {
+        "name": "connect_with_person",
+        "does": "Sends a connection request with an optional note, or accepts an incoming one."
+      },
+      {
+        "name": "get_inbox",
+        "does": "Lists recent inbox conversations."
+      },
+      {
+        "name": "get_conversation",
+        "does": "Reads a conversation's messages."
+      },
+      {
+        "name": "send_message",
+        "does": "Messages a profile after confirmation."
+      },
+      {
+        "name": "reply_to_conversation",
+        "does": "Replies inside an existing thread or InMail. Sends after confirmation."
+      },
+      {
+        "name": "get_company_profile",
+        "does": "Reads company information, with optional sections for posts and open jobs."
+      },
+      {
+        "name": "get_company_employees",
+        "does": "Finds company employees, with optional filters for name, title or skill."
+      },
+      {
+        "name": "search_jobs",
+        "does": "Finds job postings by keyword and location."
+      },
+      {
+        "name": "get_job_details",
+        "does": "Reads a job posting's description, requirements and company details."
+      },
+      {
+        "name": "submit_easy_apply",
+        "does": "Answers an Easy Apply form and sends it."
+      },
+      {
+        "name": "get_feed",
+        "does": "Reads recent posts from your home feed."
+      },
+      {
+        "name": "search_posts",
+        "does": "Searches posts by keyword."
+      },
+      {
+        "name": "get_session_status",
+        "does": "Checks your saved login and browser state without opening a browser."
+      }
+    ],
+    "source": {
+      "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "This is not made by LinkedIn. The README says: independent open-source project, not affiliated with LinkedIn or Microsoft.",
+      "It does not use a LinkedIn API. It runs on your computer and controls a real browser (a Chromium build it downloads) that is signed in to LinkedIn as you.",
+      "Sign-in, as the README states it: on the first tool call that needs it, the server reuses a LinkedIn session from a signed-in local browser if it finds one, and otherwise opens a LinkedIn login browser window.",
+      "Reusing a session means it reads that browser's LinkedIn cookies, checks them against your feed and saves them to `~/.linkedin-mcp/profile/` on your computer. On macOS the keychain may ask once for access.",
+      "It can read what your LinkedIn account can see, including your inbox and messages.",
+      "It can also act as you: send messages and replies, send or accept connection requests, save or dismiss jobs, and submit Easy Apply job forms.",
+      "The README states that LinkedIn's User Agreement prohibits automated access, and that accounts using automated tools can be restricted or banned.",
+      "The recommended setup uses the `@latest` tag, which updates the server automatically each time it starts."
+    ],
+    "source": {
+      "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "linkedin-stickerdaniel",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop. These steps use the project's Claude Desktop MCP Bundle.",
+      "steps": [
+        {
+          "text": "Download the latest `.mcpb` file from the project's releases page on GitHub."
+        },
+        {
+          "text": "Click the downloaded `.mcpb` file to install it into Claude Desktop."
+        },
+        {
+          "text": "Call any LinkedIn tool. The first call that needs sign-in reuses a LinkedIn session from a signed-in local browser, or opens a LinkedIn login browser window."
+        },
+        {
+          "text": "If an early tool call returns a setup or sign-in in progress error, try again once the browser download or sign-in has finished."
+        }
+      ],
+      "source": {
+        "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "linkedin-stickerdaniel",
+      "label": "vendor-docs",
+      "needs": "Claude Code and uv installed.",
+      "steps": [
+        {
+          "text": "Run these two commands in a terminal.",
+          "code": "claude plugin marketplace add stickerdaniel/linkedin-mcp-server\nclaude plugin install linkedin-mcp-server@linkedin-mcp-server",
+          "lang": "bash"
+        },
+        {
+          "text": "Call any LinkedIn tool. The first call that needs sign-in reuses a LinkedIn session from a signed-in local browser, or opens a login window."
+        },
+        {
+          "text": "If an early tool call returns a setup or sign-in in progress error, try again once the browser download or sign-in has finished."
+        }
+      ],
+      "source": {
+        "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "linkedin-stickerdaniel",
+      "label": "vendor-docs",
+      "needs": "Cursor, and uv on your `PATH`.",
+      "steps": [
+        {
+          "text": "In Cursor, open Customize in the sidebar, search for LinkedIn MCP and choose Install."
+        },
+        {
+          "text": "Call any LinkedIn tool. The first call that needs sign-in reuses a LinkedIn session from a signed-in local browser, or opens a login window."
+        },
+        {
+          "text": "If an early tool call returns a setup or sign-in in progress error, try again once the browser download or sign-in has finished."
+        }
+      ],
+      "source": {
+        "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "LinkedIn shows a captcha during login.",
+      "fix": "Run `uvx mcp-server-linkedin@latest --login`. It opens a browser where you can solve the captcha yourself.",
+      "source": {
+        "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Login does not complete.",
+      "fix": "Make sure you have only one active LinkedIn session at a time. LinkedIn may also ask you to confirm the login in the LinkedIn mobile app.",
+      "source": {
+        "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Tool calls time out.",
+      "fix": "If page steps fail, raise the page timeout with `--timeout 10000` (milliseconds, default 5000). If whole tool calls time out, raise the tool timeout with `--tool-timeout 300` (seconds, default 180).",
+      "source": {
+        "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The first run with uvx fails on a slow connection.",
+      "fix": "On first run uvx downloads all Python dependencies, and uv's default 30 second timeout may be too short. Set `UV_HTTP_TIMEOUT` to 300 in the config, as the recommended config does.",
+      "source": {
+        "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "On Windows the server exits with `DLL load failed while importing _greenlet`.",
+      "fix": "Install the Microsoft Visual C++ Redistributable, or move to greenlet 3.5.5 or newer. A fresh `uvx` run does that by itself.",
+      "source": {
+        "url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "notes": "NO OFFICIAL CONNECTOR found: one web search for a LinkedIn/Microsoft MCP server returned only third-party projects and blogs saying none exists; I did not open LinkedIn's developer docs on Microsoft Learn to confirm, so 'no official connector' is a search-level finding, not a verified fact. Community connector: stickerdaniel/linkedin-mcp-server. README read 2026-12-13 from raw.githubusercontent.com/stickerdaniel/linkedin-mcp-server/main/README.md (same text the repo page shows). GitHub API today: 4,476 stars, 800 forks, archived=false, pushed_at 2026-12-13, Apache-2.0. EDITOR DECISION NEEDED: this tool works by driving a logged-in browser (Patchright Chromium) and reusing the user's LinkedIn cookies; its own README FAQ says 'LinkedIn's User Agreement prohibits automated access, and accounts using automated tools can be restricted or banned. Use at your own risk'. I stated that in `access` and `summary` as the README's statement, with no verdict. The site may prefer to drop LinkedIn rather than publish steps for it. Steps exist in the README for: generic `mcpServers` JSON with uvx ({\"mcpServers\":{\"mcp-server-linkedin\":{\"command\":\"uvx\",\"args\":[\"mcp-server-linkedin@latest\"],\"env\":{\"UV_HTTP_TIMEOUT\":\"300\"}}}}, not tied to a named assistant, so not written as a block), Claude Desktop MCP Bundle, Codex plugin (skipped), Claude Code plugin, Cursor plugin (also a one-click 'Add to Cursor' deep link), Docker. No ChatGPT or VS Code sections. The README carries sponsor adverts for hosted LinkedIn services (Cadenza, Unipile, Zernio); ignored. Other community LinkedIn servers seen in search (souravdasbiswas/linkedin-mcp-server, felipfr/linkedin-mcpserver) were not opened. The README tool table has 28 tools; 15 listed. jobs: marketing only; sales-support would also fit."
+}

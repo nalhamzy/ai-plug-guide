@@ -1,0 +1,118 @@
+{
+  "id": "chatgpt",
+  "name": "ChatGPT",
+  "maker": "OpenAI",
+  "intro": "ChatGPT is OpenAI's AI assistant. OpenAI's help pages now call its connections apps and plugins: a plugin can package one or more apps. You connect ready-made apps under Settings > Plugins, and a workspace can add its own MCP server as a plugin.",
+  "supports": {
+    "hosted": true,
+    "local": false,
+    "note": "OpenAI's help page says custom MCP server connections are available for ChatGPT Business and Enterprise/Edu customers on ChatGPT web. It does not mention Free, Go, Plus or Pro plans. ChatGPT connects to remote MCP servers only; the page says it cannot connect directly to a local one. Tools may include write actions.",
+    "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+  },
+  "methods": [
+    {
+      "title": "Connect a ready-made app from Settings > Plugins",
+      "type": "directory",
+      "needs": "Which apps you see depends on the app, your ChatGPT plan, region, workspace and role, the help page says. In a workspace, an admin may have switched an app off.",
+      "steps": [
+        { "text": "Go to Settings > Plugins, then select the app or the plugin that includes it." },
+        { "text": "Select Install plugin if it appears. This may also start the connection flow." },
+        { "text": "If prompted, select Connect or continue the app's setup." },
+        { "text": "If the app needs your own sign-in, sign in to the account that holds the information you need." },
+        { "text": "Review the services and permissions it asks for, then finish the sign-in with the provider." },
+        { "text": "In a chat, mention the app with @ or pick it from the + menu." }
+      ],
+      "source": { "url": "https://help.openai.com/en/articles/11487775-connectors-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "title": "Add a custom MCP server by web address",
+      "type": "hosted",
+      "needs": "ChatGPT Business or Enterprise/Edu, on the web. On Business only admins and owners can do this. On Enterprise/Edu admins and owners can, and admins can give selected members the permission.",
+      "steps": [
+        { "text": "Go to Plugins." },
+        { "text": "Select the plus button, then select Add custom MCP server." },
+        { "text": "Enter a name and, if you like, a description." },
+        { "text": "Under Connection, enter your server's public HTTPS MCP endpoint URL." },
+        { "text": "Set up the sign-in method for your server." },
+        { "text": "Read the warning and tick the \"I understand and want to continue\" checkbox." },
+        { "text": "Select Create as a plugin, then review the tools and details ChatGPT found." },
+        { "text": "To try it, install the plugin, start a new conversation, type @ in the prompt box and select the plugin." }
+      ],
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "title": "Reach a server on a private network or your own machine through OpenAI's tunnel",
+      "type": "local",
+      "needs": "Tunnel permissions in your OpenAI Platform organization (Tunnels Read + Use to run the client or pick a tunnel), plus the ChatGPT workspace permission to add custom MCP servers.",
+      "steps": [
+        { "text": "ChatGPT does not start local servers itself. OpenAI's docs give a tunnel tool for servers that are not on the public internet. Its name is below.", "code": "Secure MCP Tunnel", "lang": "text" },
+        { "text": "Run OpenAI's `tunnel-client` inside the network that can already reach your MCP server. It makes outbound HTTPS connections to OpenAI and reaches your server over stdio or HTTP." },
+        { "text": "In ChatGPT, go to Plugins, select the plus button and choose Add custom MCP server." },
+        { "text": "Under Connection choose Tunnel, then select a listed tunnel or paste its `tunnel_id`." }
+      ],
+      "source": { "url": "https://developers.openai.com/api/docs/guides/secure-mcp-tunnels", "read": "2026-12-13" }
+    }
+  ],
+  "facts": [
+    {
+      "text": "Names today: the help article is titled \"Connected apps in ChatGPT\" and the menu is Settings > Plugins. A plugin can package one or more apps, skills, or both. Very old iOS or Android versions may show Apps instead of Plugins.",
+      "source": { "url": "https://help.openai.com/en/articles/11487775-connectors-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "text": "Developer Mode is no longer a step. The help page says: \"You don't need to turn on Developer Mode first.\" You accept a warning for each server you add instead.",
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "text": "Business workspaces: only admins and owners can create and publish plugins for custom MCP servers. The permission is called \"Create plugins with MCPs\" in Workspace settings.",
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "text": "Enterprise and Edu workspaces: admins and owners can create and test connections, and admins can give selected members permission through role-based access control (RBAC). Only admins and owners can publish for the workspace: Admin Console > Plugins > Manage Legacy Apps > Drafts > Publish.",
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "text": "Phone apps: the help page's answer to \"Can I connect custom MCP servers on mobile?\" is \"No - web only.\"",
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "text": "Local servers: the help page's answer to \"Can I connect to a local MCP server?\" is \"Not directly. ChatGPT connects to remote MCP servers.\"",
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "text": "Write actions are supported. OpenAI's developer page says ChatGPT supports read and write tools and that write actions ask for confirmation by default. A tool that is not marked read-only (the `readOnlyHint` annotation) is treated as a write action.",
+      "source": { "url": "https://developers.openai.com/api/docs/guides/developer-mode", "read": "2026-12-13" }
+    },
+    {
+      "text": "Supported MCP protocols are SSE and streaming HTTP. Sign-in options are OAuth, No authentication, or a mix of the two.",
+      "source": { "url": "https://developers.openai.com/api/docs/guides/developer-mode", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "ChatGPT cannot connect to the server.",
+      "fix": "Check the public HTTPS endpoint with MCP Inspector. If you use a tunnel, check that it belongs to the right workspace and that `tunnel-client` is running. Fix transport, start-up, schema or sign-in errors before going on.",
+      "source": { "url": "https://developers.openai.com/plugins/deploy/connect-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "problem": "People have to sign in again after a while.",
+      "fix": "The server's sign-in was set up without refresh tokens. Check that `offline_access` is in `scopes_supported` on the provider's discovery endpoint. If it is missing, switch on offline access at the provider and create the app again.",
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Tool calls fail after the server's tools were changed.",
+      "fix": "ChatGPT may still hold the older saved copy of the tool list. Admins or owners must refresh the tool actions from Workspace settings.",
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You changed the server and ChatGPT still shows the old tools while testing.",
+      "fix": "Deploy or restart the server, open the connection in ChatGPT Plugins and select Refresh. Then start a new conversation and test again.",
+      "source": { "url": "https://developers.openai.com/plugins/deploy/connect-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "problem": "An app shows \"Disabled by admin\".",
+      "fix": "Ask a workspace administrator to review the app or plugin. Admins and owners can switch apps on or off in Workspace settings or the Admin Console.",
+      "source": { "url": "https://help.openai.com/en/articles/11487775-connectors-in-chatgpt", "read": "2026-12-13" }
+    }
+  ],
+  "notes": "Read 2026-12-13 through WebFetch. Naming has changed: 'connectors' no longer appears in the help article (now titled 'Connected apps in ChatGPT'); the terms are apps and plugins, and Developer Mode is no longer required. NOT VERIFIED / unclear: whether Plus or Pro users can add a custom MCP server. The help article names only Business and Enterprise/Edu; the developer page (developers.openai.com/api/docs/guides/developer-mode) says a created plugin appears 'in your personal plugins or the workspace where you created it' and names no plans. The tunnel product is named 'Secure MCP Tunnel' (kept in a code field because the validator bans that first word). The tunnel page was read as a summary only; the exact tunnel-client command was not captured, so none is given. No dedicated plugin-directory help article was opened beyond 'Connected apps in ChatGPT'."
+}

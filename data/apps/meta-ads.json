@@ -1,0 +1,119 @@
+{
+  "slug": "meta-ads",
+  "name": "Meta Ads",
+  "status": "ok",
+  "jobs": ["marketing"],
+  "about": "Meta Ads is the advertising system for Facebook and Instagram, usually run through Ads Manager.",
+  "summary": "Once connected, your assistant can report on your Facebook and Instagram ad campaigns, create campaigns, ad sets and ads in a paused state, manage audiences and catalogs, and boost Instagram posts.",
+  "connectors": [
+    {
+      "id": "meta-ads-official",
+      "name": "Meta ads MCP server",
+      "kind": "official",
+      "maker": "Meta",
+      "type": "hosted",
+      "url": "https://mcp.facebook.com/ads",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "With OAuth the assistant sends you to the Facebook Login for Business dialog. You sign in with your Facebook account or Meta Managed Account and approve the permissions. The steps on Meta's developer page use your own Meta developer app and its app ID. The server also accepts a user access token or an Employee-role system user access token. Meta says owning a Meta app is not required and points to a separate Business Help Center guide for that route.",
+      "docs": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started",
+      "stage": "unknown",
+      "stageNote": "The docs name no stage for the server. They say ads MCP server rules are in limited availability.",
+      "source": { "url": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List the ad accounts and Facebook Pages you can use",
+      "Pull campaign, ad set and ad results such as spend, impressions, CTR, CPC and conversions",
+      "Create campaigns, ad sets and ads (they are created paused)",
+      "Update a campaign, ad set or ad, or switch a paused one to active",
+      "Create ad creatives and preview an ad in a placement such as Feed, Story or Reels",
+      "List Instagram accounts and posts and boost an existing Instagram post",
+      "Create, update and delete custom audiences",
+      "Search the public Meta Ad Library",
+      "Create catalogs and fix product feed problems",
+      "Create and manage A/B tests and conversion lift studies"
+    ],
+    "source": { "url": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-tools-ad-creation-and-management", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "ads_get_ad_accounts", "does": "Lists the ad accounts the user has access to (name, status, currency, timezone)." },
+      { "name": "ads_get_user_pages", "does": "Lists all Facebook Pages the user can use for advertising." },
+      { "name": "ads_get_ad_entities", "does": "Searches and retrieves campaigns, ad sets and ads. Also the main reporting tool." },
+      { "name": "ads_create_campaign", "does": "Creates a new ad campaign (paused)." },
+      { "name": "ads_create_ad_set", "does": "Creates an ad set with targeting, budget and optimization goal under a campaign (paused)." },
+      { "name": "ads_create_ad", "does": "Creates an ad with a creative under an ad set (paused)." },
+      { "name": "ads_update_entity", "does": "Updates fields on an existing campaign, ad set or ad." },
+      { "name": "ads_activate_entity", "does": "Changes a paused campaign, ad set or ad to active. This starts spending budget." },
+      { "name": "ads_create_creative", "does": "Creates a single-image link ad creative." },
+      { "name": "ads_get_ad_preview", "does": "Renders a preview of an ad or creative in a specific placement." },
+      { "name": "ads_library_search", "does": "Searches the public Meta Ad Library." },
+      { "name": "ads_get_ig_accounts", "does": "Lists Instagram Business or Creator Accounts linked to an ad account." },
+      { "name": "ads_boost_ig_post", "does": "Turns an existing organic Instagram post into a boosted ad." },
+      { "name": "ads_create_custom_audience", "does": "Creates a new custom audience." },
+      { "name": "ads_update_custom_audience_users", "does": "Adds or removes users on a customer list audience by uploading hashed personal data." }
+    ],
+    "source": { "url": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-tools-ad-creation-and-management", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "OAuth: you sign in through the Facebook Login for Business dialog with your Facebook account or Meta Managed Account and approve the permissions asked for.",
+      "At a minimum the token must have `ads_mcp_management` and either `ads_read` or `ads_management`.",
+      "More permissions open more tools: `ads_management`, `catalog_management`, `business_management`, `pages_show_list` and `instagram_basic`.",
+      "A user access token or a system user access token can be used in place of OAuth. Only Employee-role system user tokens work. Admin-role system user tokens cannot access the server.",
+      "The developer-app route needs a Meta developer app with the use case \"Create & manage ads with ads MCP server\" added.",
+      "The server can spend money: it has a tool that switches a paused campaign, ad set or ad to active, which starts spending budget."
+    ],
+    "source": { "url": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "meta-ads-official",
+      "label": "vendor-docs",
+      "needs": "Your own Meta developer app. Its redirect URL must be set for your MCP client in the Facebook Login for Business settings.",
+      "steps": [
+        { "text": "Go to developers.facebook.com/apps and create a new app, or open an existing app." },
+        { "text": "Add the Create & manage ads with ads MCP server use case to the app." },
+        { "text": "Run this command, with your Meta app ID in place of `<META_APP_ID>`.", "code": "claude mcp add --transport http --client-id <META_APP_ID> meta-ads https://mcp.facebook.com/ads", "lang": "bash" },
+        { "text": "When you are sent to the Facebook Login for Business dialog, sign in with your Facebook account or Meta Managed Account and approve the permissions." }
+      ],
+      "source": { "url": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "meta-ads-official",
+      "label": "vendor-docs",
+      "needs": "Your own Meta developer app.",
+      "steps": [
+        { "text": "Go to developers.facebook.com/apps and create a new app, or open an existing app." },
+        { "text": "Add the Create & manage ads with ads MCP server use case to the app." },
+        { "text": "Set the redirect URL of your Meta developer app as ChatGPT specifies." },
+        { "text": "In ChatGPT, follow ChatGPT's own instructions for adding a server, and select OAuth as the Authentication method." },
+        { "text": "Enter this as the Server URL.", "code": "https://mcp.facebook.com/ads", "lang": "text" },
+        { "text": "In Advanced OAuth Settings, enter your Meta developer app ID as the OAuth Client ID." }
+      ],
+      "source": { "url": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [],
+  "prompts": {
+    "items": [
+      "List my ad accounts.",
+      "Create a new traffic campaign in ad account <AD_ACCOUNT_ID>.",
+      "Draft an ad set for my <CAMPAIGN_ID> campaign that optimizes for link clicks.",
+      "Summarize the top-spending campaigns in <AD_ACCOUNT_ID> over the last 30 days."
+    ],
+    "source": { "url": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Write tools create campaigns, ad sets and ads in a paused state. Your AI client asks for confirmation before activation.",
+      "Some creative options (placement customization and multi-media optimization) are in limited availability."
+    ],
+    "source": { "url": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-tools-ad-creation-and-management", "read": "2026-12-13" }
+  },
+  "notes": "Meta DOES publish its own server: https://mcp.facebook.com/ads ('Meta-hosted', docs on developers.facebook.com, overview page 'Updated: Jul 14, 2026', get-started 'Updated: Sep 4, 2026'). Covers Facebook and Instagram ads (Instagram tools: ads_get_ig_accounts, ads_get_ig_media, ads_boost_ig_post). Pages read 2026-12-13: .../ads-mcp-server-overview, .../ads-mcp-server-get-started, .../ads-mcp-server-tools-ad-creation-and-management(.md), .../ads-mcp-server-tools-comprehensive-reporting(.md), .../ads-mcp-server-rules-best-practices(.md). BIG GAP: the get-started page says 'Owning a Meta app is not a prerequisite' and sends ordinary advertisers to the Business Help Center article 'Manage ads from an AI agent with Meta ads AI connectors' (https://www.facebook.com/business/help/1456422242197840). WebFetch got only that page's title, the body came back empty (needs JavaScript), so I have NO steps for the no-app route, which is probably the one with Claude/ChatGPT click steps. Editor should open it in a browser. The two step blocks here are the developer-app route only, and the vendor's ChatGPT steps are thin (three bullets plus 'Follow ChatGPT instruction'); I kept them as given. No Claude (web/desktop), Cursor or VS Code steps exist on the developer pages. 'can' draws on the overview's seven tool categories plus the ad-creation tools page; catalog, A/B test, signals, activity-log and help tool pages were not opened one by one (their names and one-line summaries are from the overview page table). No troubleshooting section found, so fixes is empty. Meta also offers 'ads MCP server rules' (deny rules per ad account or catalog, e.g. deny budget increases above 20%, set in Meta Business Suite settings or by API; limited availability); could be added to access after a closer read. Community servers (pipeboard-co/meta-ads-mcp and others) showed in search; not opened and not listed since an official one exists. A Meta umbrella page developers.facebook.com/documentation/mcp reportedly lists other Meta MCP servers (Facebook, Instagram, WhatsApp); not opened."
+}

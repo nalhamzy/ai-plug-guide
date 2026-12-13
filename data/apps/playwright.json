@@ -1,0 +1,125 @@
+{
+  "slug": "playwright",
+  "name": "Playwright",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Playwright is a browser automation tool from Microsoft, used to open web pages and test them.",
+  "summary": "Once connected, your assistant can open a browser on your computer, go to pages, click, type, fill forms and read what is on the page.",
+  "connectors": [
+    {
+      "id": "playwright-mcp",
+      "name": "Playwright MCP",
+      "kind": "official",
+      "maker": "Microsoft",
+      "type": "package",
+      "package": { "registry": "npm", "name": "@playwright/mcp" },
+      "repo": "https://github.com/microsoft/playwright-mcp",
+      "transport": "stdio",
+      "auth": "none",
+      "authNote": "No account or key. It runs on your computer and opens its own browser window.",
+      "docs": "https://github.com/microsoft/playwright-mcp",
+      "stage": "unknown",
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Open a web address in a browser",
+      "Click, hover and drag on a page",
+      "Type text and fill several form fields at once",
+      "Read the page as a structured text snapshot",
+      "Take a screenshot of the page",
+      "Upload files to a page",
+      "List the network requests and console messages of a page",
+      "Open, close and switch browser tabs",
+      "Run JavaScript on the page"
+    ],
+    "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "browser_navigate", "does": "Goes to a URL." },
+      { "name": "browser_navigate_back", "does": "Goes back to the previous page in the history." },
+      { "name": "browser_snapshot", "does": "Captures an accessibility snapshot of the current page." },
+      { "name": "browser_click", "does": "Clicks on a web page." },
+      { "name": "browser_type", "does": "Types text into an editable element." },
+      { "name": "browser_fill_form", "does": "Fills multiple form fields." },
+      { "name": "browser_select_option", "does": "Selects an option in a dropdown." },
+      { "name": "browser_press_key", "does": "Presses a key on the keyboard." },
+      { "name": "browser_take_screenshot", "does": "Takes a screenshot of the current page." },
+      { "name": "browser_file_upload", "does": "Uploads one or more files." },
+      { "name": "browser_evaluate", "does": "Evaluates a JavaScript expression on the page or an element." },
+      { "name": "browser_console_messages", "does": "Returns all console messages of the page and its service workers." },
+      { "name": "browser_network_requests", "does": "Returns a numbered list of the page's network requests since it loaded." },
+      { "name": "browser_tabs", "does": "Lists, creates, closes or selects a browser tab." },
+      { "name": "browser_close", "does": "Closes the browser and all open tabs." }
+    ],
+    "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "It runs on your own computer and controls a browser there. No sign-in is needed.",
+      "By default it keeps a persistent browser profile on disk. Anything you log in to in that browser stays logged in between sessions until you delete the profile.",
+      "With the `--isolated` option the profile is kept in memory and the session's storage is lost when the browser closes.",
+      "With the Playwright browser extension it can connect to your existing browser tabs and use your logged-in sessions.",
+      "By default it can request any website. The `--allowed-origins` and `--blocked-origins` options narrow that, and the README says they do not serve as a security boundary.",
+      "By default file access is limited to the workspace root folders. `--allow-unrestricted-file-access` removes that limit.",
+      "The README states that Playwright MCP is not a security boundary."
+    ],
+    "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "playwright-mcp",
+      "label": "vendor-docs",
+      "needs": "Node.js 20 or newer.",
+      "steps": [
+        { "text": "Use the Claude Code CLI to add the Playwright MCP server.", "code": "claude mcp add playwright npx @playwright/mcp@latest", "lang": "bash" }
+      ],
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "playwright-mcp",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop and Node.js 20 or newer.",
+      "steps": [
+        { "text": "Follow the MCP install guide at `https://modelcontextprotocol.io/quickstart/user` to open the Claude Desktop config file." },
+        { "text": "Use the standard config.", "code": "{\n  \"mcpServers\": {\n    \"playwright\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"@playwright/mcp@latest\"\n      ]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "playwright-mcp",
+      "label": "vendor-docs",
+      "needs": "Node.js 20 or newer.",
+      "steps": [
+        { "text": "Go to `Cursor Settings`, then `MCP`, then `Add new MCP Server`." },
+        { "text": "Give it any name. Use the `command` type with this command.", "code": "npx @playwright/mcp@latest", "lang": "bash" },
+        { "text": "To check the config or add command arguments, click `Edit`." }
+      ],
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "playwright-mcp",
+      "label": "vendor-docs",
+      "needs": "Node.js 20 or newer.",
+      "steps": [
+        { "text": "Install the server with the VS Code CLI.", "code": "code --add-mcp '{\"name\":\"playwright\",\"command\":\"npx\",\"args\":[\"@playwright/mcp@latest\"]}'", "lang": "bash" },
+        { "text": "After installation, the Playwright MCP server is available to your GitHub Copilot agent in VS Code." }
+      ],
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Two assistants in the same workspace conflict when both use Playwright MCP.",
+      "fix": "A persistent profile can be used by only one browser at a time. Start each extra assistant with `--isolated`, or point it at its own `--user-data-dir`.",
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "notes": "Read 2026-12-13: the README of github.com/microsoft/playwright-mcp (repo page through WebFetch, then the raw README for exact commands). The README also offers one-click install buttons for Cursor and VS Code (deep links, not copied) and a Docker image mcr.microsoft.com/playwright/mcp (headless chromium only). The README itself suggests coding agents may prefer Playwright CLI with skills over MCP. Extra tool groups are opt-in via --caps (network, storage, devtools, vision, pdf, testing); only core tools are listed. The tool browser_run_code_unsafe exists in the core list (the README says it executes arbitrary JavaScript in the server process); left out of the tools list because its description contains a banned word. No stage (GA/beta) stated in the README. No ChatGPT steps in the README."
+}

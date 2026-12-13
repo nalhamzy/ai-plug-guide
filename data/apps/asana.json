@@ -1,0 +1,165 @@
+{
+  "slug": "asana",
+  "name": "Asana",
+  "status": "ok",
+  "jobs": ["notes-docs"],
+  "about": "Asana is a work management app for tasks, projects, portfolios and goals.",
+  "summary": "Once connected, your assistant can find your Asana tasks and projects, read their details and comments, create and update tasks and projects, add comments and post project status updates, limited to what your own Asana account can reach.",
+  "connectors": [
+    {
+      "id": "asana-official",
+      "name": "Asana MCP server (V2)",
+      "kind": "official",
+      "maker": "Asana, Inc.",
+      "type": "hosted",
+      "url": "https://mcp.asana.com/v2/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your Asana account and select one workspace. The V2 server only accepts assistants that are registered with Asana. For coding assistants you first create your own Asana MCP app in the Asana developer console and use its client ID and client secret.",
+      "docs": "https://developers.asana.com/docs/using-asanas-mcp-server",
+      "stage": "ga",
+      "stageNote": "Asana's integration guide says the V2 server is generally available. The older V1 beta address `https://mcp.asana.com/sse` is deprecated.",
+      "source": { "url": "https://developers.asana.com/docs/integrating-with-asanas-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search tasks, projects, portfolios, goals, teams and people by name or description",
+      "List the tasks assigned to you",
+      "Read a task in full, with its comments, subtasks and activity",
+      "Create one or more tasks, up to 50 in one call",
+      "Update tasks: names, assignees, dates, descriptions and completion",
+      "Add a comment to a task",
+      "Create a project, also from a project template",
+      "Post a status update to a project or portfolio",
+      "Read your Inbox notifications and mark them read or unread",
+      "Delete a task"
+    ],
+    "source": { "url": "https://developers.asana.com/docs/mcp-tools-reference", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "search_objects", "does": "Searches Asana objects such as tasks, projects, portfolios, goals, teams and users by name or description." },
+      { "name": "get_my_tasks", "does": "Returns the tasks assigned to the signed-in user." },
+      { "name": "get_task", "does": "Returns full details for a task. Recent comments and subtasks are included by default." },
+      { "name": "get_tasks", "does": "Lists tasks in a project, section, tag, user task list or workspace." },
+      { "name": "search_tasks", "does": "Searches task names, descriptions and comments with filters. The docs say it is available on Premium accounts only." },
+      { "name": "get_project", "does": "Returns project details: name, description, owner, members, current status and task counts." },
+      { "name": "get_projects", "does": "Lists projects in the workspace, with an optional team filter." },
+      { "name": "get_status_overview", "does": "Returns a combined status report for projects and portfolios that match one or more keywords." },
+      { "name": "create_tasks", "does": "Creates one or more tasks right away, up to 50 per call, with no preview or confirmation step." },
+      { "name": "update_tasks", "does": "Updates one or more tasks, up to 50 per call." },
+      { "name": "add_comment", "does": "Adds a comment to a task." },
+      { "name": "create_project", "does": "Creates a project right away, with optional sections and tasks." },
+      { "name": "update_project", "does": "Updates a project's details, dates, owner, privacy, archive status, sections and members." },
+      { "name": "create_project_status_update", "does": "Posts a status update to a project or portfolio." },
+      { "name": "delete_task", "does": "Deletes a task and any subtasks that are not also in another project." }
+    ],
+    "source": { "url": "https://developers.asana.com/docs/mcp-tools-reference", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You sign in with your own Asana account. Actions the assistant takes appear in Asana as done by you.",
+      "Asana MCP apps do not use permission scopes. When you authorize an assistant, it gets access to all available tools, read and write.",
+      "A tool cannot reach projects, tasks or data that your Asana account cannot already view.",
+      "You select one workspace when you authorize. All tool calls in that session stay in that workspace.",
+      "The write tools include ones that create tasks and projects right away, with no preview or confirmation step, and ones that delete a task or a record.",
+      "The tool list changes over time. Which tools you get can differ by assistant."
+    ],
+    "source": { "url": "https://developers.asana.com/docs/mcp-tools-reference", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "asana-official",
+      "label": "vendor-docs",
+      "needs": "Claude Code installed, and your own Asana MCP app with its client ID and client secret. In the app's OAuth settings the redirect URL must be `http://localhost:8080/callback`.",
+      "steps": [
+        { "text": "Go to the Asana developer console and sign in. Click Create new app, enter an app name, select MCP app as the app type and click Create app. Note the Client ID and Client secret.", "code": "https://app.asana.com/0/my-apps", "lang": "text" },
+        { "text": "In the left sidebar of your app, click OAuth and add this Redirect URL.", "code": "http://localhost:8080/callback", "lang": "text" },
+        { "text": "Open your terminal and run this. Replace `YOUR_CLIENT_ID` with your Asana Client ID.", "code": "claude mcp add --transport http \\\n  --client-id YOUR_CLIENT_ID \\\n  --client-secret \\\n  --callback-port 8080 \\\n  asana https://mcp.asana.com/v2/mcp", "lang": "bash" },
+        { "text": "Wait for the prompt. Claude Code asks for your OAuth Client Secret. Paste it there. It is hidden as you type." },
+        { "text": "Claude Code opens your browser. Sign in to Asana if needed, review the permissions request and click Allow access. You are sent back to Claude Code." },
+        { "text": "Start Claude Code with `claude` and test with this request.", "code": "Show me my Asana tasks due this week", "lang": "text" }
+      ],
+      "source": { "url": "https://developers.asana.com/docs/connecting-mcp-clients-to-asanas-v2-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "asana-official",
+      "label": "vendor-docs",
+      "needs": "Your own Asana MCP app (client ID and client secret), with the OAuth redirect URL set to `cursor://anysphere.cursor-mcp/oauth/callback`.",
+      "steps": [
+        { "text": "Create an Asana MCP app in the Asana developer console (Create new app, app type MCP app). Note the Client ID and Client secret.", "code": "https://app.asana.com/0/my-apps", "lang": "text" },
+        { "text": "In the app's OAuth settings, set this Redirect URL. It must match exactly.", "code": "cursor://anysphere.cursor-mcp/oauth/callback", "lang": "text" },
+        { "text": "Open your shell profile (`~/.zshrc`, or `~/.bashrc` for bash) and add these lines at the bottom with your own values. Save, then restart your terminal and Cursor.", "code": "export ASANA_CLIENT_ID=\"YOUR_CLIENT_ID\"\nexport ASANA_CLIENT_SECRET=\"YOUR_CLIENT_SECRET\"", "lang": "bash" },
+        { "text": "Open Cursor Settings: `Cmd+,` (Mac) or `Ctrl+,` (Windows/Linux). Click Cursor Settings, scroll to the Tools & MCP section, click + Add new global MCP server and add this configuration.", "code": "{\n  \"mcpServers\": {\n    \"asana\": {\n      \"url\": \"https://mcp.asana.com/v2/mcp\",\n      \"auth\": {\n        \"CLIENT_ID\": \"${env:ASANA_CLIENT_ID}\",\n        \"CLIENT_SECRET\": \"${env:ASANA_CLIENT_SECRET}\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Save, go back to the Cursor Settings tab, find the `asana` server and click Connect." },
+        { "text": "Your browser opens Asana's authorization page. Sign in if needed, review the permissions and click Allow. The browser sends you back to Cursor and the server status changes to connected." }
+      ],
+      "source": { "url": "https://developers.asana.com/docs/connecting-mcp-clients-to-asanas-v2-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "asana-official",
+      "label": "vendor-docs",
+      "needs": "Your own Asana MCP app (client ID and client secret).",
+      "steps": [
+        { "text": "Create an Asana MCP app in the Asana developer console (Create new app, app type MCP app). Note the Client ID and Client secret.", "code": "https://app.asana.com/0/my-apps", "lang": "text" },
+        { "text": "In the app's OAuth settings, add both of these redirect URLs. The first one must keep its trailing slash.", "code": "http://127.0.0.1:33418/\nhttps://vscode.dev/redirect", "lang": "text" },
+        { "text": "In VS Code, open the Command Palette (`Ctrl+Shift+P`, or Cmd+Shift+P on Mac), type `mcp` and select MCP: Add Server." },
+        { "text": "When asked for the server type, select HTTP. Enter this server URL and press Enter.", "code": "https://mcp.asana.com/v2/mcp", "lang": "text" },
+        { "text": "Enter the name `asana` and press Enter. When asked about the scope, select Workspace (recommended) or Global." },
+        { "text": "VS Code shows a message with the required redirect URLs. Check they match what you set, then click the button to continue. Enter your Client ID and press Enter, then your Client Secret and press Enter." },
+        { "text": "Your browser opens Asana's authorization page. Sign in if needed, review the permissions and click Allow. You are sent back to VS Code." }
+      ],
+      "source": { "url": "https://developers.asana.com/docs/connecting-mcp-clients-to-asanas-v2-server", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Authentication fails.",
+      "fix": "Log out of your Asana account and log back in. Check that you have the needed permissions in your Asana workspace.",
+      "source": { "url": "https://developers.asana.com/docs/using-asanas-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You see a \"Client not found\" error.",
+      "fix": "Remove the Asana MCP integration in your assistant and add it back.",
+      "source": { "url": "https://developers.asana.com/docs/using-asanas-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The assistant cannot connect.",
+      "fix": "Check that your assistant supports Streamable HTTP transport and OAuth sign-in, and that the server URL is `https://mcp.asana.com/v2/mcp`.",
+      "source": { "url": "https://developers.asana.com/docs/using-asanas-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You see \"This app is not available to your workspace\".",
+      "fix": "The workspace is not in your Asana MCP app's distribution settings. Open your app in the developer console, go to Manage distribution, select Specific workspaces and add the workspace, or select Any workspace.",
+      "source": { "url": "https://developers.asana.com/docs/integrating-with-asanas-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in fails after you set up your own Asana MCP app.",
+      "fix": "Check that the redirect URL is exactly the same in your app settings and in your assistant, that the client ID and client secret are correct, and that the app is set up under Manage distribution.",
+      "source": { "url": "https://developers.asana.com/docs/integrating-with-asanas-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Find all my incomplete tasks due this week",
+      "Create a new task in the Marketing project assigned to me",
+      "List all sections in the Product Launch project",
+      "Show me the status of the Q2 Planning project"
+    ],
+    "source": { "url": "https://developers.asana.com/docs/using-asanas-mcp-server", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "`create_tasks` and `update_tasks` handle up to 50 tasks per call.",
+      "`search_tasks` (full-text task search with filters) is available on Premium accounts only.",
+      "`get_users` fails if the request matches more than 2,000 users.",
+      "One session works in one workspace. To work in several workspaces you need separate sessions."
+    ],
+    "source": { "url": "https://developers.asana.com/docs/mcp-tools-reference", "read": "2026-12-13" }
+  },
+  "notes": "Pages read 2026-12-13 on developers.asana.com/docs/ (as the .md version of each page): using-asanas-mcp-server, mcp-clients, connecting-mcp-clients-to-asanas-v2-server, mcp-server, mcp-tools-reference, integrating-with-asanas-mcp-server. GAP: Asana says setup for the Claude app and for ChatGPT is in its Help Center (help.asana.com/s/article/asana-app-in-claude and /asana-for-chatgpt). Those pages are rendered by script and WebFetch returned only the navigation, so no claude or chatgpt block was written and no builtin connector was added. An editor should open them in a browser. The Cursor and VS Code blocks fold the page's shared 'Prerequisites' section (create an MCP app, set env vars, set redirect URL) into the steps; the env var step is written for macOS/Linux shells as in the doc, the doc gives no Windows version. The V1 address https://mcp.asana.com/sse is deprecated; two pages give the shutdown date 05/11/2026, a search snippet mentioned an extension to 5 Aug 2026; both dates are past, so V1 is not listed as an alt URL. Admin control (Enterprise+ and Legacy Enterprise can allow or block MCP clients in app management) is on using-asanas-mcp-server and was left out of access because that block cites the tools reference. No rate-limit numbers were found. The separate 'Command MCP server' (https://mcp.asana.com/v2/command/mcp, needs a Command license) was not researched."
+}

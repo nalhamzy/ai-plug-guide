@@ -1,0 +1,151 @@
+{
+  "slug": "supabase",
+  "name": "Supabase",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Supabase is a hosted backend for apps: a Postgres database, sign-in, file storage and Edge Functions.",
+  "summary": "Once connected, your assistant can list your Supabase projects and tables, run SQL, apply migrations, read logs, deploy Edge Functions and search the Supabase docs.",
+  "connectors": [
+    {
+      "id": "supabase-official",
+      "name": "Supabase MCP Server",
+      "kind": "official",
+      "maker": "Supabase",
+      "type": "hosted",
+      "url": "https://mcp.supabase.com/mcp",
+      "altUrls": [
+        { "url": "https://mcp.supabase.com/mcp?project_ref=<project-ref>&read_only=true&features=database,docs", "note": "Example from the Supabase README: the same address limited to one project, read-only, with only the database and docs tool groups." }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Most assistants open a browser window where you sign in to your Supabase account and choose the organization that holds your project. No personal access token is needed.",
+      "docs": "https://supabase.com/docs/guides/getting-started/mcp",
+      "stage": "unknown",
+      "cost": "The docs name no plan for the server itself. The Branching tools need a paid plan.",
+      "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List your projects and organizations, and create, pause or restore a project",
+      "List tables, extensions and migrations in a database",
+      "Run SQL queries and apply a migration",
+      "Read project logs and get advisories on performance and security",
+      "List, read and deploy Edge Functions",
+      "Get the project's API URL and publishable keys",
+      "Generate TypeScript types from the database schema",
+      "Search the Supabase documentation",
+      "Create, merge, reset and delete branches (paid plans)"
+    ],
+    "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "list_tables", "does": "Lists all tables in the database." },
+      { "name": "list_migrations", "does": "Lists database migrations." },
+      { "name": "apply_migration", "does": "Applies a database migration." },
+      { "name": "execute_sql", "does": "Runs SQL queries." },
+      { "name": "query_logs", "does": "Runs a read-only SQL query against the project logs." },
+      { "name": "get_advisors", "does": "Returns security and performance advisories." },
+      { "name": "get_project_url", "does": "Returns the project's API URL." },
+      { "name": "get_publishable_keys", "does": "Returns publishable and legacy anon API keys." },
+      { "name": "generate_typescript_types", "does": "Generates TypeScript types from the schema." },
+      { "name": "list_edge_functions", "does": "Lists all Edge Functions." },
+      { "name": "deploy_edge_function", "does": "Deploys an Edge Function." },
+      { "name": "list_projects", "does": "Lists your projects." },
+      { "name": "create_project", "does": "Creates a project." },
+      { "name": "search_docs", "does": "Searches the Supabase documentation." },
+      { "name": "create_branch", "does": "Creates a branch. Experimental, needs a paid plan." }
+    ],
+    "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You sign in with your own Supabase account in the browser and choose the organization that holds your project.",
+      "The server runs with your developer permissions. The docs say not to give it to your customers or end users.",
+      "Add `project_ref=<id>` to the address to limit the server to one project. This also turns off the account tools.",
+      "Add `read_only=true` to the address to run database queries as a read-only Postgres user. The docs recommend read-only mode for unattended routines.",
+      "Add `features=<groups>` to the address to switch on only some tool groups, for example `database,docs`.",
+      "Every tool group the connection supports is on by default, except Storage, which is off by default.",
+      "For CI, you can use a personal access token in an `Authorization: Bearer` header in place of the browser sign-in. Not every assistant can send custom headers.",
+      "The docs recommend keeping manual approval of tool calls switched on in your assistant."
+    ],
+    "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "supabase-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Supabase is available as a connector in Claude. Install it from the Claude.ai connector directory. No config file is needed." }
+      ],
+      "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "supabase-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Add the server to your project with this command.", "code": "claude mcp add --scope project --transport http supabase \"https://mcp.supabase.com/mcp\"", "lang": "bash" },
+        { "text": "Or add this to `.mcp.json` instead.", "code": "{\n  \"mcpServers\": {\n    \"supabase\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.supabase.com/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Sign in from a regular terminal, not the IDE extension. Run this, select \"supabase\", then choose \"Authenticate\".", "code": "claude /mcp", "lang": "bash" }
+      ],
+      "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "supabase-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Supabase is available as a connector in ChatGPT. Install it from the ChatGPT directory. No config file is needed." }
+      ],
+      "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "supabase-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Add this to `.cursor/mcp.json` in your project. To use it in all projects, put it in `~/.cursor/mcp.json` instead.", "code": "{\n  \"mcpServers\": {\n    \"supabase\": {\n      \"url\": \"https://mcp.supabase.com/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "The Cursor CLI uses the same config. With the CLI you can approve the server, sign in and check its status with these commands.", "code": "agent mcp enable supabase\nagent mcp login supabase\nagent mcp list", "lang": "bash" }
+      ],
+      "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "supabase-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Add this to `.vscode/mcp.json`.", "code": "{\n  \"servers\": {\n    \"supabase\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.supabase.com/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "When your assistant asks, sign in to Supabase in the browser and choose the organization that holds your project." }
+      ],
+      "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "After you authorize, the assistant does not show all the tools.",
+      "fix": "Restart the assistant.",
+      "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You expect a confirmation dialog before `execute_sql` or `apply_migration` runs SQL, but none appears.",
+      "fix": "The dialog only appears if your assistant supports form elicitations, only for SQL the server detects as destructive, and only outside read-only mode. Also check the server address: if `skip_elicitations` lists `execute_sql` or `apply_migration`, remove that tool from the list.",
+      "source": { "url": "https://supabase.com/kb/troubleshooting/sql-confirmations-do-not-appear-in-your-mcp-client-sQf7Kp", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": ["What tables are there in the database? Use MCP tools."],
+    "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "The Branching tools are experimental and need a paid plan.",
+      "The Notebooks tools work on hosted connections only, not with the local CLI or self-hosted Studio.",
+      "`run_notebook` runs at most 50 query cells in one call."
+    ],
+    "source": { "url": "https://supabase.com/docs/guides/getting-started/mcp", "read": "2026-12-13" }
+  },
+  "notes": "Pages opened 2026-12-13: supabase.com/docs/guides/getting-started/mcp (twice), github.com/supabase-community/supabase-mcp, the SQL-confirmations KB article. The docs give Claude and ChatGPT one line each (install from the directory), with no menu names or plan needs; the steps are kept that thin on purpose. Stage (GA/beta) is not stated on the docs page, so 'unknown'. The altUrls example address is from the GitHub README; the three parameters in it are also listed on the docs page. The VS Code block's second step (browser sign-in) comes from the page's general Authentication section, not from the VS Code section itself. The README fetch said the repo sits under the 'supabase' GitHub organisation although the URL opened was supabase-community/supabase-mcp; repo field left out. Two more KB articles exist (cost confirmations, Edge Function secrets) that I did not open."
+}

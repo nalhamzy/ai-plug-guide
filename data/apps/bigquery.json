@@ -1,0 +1,235 @@
+{
+  "slug": "bigquery",
+  "name": "BigQuery",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "BigQuery is Google Cloud's data warehouse for storing very large tables and querying them with SQL.",
+  "summary": "Once connected, your assistant can list your BigQuery datasets and tables, read their schemas and run SQL queries for you. Google offers a hosted server and a local one called MCP Toolbox.",
+  "connectors": [
+    {
+      "id": "bigquery-remote",
+      "name": "BigQuery MCP server",
+      "kind": "official",
+      "maker": "Google",
+      "type": "hosted",
+      "url": "https://bigquery.googleapis.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Uses OAuth 2.0 with Google Cloud IAM. For Claude, ChatGPT, Cursor and VS Code you first create your own OAuth client ID and secret in the Google Cloud console. The OAuth scope is `https://www.googleapis.com/auth/bigquery`.",
+      "docs": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp",
+      "stage": "unknown",
+      "cost": "The server has no quotas of its own. Normal BigQuery quotas and query charges apply. The page says the steps also work in the BigQuery sandbox without billing.",
+      "source": { "url": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp", "read": "2026-12-13" }
+    },
+    {
+      "id": "bigquery-toolbox",
+      "name": "MCP Toolbox for Databases (BigQuery)",
+      "kind": "official",
+      "maker": "Google",
+      "type": "package",
+      "package": { "registry": "other", "name": "toolbox (binary download from storage.googleapis.com/mcp-toolbox-for-databases)" },
+      "repo": "https://github.com/googleapis/mcp-toolbox",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "Runs on your computer and uses your Google Cloud Application Default Credentials (ADC). You set the project with `BIGQUERY_PROJECT`.",
+      "docs": "https://docs.cloud.google.com/bigquery/docs/pre-built-tools-with-mcp-toolbox",
+      "stage": "unknown",
+      "stageNote": "Needs MCP Toolbox V0.7.0 or later.",
+      "source": { "url": "https://docs.cloud.google.com/bigquery/docs/pre-built-tools-with-mcp-toolbox", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List the datasets in a project",
+      "List the tables in a dataset",
+      "Read details about a dataset",
+      "Read details about a table, including its columns",
+      "Run a read-only SQL query",
+      "Run SQL that changes data (the `execute_sql` tool)"
+    ],
+    "source": { "url": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "list_dataset_ids", "does": "Lists the datasets in a project." },
+      { "name": "list_table_ids", "does": "Lists the tables in a dataset." },
+      { "name": "get_dataset_info", "does": "Gets details about a dataset." },
+      { "name": "get_table_info", "does": "Gets details about a table, including its schema." },
+      { "name": "execute_sql", "does": "Runs SQL. It is the only tool that is not read-only." },
+      { "name": "execute_sql_readonly", "does": "Runs read-only SQL. It rejects statements that change data or tables." }
+    ],
+    "source": { "url": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You sign in with a Google Cloud identity. Access is checked by Google Cloud IAM.",
+      "Your account needs three roles on the project: MCP Tool User (`roles/mcp.toolUser`), BigQuery Job User (`roles/bigquery.jobUser`) and BigQuery Data Viewer (`roles/bigquery.dataViewer`). Some tasks need more BigQuery permissions.",
+      "The OAuth scope is `https://www.googleapis.com/auth/bigquery`: view and manage your data in BigQuery and see the email address of your Google Account.",
+      "Every tool is read-only except `execute_sql`. An admin can block `execute_sql` with an IAM deny policy.",
+      "Google recommends a separate identity for agents that use MCP tools, so their access can be controlled and monitored.",
+      "For web apps and some desktop apps you must allowlist the app's redirect URI when you create the OAuth client. Custom redirect URIs are not supported."
+    ],
+    "source": { "url": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "bigquery-remote",
+      "label": "vendor-docs",
+      "needs": "A Google Cloud project with the BigQuery API enabled, and the roles listed under access.",
+      "steps": [
+        { "text": "In the Google Cloud console, go to Google Auth Platform > Clients > Create client." },
+        { "text": "In the Application type list, select Web application. In the Name field, enter a name." },
+        { "text": "In the Authorized JavaScript origins section, click + Add URI and enter this.", "code": "https://claude.ai", "lang": "text" },
+        { "text": "In the Authorized redirect URIs section, click + Add URI and enter this.", "code": "https://claude.ai/api/mcp/auth_callback", "lang": "text" },
+        { "text": "Click Create. In the Client secrets section, copy the Client secret and keep it somewhere private. You can only copy it once." },
+        { "text": "In Claude, create a custom connector with the BigQuery server address. Enter your Client ID and secret in the Advanced settings menu.", "code": "https://bigquery.googleapis.com/mcp", "lang": "text" }
+      ],
+      "source": { "url": "https://docs.cloud.google.com/mcp/configure-mcp-ai-application", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "bigquery-remote",
+      "label": "vendor-docs",
+      "needs": "A Google Cloud project with the BigQuery API enabled, and the roles listed under access.",
+      "steps": [
+        { "text": "Install Claude Code." },
+        { "text": "In the Google Cloud console, go to Google Auth Platform > Clients > Create client." },
+        { "text": "In the Application type list, select Web application. In the Name field, enter a name." },
+        { "text": "In the Authorized redirect URIs section, click + Add URI and enter this.", "code": "https://claude.ai/api/mcp/auth_callback", "lang": "text" },
+        { "text": "Click Create. In the Client secrets section, copy the Client secret and keep it somewhere private. You can only copy it once." },
+        { "text": "Create a custom connector with the BigQuery server address. Enter your Client ID and secret in the Advanced settings menu.", "code": "https://bigquery.googleapis.com/mcp", "lang": "text" }
+      ],
+      "source": { "url": "https://docs.cloud.google.com/mcp/configure-mcp-ai-application", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "bigquery-remote",
+      "label": "vendor-docs",
+      "needs": "A ChatGPT Business subscription, the doc says. Also a Google Cloud project with the BigQuery API enabled.",
+      "steps": [
+        { "text": "In the Google Cloud console, go to Google Auth Platform > Clients > Create client." },
+        { "text": "In the Application type list, select Web application. In the Name field, enter a name." },
+        { "text": "In the Authorized redirect URIs section, click + Add URI and enter this.", "code": "https://chatgpt.com/connector_platform_oauth_redirect", "lang": "text" },
+        { "text": "Click Create. In the Client secrets section, copy the Client secret and keep it somewhere private. You can only copy it once." },
+        { "text": "Sign in to ChatGPT." },
+        { "text": "Add the MCP server as a plugin, following OpenAI's Build a plugin instructions. The BigQuery server address is this.", "code": "https://bigquery.googleapis.com/mcp", "lang": "text" },
+        { "text": "Enter your client ID and secret when asked. The server then shows in the Plugins menu." }
+      ],
+      "source": { "url": "https://docs.cloud.google.com/mcp/configure-mcp-ai-application", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "bigquery-remote",
+      "label": "vendor-docs",
+      "needs": "A Google Cloud project with the BigQuery API enabled, and the roles listed under access.",
+      "steps": [
+        { "text": "In the Google Cloud console, go to Google Auth Platform > Clients > Create client." },
+        { "text": "In the Application type list, select Web application. In the Name field, enter a name." },
+        { "text": "In the Authorized redirect URIs section, click + Add URI. For the Cursor desktop app, enter this.", "code": "http://localhost:8787/callback", "lang": "text" },
+        { "text": "For Cursor on the web or Cursor agents, make a separate client and enter this redirect URI instead.", "code": "https://www.cursor.com/agents/mcp/oauth/callback", "lang": "text" },
+        { "text": "Click Create. In the Client secrets section, copy the Client secret and keep it somewhere private. You can only copy it once." },
+        { "text": "In Cursor, configure the MCP server with static OAuth, as Cursor's MCP docs describe, using your client ID and secret. The BigQuery server address is this.", "code": "https://bigquery.googleapis.com/mcp", "lang": "text" },
+        { "text": "Use the MCP server in Chat." }
+      ],
+      "source": { "url": "https://docs.cloud.google.com/mcp/configure-mcp-ai-application", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "bigquery-remote",
+      "label": "vendor-docs",
+      "needs": "A Google Cloud project with the BigQuery API enabled, and the roles listed under access.",
+      "steps": [
+        { "text": "Open VS Code and open the Command palette with Control+Shift+P (Windows or Linux) or Command+Shift+P (macOS)." },
+        { "text": "Select MCP: Add Server..., then select HTTP (HTTP or server-sent events)." },
+        { "text": "Enter the server address and press Enter.", "code": "https://bigquery.googleapis.com/mcp", "lang": "text" },
+        { "text": "Enter a name for the server and press Enter. Select Global for all workspaces or Workspace for this one only. Your `mcp.json` file is updated." },
+        { "text": "Open the Chat pane with Control+Alt+I (Windows or Linux) or Shift+Command+I (macOS). Select Set agent, then Agent." },
+        { "text": "Send a prompt that uses the server, for example ask it to list the tools. The Dynamic client registration not supported dialog opens. Click copy URIs and proceed. You do not need the copied addresses." },
+        { "text": "In the Google Cloud console, go to Google Auth Platform > Clients > Create client. In the Application type list, select Desktop app. Enter a name and click Create. Copy the Client secret." },
+        { "text": "Back in VS Code, enter your OAuth client ID and press Enter. Enter your OAuth client secret and press Enter. In the dialog that opens, click Allow." }
+      ],
+      "source": { "url": "https://docs.cloud.google.com/mcp/configure-mcp-ai-application", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "bigquery-toolbox",
+      "label": "vendor-docs",
+      "needs": "MCP Toolbox V0.7.0 or later, the BigQuery User or BigQuery Data Viewer role, and Application Default Credentials set up on your computer.",
+      "steps": [
+        { "text": "Download the Toolbox binary for your system. Replace `VERSION` with a release such as `v1.14.0`. This is the Linux address; the page lists macOS and Windows too.", "code": "curl -O https://storage.googleapis.com/mcp-toolbox-for-databases/VERSION/linux/amd64/toolbox", "lang": "bash" },
+        { "text": "Make the binary executable, then check that it runs.", "code": "chmod +x toolbox\n./toolbox --version", "lang": "bash" },
+        { "text": "Install Claude Code." },
+        { "text": "Create a `.mcp.json` file in your project root if it does not exist." },
+        { "text": "Add this configuration. Replace `PATH/TO/toolbox` and `PROJECT_ID` with your values, and save.", "code": "{\n  \"mcpServers\": {\n    \"bigquery\": {\n      \"command\": \"./PATH/TO/toolbox\",\n      \"args\": [\"--prebuilt\",\"bigquery\",\"--stdio\"],\n      \"env\": {\n        \"BIGQUERY_PROJECT\": \"PROJECT_ID\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Restart Claude Code." }
+      ],
+      "source": { "url": "https://docs.cloud.google.com/bigquery/docs/pre-built-tools-with-mcp-toolbox", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "bigquery-toolbox",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app, MCP Toolbox V0.7.0 or later, the BigQuery User or BigQuery Data Viewer role, and Application Default Credentials set up on your computer.",
+      "steps": [
+        { "text": "Download the Toolbox binary for your system. Replace `VERSION` with a release such as `v1.14.0`. This is the Linux address; the page lists macOS and Windows too.", "code": "curl -O https://storage.googleapis.com/mcp-toolbox-for-databases/VERSION/linux/amd64/toolbox", "lang": "bash" },
+        { "text": "Make the binary executable, then check that it runs.", "code": "chmod +x toolbox\n./toolbox --version", "lang": "bash" },
+        { "text": "Open Claude Desktop and go to Settings." },
+        { "text": "In the Developer tab, click Edit Config." },
+        { "text": "Add this configuration. Replace `PATH/TO/toolbox` and `PROJECT_ID` with your values, and save.", "code": "{\n  \"mcpServers\": {\n    \"bigquery\": {\n      \"command\": \"./PATH/TO/toolbox\",\n      \"args\": [\"--prebuilt\",\"bigquery\",\"--stdio\"],\n      \"env\": {\n        \"BIGQUERY_PROJECT\": \"PROJECT_ID\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Restart Claude Desktop. A hammer (MCP) icon on the new chat screen shows the server." }
+      ],
+      "source": { "url": "https://docs.cloud.google.com/bigquery/docs/pre-built-tools-with-mcp-toolbox", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "bigquery-toolbox",
+      "label": "vendor-docs",
+      "needs": "MCP Toolbox V0.7.0 or later, the BigQuery User or BigQuery Data Viewer role, and Application Default Credentials set up on your computer.",
+      "steps": [
+        { "text": "Download the Toolbox binary for your system. Replace `VERSION` with a release such as `v1.14.0`. This is the Linux address; the page lists macOS and Windows too.", "code": "curl -O https://storage.googleapis.com/mcp-toolbox-for-databases/VERSION/linux/amd64/toolbox", "lang": "bash" },
+        { "text": "Make the binary executable, then check that it runs.", "code": "chmod +x toolbox\n./toolbox --version", "lang": "bash" },
+        { "text": "Create a `.cursor` directory in your project root if needed. Create `.cursor/mcp.json` if needed and open it." },
+        { "text": "Add this configuration. Replace `PATH/TO/toolbox` and `PROJECT_ID` with your values, and save.", "code": "{\n  \"mcpServers\": {\n    \"bigquery\": {\n      \"command\": \"./PATH/TO/toolbox\",\n      \"args\": [\"--prebuilt\",\"bigquery\",\"--stdio\"],\n      \"env\": {\n        \"BIGQUERY_PROJECT\": \"PROJECT_ID\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "In Cursor, go to Settings > Cursor Settings > MCP. A green active status shows when the server is connected." }
+      ],
+      "source": { "url": "https://docs.cloud.google.com/bigquery/docs/pre-built-tools-with-mcp-toolbox", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "bigquery-toolbox",
+      "label": "vendor-docs",
+      "needs": "MCP Toolbox V0.7.0 or later, the BigQuery User or BigQuery Data Viewer role, and Application Default Credentials set up on your computer.",
+      "steps": [
+        { "text": "Download the Toolbox binary for your system. Replace `VERSION` with a release such as `v1.14.0`. This is the Linux address; the page lists macOS and Windows too.", "code": "curl -O https://storage.googleapis.com/mcp-toolbox-for-databases/VERSION/linux/amd64/toolbox", "lang": "bash" },
+        { "text": "Make the binary executable, then check that it runs.", "code": "chmod +x toolbox\n./toolbox --version", "lang": "bash" },
+        { "text": "Create a `.vscode` directory in your project root if needed. Create `.vscode/mcp.json` if needed and open it." },
+        { "text": "Add this configuration. Replace `PATH/TO/toolbox` and `PROJECT_ID` with your values, and save.", "code": "{\n  \"servers\": {\n    \"bigquery\": {\n      \"command\": \"./PATH/TO/toolbox\",\n      \"args\": [\"--prebuilt\",\"bigquery\",\"--stdio\"],\n      \"env\": {\n        \"BIGQUERY_PROJECT\": \"PROJECT_ID\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Reload the VS Code window." }
+      ],
+      "source": { "url": "https://docs.cloud.google.com/bigquery/docs/pre-built-tools-with-mcp-toolbox", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "VS Code keeps using an old OAuth client ID and secret for the hosted server.",
+      "fix": "Open the Command palette, select Authentication: Remove dynamic authentication providers and pick the client ID to remove. Reload VS Code and connect again. It asks for your OAuth Client ID and secret.",
+      "source": { "url": "https://docs.cloud.google.com/mcp/configure-mcp-ai-application", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": ["List the datasets in project PROJECT_ID."],
+    "source": { "url": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Queries that run longer than three minutes are cancelled by default.",
+      "Query results are limited to 3,000 rows.",
+      "`execute_sql_readonly` does not allow DML statements, DDL statements, Python UDFs or Graph Query Language (GQL) queries.",
+      "The SQL tools cannot query Google Drive external tables.",
+      "The BigQuery MCP server has no quotas of its own. The quotas of the BigQuery APIs it calls still apply."
+    ],
+    "source": { "url": "https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp", "read": "2026-12-13" }
+  },
+  "notes": "Pages opened 2026-12-13: docs.cloud.google.com/bigquery/docs/use-bigquery-mcp (remote server), docs.cloud.google.com/mcp/configure-mcp-ai-application (per-assistant steps, generic to all Google Cloud MCP servers), docs.cloud.google.com/bigquery/docs/pre-built-tools-with-mcp-toolbox (Toolbox), github.com/googleapis/mcp-toolbox, mcp-toolbox.dev prebuilt-configs page. Gaps: 1) Launch stage of the remote server is not stated on the page (no Preview label seen), so 'unknown'. 2) The per-assistant page is generic and uses run.googleapis.com as its VS Code example; I put the BigQuery address from the BigQuery page into those steps. The 'needs' line for the remote steps is built from the BigQuery page's 'Before you begin' section. 3) For Claude and Claude Code the page only says 'create a custom connector' and links to Anthropic's instructions; for Cursor it only says 'configure the MCP server with static OAuth' and links to Cursor's docs. No config block is given for either, so none is written. The Cursor Desktop sub-section says Application type 'Web application' with redirect http://localhost:8787/callback, copied as written. 4) Neither page has a troubleshooting section; the one fix is the page's 'Clear cached credentials' section. 5) The remote tool list (6 tools) was read from the page's quota table; the page links to a separate 'BigQuery MCP reference' that I did not open. 6) Toolbox tools on its page: analyze_contribution, ask_data_insights, execute_sql, forecast, get_dataset_info, get_table_info, list_dataset_ids, list_table_ids, search_catalog; `can`/`tools` list the remote server's tools only. 7) VS Code ADC option (bearer token in mcp.json headers, token must be remade every hour) is on the page but left out of steps. 8) Toolbox page example version is v1.14.0 while the Toolbox site shows 1.20.0."
+}

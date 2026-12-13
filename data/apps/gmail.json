@@ -1,0 +1,298 @@
+{
+  "slug": "gmail",
+  "name": "Gmail",
+  "status": "ok",
+  "jobs": [
+    "sales-support",
+    "notes-docs"
+  ],
+  "about": "Gmail is Google's email service for personal and work accounts.",
+  "summary": "Once connected, your assistant can search and read your email, write drafts, send or reply with your approval, and tidy mail with labels. Claude and ChatGPT each have a ready-made Gmail connector, and Google also runs its own Gmail MCP server.",
+  "connectors": [
+    {
+      "id": "gmail-claude-builtin",
+      "name": "Gmail connector in Claude",
+      "kind": "community",
+      "maker": "Anthropic",
+      "type": "builtin",
+      "assistant": "claude",
+      "auth": "oauth",
+      "authNote": "You sign in with your own Google account. Claude can reach only what that account can reach. By default Claude asks for your approval before it sends, replies to or forwards an email.",
+      "docs": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "stage": "ga",
+      "cost": "Available for all users on Claude and Claude Desktop. On Team and Enterprise plans an Owner or Primary Owner may need to enable it first.",
+      "source": {
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "gmail-chatgpt-builtin",
+      "name": "Gmail app in ChatGPT",
+      "kind": "community",
+      "maker": "OpenAI",
+      "type": "builtin",
+      "assistant": "chatgpt",
+      "auth": "oauth",
+      "authNote": "You connect your Google account. OpenAI's help page says the Gmail app asks for the Gmail modify scope, and that ChatGPT reaches only what the connected account can reach.",
+      "docs": "https://help.openai.com/en/articles/10408842-google-app-data-controls-faq",
+      "stage": "unknown",
+      "source": {
+        "url": "https://help.openai.com/en/articles/10408842-google-app-data-controls-faq",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "gmail-google-mcp",
+      "name": "Gmail MCP server",
+      "kind": "official",
+      "maker": "Google",
+      "type": "hosted",
+      "url": "https://gmailmcp.googleapis.com/mcp/v1",
+      "altUrls": [
+        {
+          "url": "https://gmailmcp.googleapis.com/mcp/v1self",
+          "note": "For assistants that cannot show approval forms. It has 25 of the 30 tools: no send, reply, forward or sensitive labels."
+        }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Google OAuth 2.0. You create your own OAuth client in a Google Cloud project and give its client ID and secret to the assistant. The server does not register clients by itself.",
+      "docs": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "stage": "ga",
+      "source": {
+        "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search your email threads",
+      "Read a message or a whole thread, with details of its attachments",
+      "Write a draft, change a draft and list your drafts",
+      "Send an email, reply to one or forward one",
+      "Create labels and add or remove them on messages and threads",
+      "Move messages and threads to Trash and bring them back",
+      "Mark mail as spam or not spam",
+      "Create and list mail filters"
+    ],
+    "source": {
+      "url": "https://developers.google.com/workspace/guides/mcp-server-tools",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "search_threads",
+        "does": "Searches threads with a query, page by page."
+      },
+      {
+        "name": "get_thread",
+        "does": "Gets a thread with its messages and a link to view it."
+      },
+      {
+        "name": "get_message",
+        "does": "Gets a message with its body, a view link and attachment details."
+      },
+      {
+        "name": "create_draft",
+        "does": "Creates a draft email."
+      },
+      {
+        "name": "update_draft",
+        "does": "Changes an existing draft."
+      },
+      {
+        "name": "list_drafts",
+        "does": "Lists drafts, with an optional search query."
+      },
+      {
+        "name": "send_message",
+        "does": "Sends an email straight away. Not on the `v1self` address."
+      },
+      {
+        "name": "reply",
+        "does": "Replies to a message. Not on the `v1self` address."
+      },
+      {
+        "name": "forward",
+        "does": "Forwards a message. Not on the `v1self` address."
+      },
+      {
+        "name": "list_labels",
+        "does": "Lists all labels."
+      },
+      {
+        "name": "create_label",
+        "does": "Creates a label."
+      },
+      {
+        "name": "update_message_labels",
+        "does": "Adds and removes labels on a message in one go."
+      },
+      {
+        "name": "trash_thread",
+        "does": "Moves a thread to Trash."
+      },
+      {
+        "name": "mark_message_spam",
+        "does": "Marks a message as spam."
+      },
+      {
+        "name": "create_filter",
+        "does": "Creates a mail filter and routing rule."
+      }
+    ],
+    "source": {
+      "url": "https://developers.google.com/workspace/guides/mcp-server-tools",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "Google's Gmail MCP server uses Google OAuth 2.0 sign-in. The assistant acts within what your Google account is allowed to do.",
+      "It asks for these Gmail scopes: `gmail.readonly`, `gmail.compose` and `gmail.modify`. The `gmail.settings.basic` scope is needed only for the `create_filter` tool.",
+      "The server asks for your approval before sensitive actions. Google lists as known issues that you cannot view or withdraw saved approvals, and that approvals end after 90 days.",
+      "Workspace admins can control OAuth app access, user review rules, data loss prevention and audit logs. Admin rules win over a user's approvals.",
+      "You must create an OAuth client in a Google Cloud project with the setting `Use this client for an AI-powered agent` selected."
+    ],
+    "source": {
+      "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "gmail-claude-builtin",
+      "label": "vendor-docs",
+      "needs": "On Team and Enterprise plans, an Owner or Primary Owner may first need to enable the connector in Organization settings > Connectors.",
+      "steps": [
+        {
+          "text": "In a chat, click the plus sign (+) and hover over Connectors."
+        },
+        {
+          "text": "Switch on Gmail."
+        },
+        {
+          "text": "Sign in with your Google account when asked. You must do this before Claude can use Gmail."
+        },
+        {
+          "text": "Ask Claude about your email. It uses the connector by itself when it needs your mail, and asks for your approval before each action unless you use Auto mode."
+        }
+      ],
+      "source": {
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude",
+      "connector": "gmail-google-mcp",
+      "label": "vendor-docs",
+      "needs": "A Claude Pro, Max, Team or Enterprise plan and a Google Cloud project, the doc says.",
+      "steps": [
+        {
+          "text": "For your own single account, open the Personal mode onboarding page in the Google Cloud console (the Quick setup link on Google's page). A Web application client is already picked."
+        },
+        {
+          "text": "Select a personal-mode project or create one."
+        },
+        {
+          "text": "Name the client and add this callback URI. Check that `Use this client for an AI-powered agent` is selected.",
+          "code": "https://claude.ai/api/mcp/auth_callback",
+          "lang": "text"
+        },
+        {
+          "text": "Accept the Google API Services User Data Policy and click Continue. The console turns on the APIs and MCP services and creates the client."
+        },
+        {
+          "text": "Copy the Client ID and Client Secret."
+        },
+        {
+          "text": "In Claude.ai or Claude Desktop, go to Settings > Connectors (or Admin settings > Connectors)."
+        },
+        {
+          "text": "Click Add custom connector."
+        },
+        {
+          "text": "Enter a Server name and this Remote MCP server URL.",
+          "code": "https://gmailmcp.googleapis.com/mcp/v1",
+          "lang": "text"
+        },
+        {
+          "text": "In Advanced settings, enter the OAuth client ID and OAuth client secret."
+        },
+        {
+          "text": "Click Add."
+        },
+        {
+          "text": "Setting it up for several people? Google's page has a longer path in place of the first five steps: enable the Gmail MCP service and the Gmail API, set up the OAuth consent screen, add the Gmail scopes, then create a Web application client with the same callback URI."
+        }
+      ],
+      "source": {
+        "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Google's server answers `invalid token` or rejects every request.",
+      "fix": "Check that your OAuth client has `Use this client for an AI-powered agent` selected. If you cannot change it, create a new client. Use a separate client if the old one also serves features that are not for an agent.",
+      "source": {
+        "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The tool list shows, but every tool call fails with 401 or 403 `The caller does not have permission`.",
+      "fix": "Listing tools works without sign-in, so this means the sign-in is not complete. Finish signing in, then check that the Gmail scopes are added, that the Gmail MCP service and the Gmail API are enabled, and that the client has the agent setting.",
+      "source": {
+        "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Sign-in to Google's server never finishes.",
+      "fix": "The server has no Dynamic Client Registration. Give the assistant a fixed client ID and client secret from your own OAuth client.",
+      "source": {
+        "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Claude's Gmail connector asks you to reconnect your Google account.",
+      "fix": "Go to Customize > Connectors, open your Google connector, click Disconnect and confirm. Sign in to Google again the next time you use it. If that fails, go to myaccount.google.com/connections, find the Claude connection and delete all connections, but keep the separate entry you use to sign in to Claude with Google.",
+      "source": {
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "What did Ariel say in her last email about our marketing plan?",
+      "Draft an email to ariel@example.com saying that I approve the marketing plan."
+    ],
+    "source": {
+      "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "read": "2026-12-13"
+    }
+  },
+  "limits": {
+    "items": [
+      "Claude's Gmail connector cannot open an attachment over about 12 MB, and opening attachments is not available in every organisation.",
+      "Opening attachments in a Claude chat needs code execution and file creation turned on.",
+      "Some advanced Gmail filters may not be supported in Claude's connector.",
+      "Rate limits follow Google's API quotas. Large mailboxes may be slower."
+    ],
+    "source": {
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "Pages read 2026-12-13: developers.google.com/workspace/guides/configure-mcp-servers, developers.google.com/workspace/guides/mcp-server-tools, developers.google.com/workspace/gmail/api/reference/mcp (tool names only), support.claude.com article 10166901, help.openai.com articles 10408842, 11487775, 10929079. GAPS: (1) The two built-in connectors are made by Anthropic and OpenAI, not Google, so kind is set to community per rule 6; the editor may want a display rule for type builtin. (2) ChatGPT Gmail app: OpenAI's help centre has no Gmail setup article today; the data controls FAQ confirms the app exists and its scope, and the general article 11487775 gives generic steps (Settings > Plugins). No ChatGPT steps block written (rule 4). Plan availability for the ChatGPT Gmail app is not stated on the pages read. (3) Google's page gives client steps for Antigravity and Claude only; for other apps it points to docs.cloud.google.com/mcp/configure-mcp-ai-application (generic Google guide with ChatGPT, Cursor, VS Code, Claude Code sections). Not used here because it does not mention Workspace servers. (4) Claude help page says an admin must set the Claude app to the full-access option in Google Admin (the word is on the banned list) when access is blocked; left out of fixes for that reason. (5) Google announced usage tiers for agent use of Gmail in a Workspace Updates blog post (Nov 2026); not read on a docs page, so not in limits."
+}

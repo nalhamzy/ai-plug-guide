@@ -1,0 +1,153 @@
+{
+  "slug": "vercel",
+  "name": "Vercel",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Vercel is a hosting platform where teams deploy websites and web apps.",
+  "summary": "Once connected, your assistant can search the Vercel docs, find your teams and projects, look at deployments and read their logs and errors.",
+  "connectors": [
+    {
+      "id": "vercel-official",
+      "name": "Vercel MCP",
+      "kind": "official",
+      "maker": "Vercel",
+      "type": "hosted",
+      "url": "https://mcp.vercel.com",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your Vercel account in the browser, approve the assistant and choose which teams it may work with.",
+      "docs": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "stage": "unknown",
+      "cost": "Available on all Vercel plans, the docs say.",
+      "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Find the teams you can access",
+      "Find projects in a team and read a project's settings and details",
+      "List the deployments of a project",
+      "Check the status and details of one deployment",
+      "Read and filter runtime logs for a project or deployment",
+      "Look into grouped runtime errors and the routes they affect",
+      "Fetch a page from a deployment URL, including protected deployments you can access",
+      "Search the Vercel documentation"
+    ],
+    "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "list_teams", "does": "Finds the teams you can access." },
+      { "name": "list_projects", "does": "Finds projects in a team." },
+      { "name": "get_project", "does": "Shows a project's configuration and details." },
+      { "name": "list_deployments", "does": "Lists deployments for a project." },
+      { "name": "get_deployment", "does": "Shows a deployment's status and details." },
+      { "name": "web_fetch_vercel_url", "does": "Fetches content from a deployment URL, including protected deployments you can access." },
+      { "name": "get_runtime_logs", "does": "Reads and filters runtime logs for a project or deployment." },
+      { "name": "get_runtime_errors", "does": "Shows grouped runtime errors and the routes they affect." }
+    ],
+    "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You sign in with your own Vercel account through OAuth in the browser.",
+      "The docs say that connecting gives the assistant the same access as your Vercel user account.",
+      "Vercel asks for your consent for each client connection.",
+      "Only assistants that Vercel has reviewed and approved, or that identify themselves with a Client ID Metadata Document, can connect.",
+      "On Claude Team and Enterprise plans an admin can connect Vercel for the whole organization. Each request still runs as the member and is limited by that member's team role and project access."
+    ],
+    "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "vercel-official",
+      "label": "vendor-docs",
+      "needs": "A Claude Pro, Max, Team or Enterprise plan for custom connectors, the doc says.",
+      "steps": [
+        { "text": "Open **Settings** in the sidebar." },
+        { "text": "Go to **Connectors** and select **Add custom connector**." },
+        { "text": "Set Name to `Vercel` and URL to this address.", "code": "https://mcp.vercel.com", "lang": "text" }
+      ],
+      "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "vercel-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Install Claude Code if you do not have it yet.", "code": "npm install -g @anthropic-ai/claude-code", "lang": "bash" },
+        { "text": "Go to your project folder.", "code": "cd your-awesome-project", "lang": "bash" },
+        { "text": "Add Vercel MCP.", "code": "claude mcp add --transport http vercel https://mcp.vercel.com", "lang": "bash" },
+        { "text": "Start Claude Code.", "code": "claude", "lang": "bash" },
+        { "text": "Type `/mcp` to sign in and turn on the tools.", "code": "/mcp", "lang": "text" }
+      ],
+      "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "vercel-official",
+      "label": "vendor-docs",
+      "needs": "ChatGPT on the web. The doc says access depends on your workspace permissions and restrictions.",
+      "steps": [
+        { "text": "In ChatGPT, open **Plugins** and use the plus button to select **Add custom MCP server**." },
+        { "text": "Name the plugin `Vercel` and enter this as the server URL.", "code": "https://mcp.vercel.com", "lang": "text" },
+        { "text": "Select **OAuth** authentication." },
+        { "text": "Read the connection warning, select **I understand and want to continue**, then select **Create as a plugin**." },
+        { "text": "Install the plugin. Then type `@` in a conversation and select Vercel." }
+      ],
+      "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "vercel-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Click the Add to Cursor button on the Vercel docs page, or add this to your project or global `.cursor/mcp.json` file.", "code": "{\n  \"mcpServers\": {\n    \"vercel\": {\n      \"url\": \"https://mcp.vercel.com\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Cursor tries to connect and shows a `Needs login` prompt. Click it and allow Cursor to access your Vercel account." }
+      ],
+      "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "vercel-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Open the Command Palette (`Ctrl+Shift+P` on Windows or Linux, `Cmd+Shift+P` on macOS)." },
+        { "text": "Run **MCP: Add Server** and select **HTTP**." },
+        { "text": "Enter this URL and the name `Vercel`.", "code": "https://mcp.vercel.com", "lang": "text" },
+        { "text": "Select **Global** or **Workspace**, then click **Add**." },
+        { "text": "Open the Command Palette again and run **MCP: List Servers**. Select **Vercel** and click **Start Server**." },
+        { "text": "When a dialog says `The MCP Server Definition 'Vercel' wants to authenticate to Vercel MCP`, click **Allow**." },
+        { "text": "When a popup asks `Do you want Code to open the external website?`, click **Cancel**." },
+        { "text": "A message asks if you would like to try a different way (URL Handler). Click **Yes**." },
+        { "text": "Click **Open** and finish the Vercel sign-in." }
+      ],
+      "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The assistant cannot see one of your teams or projects.",
+      "fix": "Ask the assistant to list your teams and projects. If a team is missing, check that you signed in with the right Vercel account and that you gave the connection access to that team. Adding the server alone does not finish authorization.",
+      "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools", "read": "2026-12-13" }
+    },
+    {
+      "problem": "With Claude auto-connect, a member is not connected automatically.",
+      "fix": "Check that the member's Claude email matches a primary or verified secondary email on their Vercel account, that the member is a confirmed member of the Vercel team, and that the Claude app is installed on the team.",
+      "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": ["Find my project's latest deployment and check its runtime errors."],
+    "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "The connector does not create AI Gateway API keys, exchange SSO tokens, import KMS private keys, or sign KMS messages or tokens. Use the Vercel dashboard or CLI for those.",
+      "The tools you see depend on the server configuration, your assistant and your team or project scope. A tool in one assistant may be missing in another."
+    ],
+    "source": { "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools", "read": "2026-12-13" }
+  },
+  "notes": "Read today: vercel.com/docs/mcp/vercel-mcp (served the page whose own canonical URL is /docs/agent-resources/vercel-mcp, last_updated 2026-09-15) and /docs/agent-resources/vercel-mcp/tools. The docs give no beta/GA label, so stage is unknown. The tools page lists 29 tool categories (domains, env vars, storage, sandboxes, firewall, billing...) that I did not open one by one; can/tools use only the 'Frequently used tools' table. The Cursor block mentions the one-click 'Add to Cursor' button that is on the docs page. The docs also give steps for Codex CLI, Devin, Raycast, Goose, Windsurf, Gemini, OpenCode, Pi and fx (skipped, not in version 1). The docs page has a 'Security best practices' section; I left its advice out to avoid verdict words."
+}

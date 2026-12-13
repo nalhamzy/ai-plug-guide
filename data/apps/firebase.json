@@ -1,0 +1,136 @@
+{
+  "slug": "firebase",
+  "name": "Firebase",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Firebase is Google's platform for building apps, with a database (Firestore), sign-in, hosting, storage, push messages and crash reports.",
+  "summary": "Once connected, your assistant can list your Firebase projects and apps, read and write Firestore documents, look up users, read Crashlytics issues and function logs, send a test push message and deploy. The server runs on your own computer.",
+  "connectors": [
+    {
+      "id": "firebase-official",
+      "name": "Firebase MCP server",
+      "kind": "official",
+      "maker": "Google (Firebase)",
+      "type": "package",
+      "package": { "registry": "npm", "name": "firebase-tools" },
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "No separate sign-in. Tool calls run on your computer with the same credentials that authorize the Firebase CLI: a logged-in user or Application Default Credentials. The `firebase_login` tool can sign you in.",
+      "docs": "https://firebase.google.com/docs/ai-assistance/mcp-server",
+      "stage": "unknown",
+      "source": { "url": "https://firebase.google.com/docs/ai-assistance/mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List your Firebase projects and apps, and create a project or app",
+      "Read, add, change, delete and query Firestore documents",
+      "Look up users in Firebase Authentication, and disable or enable a user",
+      "Read Crashlytics issues, events and reports, and add notes to an issue",
+      "Read logs from Cloud Functions and App Hosting",
+      "Read and publish a Remote Config template",
+      "Send a push message to a device token or topic",
+      "Read and check security rules",
+      "Set up Firebase services in your project folder and deploy to Firebase"
+    ],
+    "source": { "url": "https://firebase.google.com/docs/ai-assistance/mcp-server", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "firebase_login", "does": "Signs you in to the Firebase CLI and the MCP server." },
+      { "name": "firebase_list_projects", "does": "Lists your Firebase projects." },
+      { "name": "firebase_create_project", "does": "Creates a Firebase project." },
+      { "name": "firebase_get_sdk_config", "does": "Gets the SDK config for a registered app." },
+      { "name": "firebase_init", "does": "Sets up Firebase services in your local project." },
+      { "name": "firebase_get_security_rules", "does": "Reads security rules." },
+      { "name": "firebase_deploy", "does": "Deploys resources to Firebase." },
+      { "name": "firestore_get_document", "does": "Reads a Firestore document." },
+      { "name": "firestore_query_collection", "does": "Queries a Firestore collection." },
+      { "name": "firestore_delete_document", "does": "Deletes a Firestore document." },
+      { "name": "auth_get_users", "does": "Looks up users or lists them." },
+      { "name": "auth_update_user", "does": "Enables or disables a user, or sets custom claims." },
+      { "name": "crashlytics_get_issue", "does": "Gets a Crashlytics issue." },
+      { "name": "functions_get_logs", "does": "Gets Cloud Functions logs." },
+      { "name": "messaging_send_message", "does": "Sends a push message to a token or topic." }
+    ],
+    "source": { "url": "https://firebase.google.com/docs/ai-assistance/mcp-server", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "The server runs on your own computer and works over standard I/O (stdio).",
+      "It uses the same credentials as the Firebase CLI on that computer: your logged-in user or Application Default Credentials. The assistant can do what those credentials can do.",
+      "The tools include ones that write: adding and deleting Firestore documents, updating users, publishing Remote Config, sending push messages and deploying.",
+      "The agent calls tools with your approval, the docs say.",
+      "The server runs locally, but some tools send requests on to remote Google services.",
+      "Add `--only` with a list of feature groups (for example `auth,firestore,storage`) to switch on only those tools. Core tools are always on.",
+      "Add `--dir` with a folder path to point the server at one project folder that holds `firebase.json`."
+    ],
+    "source": { "url": "https://firebase.google.com/docs/ai-assistance/mcp-server", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "firebase-official",
+      "label": "vendor-docs",
+      "needs": "Node.js and npm installed.",
+      "steps": [
+        { "text": "Recommended option: install the Firebase plugin, which also adds agent skills. First add the marketplace.", "code": "claude plugin marketplace add firebase/agent-skills", "lang": "bash" },
+        { "text": "Then install the plugin.", "code": "claude plugin install firebase@firebase", "lang": "bash" },
+        { "text": "Other option, MCP server only: run this instead of the two commands above.", "code": "claude mcp add firebase -- npx -y firebase-tools@latest mcp", "lang": "bash" },
+        { "text": "To check, run this. The list should show firebase as connected.", "code": "claude mcp list", "lang": "bash" }
+      ],
+      "source": { "url": "https://firebase.google.com/docs/ai-assistance/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "firebase-official",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app, and Node.js and npm installed.",
+      "steps": [
+        { "text": "Go to Claude > Settings > Developer, then click Edit Config to open `claude_desktop_config.json`." },
+        { "text": "Add this and save.", "code": "{\n  \"mcpServers\": {\n    \"firebase\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"firebase-tools@latest\", \"mcp\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://firebase.google.com/docs/ai-assistance/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "firebase-official",
+      "label": "vendor-docs",
+      "needs": "Node.js and npm installed.",
+      "steps": [
+        { "text": "Recommended option: install the Firebase plugin from the Cursor Marketplace. It includes agent skills." },
+        { "text": "Manual option: add this to `.cursor/mcp.json` for one project, or `~/.cursor/mcp.json` for all projects.", "code": "{\n  \"mcpServers\": {\n    \"firebase\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"firebase-tools@latest\", \"mcp\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://firebase.google.com/docs/ai-assistance/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "firebase-official",
+      "label": "vendor-docs",
+      "needs": "Node.js and npm installed.",
+      "steps": [
+        { "text": "For one workspace, add this to `.vscode/mcp.json`.", "code": "{\n  \"servers\": {\n    \"firebase\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"firebase-tools@latest\", \"mcp\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "For all projects, run MCP: Open User Configuration from the Command Palette and add the same `firebase` entry there." }
+      ],
+      "source": { "url": "https://firebase.google.com/docs/ai-assistance/mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The `developerknowledge_answer_query` tool returns a 429 error.",
+      "fix": "That tool has a limited quota. Use `developerknowledge_search_documents` instead.",
+      "source": { "url": "https://firebase.google.com/docs/ai-assistance/mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "/firebase:init",
+      "/firebase:deploy",
+      "/firestore:generate_security_rules",
+      "/storage:generate_security_rules",
+      "/crashlytics:connect"
+    ],
+    "source": { "url": "https://firebase.google.com/docs/ai-assistance/mcp-server", "read": "2026-12-13" }
+  },
+  "notes": "One page: firebase.google.com/docs/ai-assistance/mcp-server (WebFetch, 2026-12-13). Points for the editor: 1) Launch stage is not stated on the page, so 'unknown'. 2) No ChatGPT section on the page; none written. Other clients on the page and skipped: Antigravity, Codex, Cline, Windsurf. 3) The 'prompts' block lists the server's built-in slash-command prompts (the page says to run them like /firebase:init), not example chat sentences: move or drop if that block is meant for sentences only. 4) The page has no troubleshooting section; the single fix is the 429 note on the Developer Knowledge tool. 5) Tool names and one-line descriptions were read through WebFetch's summary of the page's long tool table; the editor should spot-check a few names against the page. Tool list on the page is about 70 tools across apphosting, auth, core, crashlytics, realtimedatabase, dataconnect, functions, messaging, remoteconfig, storage, firestore, developerknowledge. 6) Cursor also has a one-click 'Install MCP Server' button on the page (deeplink), left out because it is a button, not steps. 7) No `repo` given: the page does not need one and I did not open the firebase-tools repository."
+}

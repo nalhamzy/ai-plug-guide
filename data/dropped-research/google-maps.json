@@ -1,0 +1,205 @@
+{
+  "slug": "google-maps",
+  "name": "Google Maps",
+  "status": "ok",
+  "jobs": [
+    "code-data"
+  ],
+  "about": "Google Maps is Google's map service for places, routes and local information.",
+  "summary": "Once connected, your assistant can look up places, weather and air quality, and the distance and travel time of a drive, straight from Google Maps data. Google runs the connector itself, called Maps Experience agent tools (formerly Maps Grounding Lite). It needs a Google Maps key or a Google Cloud project, and it is billed per request above a free monthly amount. Google also runs Maps Code Assist, a second server that gives coding assistants the current Maps Platform documentation.",
+  "connectors": [
+    {
+      "id": "maps-experience-agent-tools",
+      "name": "Maps Experience agent tools MCP server",
+      "kind": "official",
+      "maker": "Google",
+      "type": "hosted",
+      "url": "https://mapstools.googleapis.com/mcp",
+      "transport": "http",
+      "auth": "api-key",
+      "authNote": "Two ways. An API key (or a Maps Demo Key) sent in the `X-Goog-Api-Key` header, or Google OAuth with a client ID and secret and the scope `https://www.googleapis.com/auth/maps-platform.mapstools`.",
+      "docs": "https://developers.google.com/maps/ai/grounding-lite",
+      "stage": "unknown",
+      "stageNote": "Google's page states no release stage for the service. It was formerly named Maps Grounding Lite.",
+      "cost": "Essentials: $7.00 per 1,000 requests after the first 10,000 each month. Pro: $14.00 per 1,000 requests after the first 5,000 each month. Requests that turn names or Maps links into place IDs are free.",
+      "source": {
+        "url": "https://developers.google.com/maps/ai/grounding-lite",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "maps-code-assist",
+      "name": "Maps Code Assist MCP server",
+      "kind": "official",
+      "maker": "Google",
+      "type": "hosted",
+      "url": "https://mapscodeassist.googleapis.com/mcp",
+      "transport": "http",
+      "auth": "other",
+      "authNote": "For developers who build with Google Maps Platform. It has two tools that fetch current Maps Platform documentation and code samples. Google's page says listing the tools needs no sign-in, and it does not describe sign-in for other requests.",
+      "docs": "https://developers.google.com/maps/ai/mcp",
+      "stage": "preview",
+      "stageNote": "Labelled Experimental (pre-GA): limited support, may change. The older npm package is deprecated and its GitHub repo was archived on 2 October 2026.",
+      "cost": "No charge while it is in the Experimental stage.",
+      "source": {
+        "url": "https://developers.google.com/maps/ai/mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Find places and get a short summary of each, with its place ID, coordinates and a Google Maps link",
+      "Find places along a route, with the extra distance and time of the detour",
+      "Look up current weather, hourly and daily forecasts and air quality for a location",
+      "Get the distance and travel time of a drive between two points",
+      "Turn a place name or an address into a Google Maps place ID",
+      "Turn a Google Maps link into a place ID"
+    ],
+    "source": {
+      "url": "https://developers.google.com/maps/ai/grounding-lite",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "search_places",
+        "does": "Finds places and returns an AI-written summary with place IDs, coordinates and Google Maps links."
+      },
+      {
+        "name": "search_along_route",
+        "does": "Finds places along a travel route, with detour distance and travel time. Always billed as Pro."
+      },
+      {
+        "name": "lookup_weather",
+        "does": "Returns weather and air quality conditions and forecasts for a location."
+      },
+      {
+        "name": "compute_routes",
+        "does": "Returns the distance and duration of a route between an origin and a destination."
+      },
+      {
+        "name": "resolve_names",
+        "does": "Turns location names or addresses into place IDs."
+      },
+      {
+        "name": "resolve_maps_urls",
+        "does": "Turns Google Maps URLs into place IDs."
+      }
+    ],
+    "source": {
+      "url": "https://developers.google.com/maps/ai/grounding-lite",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "The server reads Google Maps data: places, weather, air quality and routes.",
+      "To try it out you can get a Maps Demo Key with a personal Google Account. The demo key has daily usage limits.",
+      "For real use you need a Google Cloud project with billing turned on and the Maps Experience agent tools API enabled.",
+      "With an API key, the key goes in the `X-Goog-Api-Key` header. Google tells you to put restrictions on the key.",
+      "With OAuth, you create an OAuth client ID and give the client ID and secret to your assistant. The scope is `https://www.googleapis.com/auth/maps-platform.mapstools`.",
+      "Google's terms say to use it only with an AI model that follows the Google Maps Platform Terms of Service, and not with models that train on input data.",
+      "Answers must show their Google Maps sources right after the text they support, with a link to each place."
+    ],
+    "source": {
+      "url": "https://developers.google.com/maps/ai/grounding-lite",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "vscode",
+      "connector": "maps-experience-agent-tools",
+      "label": "vendor-docs",
+      "needs": "VS Code and a Google Cloud project. These are Google's general steps for adding any Google remote MCP server to VS Code; the Maps page links to them and gives the server address.",
+      "steps": [
+        {
+          "text": "Open the Command palette: press Control+Shift+P on Windows or Linux, or Command+Shift+P on macOS."
+        },
+        {
+          "text": "Select `MCP: Add Server...`."
+        },
+        {
+          "text": "Select `HTTP (HTTP or server-sent events)`."
+        },
+        {
+          "text": "Enter the server's MCP endpoint and press Enter.",
+          "code": "https://mapstools.googleapis.com/mcp",
+          "lang": "text"
+        },
+        {
+          "text": "Enter a name for the server and press Enter."
+        },
+        {
+          "text": "Choose Global to use the server in all workspaces, or Workspace for this one only. VS Code writes the server into your `mcp.json` file."
+        },
+        {
+          "text": "Open the Chat pane: press Control+Alt+I on Windows or Linux, or Shift+Command+I on macOS. Select Set agent, then Agent."
+        },
+        {
+          "text": "Send a prompt that uses one of the server's tools, or ask for the tool list as below with your server name. The dialog `Dynamic client registration not supported` opens.",
+          "code": "List the tools available for SERVER_NAME",
+          "lang": "text"
+        },
+        {
+          "text": "Click `copy URIs and proceed`. You do not need the copied addresses."
+        },
+        {
+          "text": "In the Google Cloud console go to Google Auth Platform > Clients > Create client. In the Application type list select Desktop app. Enter a Name and click Create."
+        },
+        {
+          "text": "In the Client secrets section, copy the Client secret and keep it. You can copy it only once."
+        },
+        {
+          "text": "Back in VS Code, enter your OAuth client ID and press Enter. Then enter your OAuth client secret and press Enter."
+        },
+        {
+          "text": "In the VS Code dialog, click Allow."
+        }
+      ],
+      "source": {
+        "url": "https://docs.cloud.google.com/mcp/configure-mcp-ai-application",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "VS Code keeps using an old OAuth client and you want to sign in again.",
+      "fix": "Open the Command palette, select `Authentication: Remove dynamic authentication providers` and pick the client ID to remove. Reload VS Code and connect to the server again. It asks for your OAuth client ID and secret.",
+      "source": {
+        "url": "https://docs.cloud.google.com/mcp/configure-mcp-ai-application",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Recommend some restaurants in Mountain View.",
+      "Find coffee shops near Golden Gate Park.",
+      "I will be in San Francisco tomorrow. What's the weather like?",
+      "Get directions from GooglePlex to SFO."
+    ],
+    "source": {
+      "url": "https://developers.google.com/maps/ai/grounding-lite",
+      "read": "2026-12-13"
+    }
+  },
+  "limits": {
+    "items": [
+      "It does not give step-by-step directions or navigation information.",
+      "Routes are for driving. Without Pro options they do not take live traffic into account.",
+      "Place search, search along a route, weather and routes share a quota of 300 queries per minute per project.",
+      "Name and Maps link lookups have a quota of 600 queries per minute per project.",
+      "Pro options are billed at the Pro price. They include extended place details, more than 5 places per search, live traffic, more than 10 stops on a route, pollen forecasts and past air quality.",
+      "The assistant's final answer might not hold the exact information the server returned, Google notes."
+    ],
+    "source": {
+      "url": "https://developers.google.com/maps/ai/grounding-lite",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "TOP DOUBT FOR THE EDITOR: neither Google Maps MCP page gives steps for any of our five assistants. developers.google.com/maps/ai/grounding-lite has steps for Gemini CLI and ADK only (command: gemini mcp add -s user -t http -H 'X-Goog-Api-Key: YOUR_API_KEY' maps-experience-agent-tools-mcp https://mapstools.googleapis.com/mcp) and says 'Follow your LLM's MCP configuration documentation and use the MCP server URL' plus 'For more information, see Configure MCP in an AI application' (docs.cloud.google.com/mcp/configure-mcp-ai-application). The VS Code block here is that general Google guide, with the Maps endpoint put in place of the guide's example endpoint (https://run.googleapis.com/mcp). The general guide never mentions Maps, API keys or the maps-platform.mapstools scope, so it is NOT confirmed that the OAuth flow in VS Code ends with a working Maps connection. The same guide has Claude.ai, Claude Code, Claude Desktop, ChatGPT (needs ChatGPT Business) and Cursor sections that create a Google OAuth client and then hand off to each maker's own docs; not written here. Its 'Before you begin' also names an MCP Tool User role (roles/mcp.toolUser) for Google Cloud MCP tools; unclear whether Maps needs it. If the editor finds this too thin, the right call is status dropped with reason 'Google gives steps only for Gemini CLI and ADK'. OTHER GAPS: (2) Maps Code Assist (developers.google.com/maps/ai/mcp): today's page has steps only for Gemini CLI; github.com/googlemaps/platform-ai is archived (2 Oct 2026) and says the npm package @googlemaps/code-assist-mcp is deprecated. Older search snippets show Claude Code and Cursor commands for the npm package; not used. (3) India pricing differs, per Google's page; not copied. (4) Pages read 2026-12-13: developers.google.com/maps/ai/grounding-lite (twice), developers.google.com/maps/ai/mcp, github.com/googlemaps/platform-ai, docs.cloud.google.com/mcp/configure-mcp-ai-application (twice). developers.google.com/maps/ai/mcp_local returned 404. (5) No community connector researched. (6) Nobody on our team ran these steps."
+}

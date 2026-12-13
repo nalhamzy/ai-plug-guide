@@ -1,0 +1,139 @@
+{
+  "slug": "google-analytics",
+  "name": "Google Analytics",
+  "status": "ok",
+  "jobs": ["marketing"],
+  "about": "Google Analytics is Google's tool for measuring visits, events and conversions on websites and apps.",
+  "summary": "Once connected, your assistant can list your Analytics accounts and properties and run reports for you: standard, realtime, funnel and conversions. Google publishes the connector itself. It runs on your own computer and only reads data.",
+  "connectors": [
+    {
+      "id": "google-analytics-mcp",
+      "name": "Google Analytics MCP server",
+      "kind": "official",
+      "maker": "Google",
+      "type": "package",
+      "package": { "registry": "pypi", "name": "analytics-mcp" },
+      "repo": "https://github.com/googleanalytics/google-analytics-mcp",
+      "transport": "stdio",
+      "auth": "oauth",
+      "authNote": "It uses Google Application Default Credentials: your own Google sign-in through the gcloud tool, or a service account. The sign-in asks for the read-only Analytics scope.",
+      "docs": "https://developers.google.com/analytics/devguides/MCP",
+      "stage": "unknown",
+      "stageNote": "Google's page states no release stage.",
+      "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List the Analytics accounts and properties you can reach",
+      "Show the settings of a property",
+      "List the Google Ads accounts linked to a property",
+      "List the annotations set on a property",
+      "Show the custom dimensions and custom metrics of a property",
+      "Run a standard report",
+      "Run a realtime report",
+      "Run a funnel report",
+      "Run a conversions report"
+    ],
+    "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "get_account_summaries", "does": "Lists the accounts and properties you can reach." },
+      { "name": "get_property_details", "does": "Returns the configuration details of a property." },
+      { "name": "list_google_ads_links", "does": "Lists the Google Ads account links of a property." },
+      { "name": "list_property_annotations", "does": "Lists the annotations configured for a property." },
+      { "name": "get_custom_dimensions_and_metrics", "does": "Gets the custom dimensions and metrics defined for a property." },
+      { "name": "run_report", "does": "Runs a standard report." },
+      { "name": "run_realtime_report", "does": "Runs a realtime report." },
+      { "name": "run_funnel_report", "does": "Runs a funnel exploration report." },
+      { "name": "run_conversions_report", "does": "Runs a conversions performance report." }
+    ],
+    "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Read-only. It cannot create, change or delete any Google Analytics configuration or setting.",
+      "It signs in with Google Application Default Credentials and the scope `https://www.googleapis.com/auth/analytics.readonly`. The sign-in command on Google's page also asks for the `cloud-platform` scope.",
+      "Your Google user or service account needs at least the Viewer role on the Analytics property.",
+      "You need a Google Cloud project with the Google Analytics Admin API and the Google Analytics Data API enabled.",
+      "The server runs on your own computer. It is started by `pipx` or `uvx` from the `analytics-mcp` package on PyPI."
+    ],
+    "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "google-analytics-mcp",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop, Python 3.10 or higher, pipx, the gcloud tool and a Google Cloud project.",
+      "steps": [
+        { "text": "Enable the two Analytics APIs in your Google Cloud project. Replace YOUR_PROJECT_ID.", "code": "gcloud services enable analyticsadmin.googleapis.com \\\n  analyticsdata.googleapis.com \\\n  --project=YOUR_PROJECT_ID", "lang": "bash" },
+        { "text": "In the Google Analytics screen, give your Google user at least the Viewer role on the property you want to read." },
+        { "text": "Sign in with the gcloud tool.", "code": "gcloud auth application-default login \\\n  --scopes=\"https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/cloud-platform\"", "lang": "bash" },
+        { "text": "Copy the file path printed after sign-in, on the line that starts with `Credentials saved to file:`." },
+        { "text": "Add this to `claude_desktop_config.json`. On macOS the file is at `~/Library/Application Support/Claude/claude_desktop_config.json`, on Windows at `%APPDATA%\\Claude\\claude_desktop_config.json`. Replace PATH_TO_CREDENTIALS_JSON with the full path you copied and YOUR_PROJECT_ID with your project ID.", "code": "{\n  \"mcpServers\": {\n    \"analytics-mcp\": {\n      \"command\": \"pipx\",\n      \"args\": [\"run\", \"analytics-mcp\"],\n      \"env\": {\n        \"GOOGLE_APPLICATION_CREDENTIALS\": \"PATH_TO_CREDENTIALS_JSON\",\n        \"GOOGLE_CLOUD_PROJECT\": \"YOUR_PROJECT_ID\"\n      }\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "google-analytics-mcp",
+      "label": "vendor-docs",
+      "needs": "Python 3.10 or higher, pipx, the gcloud tool and a Google Cloud project.",
+      "steps": [
+        { "text": "Enable the two Analytics APIs in your Google Cloud project. Replace YOUR_PROJECT_ID.", "code": "gcloud services enable analyticsadmin.googleapis.com \\\n  analyticsdata.googleapis.com \\\n  --project=YOUR_PROJECT_ID", "lang": "bash" },
+        { "text": "In the Google Analytics screen, give your Google user at least the Viewer role on the property you want to read." },
+        { "text": "Sign in with the gcloud tool, then copy the file path printed on the line that starts with `Credentials saved to file:`.", "code": "gcloud auth application-default login \\\n  --scopes=\"https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/cloud-platform\"", "lang": "bash" },
+        { "text": "Register the server. Replace PATH_TO_CREDENTIALS_JSON with the full path you copied and YOUR_PROJECT_ID with your project ID.", "code": "claude mcp add analytics-mcp \\\n  --scope user \\\n  -e GOOGLE_APPLICATION_CREDENTIALS=\"PATH_TO_CREDENTIALS_JSON\" \\\n  -e GOOGLE_CLOUD_PROJECT=\"YOUR_PROJECT_ID\" \\\n  -- pipx run analytics-mcp", "lang": "bash" }
+      ],
+      "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "google-analytics-mcp",
+      "label": "vendor-docs",
+      "needs": "Python 3.10 or higher, uv (for the `uvx` command), the gcloud tool and a Google Cloud project.",
+      "steps": [
+        { "text": "Enable the two Analytics APIs in your Google Cloud project. Replace YOUR_PROJECT_ID.", "code": "gcloud services enable analyticsadmin.googleapis.com \\\n  analyticsdata.googleapis.com \\\n  --project=YOUR_PROJECT_ID", "lang": "bash" },
+        { "text": "In the Google Analytics screen, give your Google user at least the Viewer role on the property you want to read." },
+        { "text": "Sign in with the gcloud tool, then copy the file path printed on the line that starts with `Credentials saved to file:`.", "code": "gcloud auth application-default login \\\n  --scopes=\"https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/cloud-platform\"", "lang": "bash" },
+        { "text": "Add this to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for all projects. Replace PATH_TO_CREDENTIALS_JSON with the full path you copied and YOUR_PROJECT_ID with your project ID.", "code": "{\n  \"mcpServers\": {\n    \"google-analytics-mcp\": {\n      \"command\": \"uvx\",\n      \"args\": [\"--from\", \"analytics-mcp\", \"google-analytics-mcp\"],\n      \"env\": {\n        \"GOOGLE_APPLICATION_CREDENTIALS\": \"PATH_TO_CREDENTIALS_JSON\",\n        \"GOOGLE_CLOUD_PROJECT\": \"YOUR_PROJECT_ID\"\n      }\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You get `403 PERMISSION_DENIED`.",
+      "fix": "Check that both APIs are enabled in the project named in `GOOGLE_CLOUD_PROJECT`, and that your user or service account has the Viewer role on the property. If the error speaks of insufficient authentication scopes, run the `gcloud auth application-default login` command again with the scopes shown in the steps.",
+      "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You get a missing quota project error or `403 ACCESS_NOT_CONFIGURED`.",
+      "fix": "Set `GOOGLE_CLOUD_PROJECT` in the server's `env` block, or run `gcloud auth application-default set-quota-project YOUR_PROJECT_ID`.",
+      "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You get `401 UNAUTHENTICATED` or the credentials file is not found.",
+      "fix": "Use the full path for `GOOGLE_APPLICATION_CREDENTIALS`. Do not use `~` or `$HOME`, because many assistants do not expand them. If your sign-in has expired, run the login command again.",
+      "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The server does not start: `spawn pipx ENOENT`, `uvx: command not found` or a Python version error.",
+      "fix": "Check that Python 3.10 or higher is installed. Desktop apps may not see your shell's PATH, so replace `pipx` or `uvx` in the config with the full path that `which pipx` or `which uvx` prints.",
+      "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "How many users did I have yesterday?",
+      "What were my top selling products yesterday?",
+      "What custom dimensions and custom metrics are configured in my property?",
+      "What are the most popular events in my Google Analytics property over the last 90 days?",
+      "I have a marketing budget of $5,000/month and need to generate more revenue. Help me create a data-driven marketing plan."
+    ],
+    "source": { "url": "https://developers.google.com/analytics/devguides/MCP", "read": "2026-12-13" }
+  },
+  "notes": "Pages read 2026-12-13: developers.google.com/analytics/devguides/MCP, github.com/googleanalytics/google-analytics-mcp README. developers.google.com/analytics/devguides/reporting/data/v1/mcp (a search result titled 'MCP Reference: analyticsdata.googleapis.com', which hints at a Google-hosted remote endpoint) returned 404 today, so no hosted connector is listed. GAPS: (1) The docs page says the server is read-only with 9 tools. The GitHub README on main lists 4 more tools, 3 of them write tools (create_property_annotation, create_custom_dimension, create_key_event) that need an `--allow-write` flag and the analytics.edit scope, plus list_key_events. The file follows the docs page; the editor should decide whether to mention the opt-in write tools. (2) No VS Code or ChatGPT steps on Google's page. Gemini CLI is marked deprecated there. (3) Claude Desktop is filed under assistant 'claude'; this local setup works in the desktop app only, as it edits claude_desktop_config.json. (4) The Cursor block uses uvx as the page shows; the page also gives pipx and GitHub-development variants, not copied. (5) No rate limits on the page, so no limits block. (6) Latest commit date not visible on the repo page; repo not archived, 4.0k stars. (7) No community connectors listed because an official one exists. (8) Nobody on our team ran these steps."
+}

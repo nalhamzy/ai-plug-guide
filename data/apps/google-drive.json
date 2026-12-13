@@ -1,0 +1,194 @@
+{
+  "slug": "google-drive",
+  "name": "Google Drive",
+  "status": "ok",
+  "jobs": ["notes-docs"],
+  "about": "Google Drive is Google's file storage for documents, spreadsheets, slides, PDFs and any other file.",
+  "summary": "Once connected, your assistant can search your Drive, read files, upload or create new ones and share them. Claude and ChatGPT each have a ready-made Google Drive connector, and Google also runs its own Drive MCP server.",
+  "connectors": [
+    {
+      "id": "google-drive-claude-builtin",
+      "name": "Google Drive connector in Claude",
+      "kind": "community",
+      "maker": "Anthropic",
+      "type": "builtin",
+      "assistant": "claude",
+      "auth": "oauth",
+      "authNote": "You sign in with your own Google account. Claude can open only the files that account can open. Claude can share, move and trash only files it created, and by default it asks for your approval first.",
+      "docs": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "stage": "ga",
+      "cost": "Available for all users on Claude and Claude Desktop. On Team and Enterprise plans an Owner or Primary Owner may need to enable it first.",
+      "source": { "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "read": "2026-12-13" }
+    },
+    {
+      "id": "google-drive-chatgpt-builtin",
+      "name": "Google Drive app in ChatGPT",
+      "kind": "community",
+      "maker": "OpenAI",
+      "type": "builtin",
+      "assistant": "chatgpt",
+      "auth": "oauth",
+      "authNote": "You sign in to the Google account that can open the files you need and review the Google permissions it asks for. Creating, updating, moving, sharing or deleting files needs the matching Google permissions, and ChatGPT may ask you to confirm first.",
+      "docs": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt",
+      "stage": "unknown",
+      "cost": "OpenAI's page lists no plans. It says availability depends on your ChatGPT plan, location, workspace settings and Google Workspace policies.",
+      "source": { "url": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "id": "google-drive-google-mcp",
+      "name": "Google Drive MCP server",
+      "kind": "official",
+      "maker": "Google",
+      "type": "hosted",
+      "url": "https://drivemcp.googleapis.com/mcp/v1",
+      "altUrls": [
+        { "url": "https://drivemcp.googleapis.com/mcp/v1self", "note": "For assistants that cannot show approval forms. It has 12 of the 18 tools: no sharing, access requests, comment replies, shared drive list or new file versions." }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Google OAuth 2.0. You create your own OAuth client in a Google Cloud project and give its client ID and secret to the assistant. The server does not register clients by itself.",
+      "docs": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "stage": "ga",
+      "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search your files with a query",
+      "List your recent files",
+      "Read a file as plain text, with its comments if you want",
+      "Download a file's content",
+      "Create or upload a file, and copy a file",
+      "Share a file with a person, a group, a Chat space or anyone with the link",
+      "See who has access to a file and its past versions",
+      "Change a file's details, lock or unlock it, and move it to the trash",
+      "Reply to a comment and resolve or reopen a comment thread",
+      "List shared drives and ask for access to a file"
+    ],
+    "source": { "url": "https://developers.google.com/workspace/guides/mcp-server-tools", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "search_files", "does": "Searches files with a structured query." },
+      { "name": "list_recent_files", "does": "Lists recent files in the sort order you choose." },
+      { "name": "read_file_content", "does": "Gives a plain-language view of a file, with comments if asked." },
+      { "name": "download_file_content", "does": "Downloads a file's content as base64." },
+      { "name": "get_file_metadata", "does": "Gets a file's general details." },
+      { "name": "get_file_permissions", "does": "Lists who has access to a file." },
+      { "name": "list_file_revisions", "does": "Lists a file's past versions." },
+      { "name": "create_file", "does": "Creates or uploads a file." },
+      { "name": "copy_file", "does": "Copies a file." },
+      { "name": "update_file", "does": "Changes a file's details, or locks and unlocks it." },
+      { "name": "trash_file", "does": "Moves a file to your trash." },
+      { "name": "share_file", "does": "Shares a file with a user, group, Chat space or anyone with the link. Not on the `v1self` address." },
+      { "name": "request_access", "does": "Asks for access to a file. Not on the `v1self` address." },
+      { "name": "add_comment_reply", "does": "Replies to a comment thread in a file. Not on the `v1self` address." },
+      { "name": "list_shared_drives", "does": "Searches shared drives with a structured query. Not on the `v1self` address." }
+    ],
+    "source": { "url": "https://developers.google.com/workspace/guides/mcp-server-tools", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Google's Drive MCP server uses Google OAuth 2.0 sign-in. The assistant acts within what your Google account is allowed to do.",
+      "It asks for two Drive scopes: `drive.readonly` and `drive.file`.",
+      "The server asks for your approval before sensitive actions. Google lists as known issues that you cannot view or withdraw saved approvals, and that approvals end after 90 days.",
+      "Workspace admins can control OAuth app access, user review rules, data loss prevention and audit logs. Admin rules win over a user's approvals.",
+      "You must create an OAuth client in a Google Cloud project with the setting `Use this client for an AI-powered agent` selected."
+    ],
+    "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "google-drive-claude-builtin",
+      "label": "vendor-docs",
+      "needs": "On Team and Enterprise plans, an Owner or Primary Owner may first need to enable the connector in Organization settings > Connectors.",
+      "steps": [
+        { "text": "In a chat, click the plus sign (+) and hover over Connectors." },
+        { "text": "Switch on Google Drive." },
+        { "text": "Sign in with your Google account when asked. You must do this before Claude can use Drive." },
+        { "text": "To put a Drive file into a chat, click the plus sign, select Add from Google Drive, then search your recent documents or paste the file's URL." },
+        { "text": "To add Drive files to a private project, open the project's Files section, click +, select Drive, then search or paste a URL." }
+      ],
+      "source": { "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "google-drive-chatgpt-builtin",
+      "label": "vendor-docs",
+      "needs": "In a managed workspace, an admin may need to enable the app or approve its actions first.",
+      "steps": [
+        { "text": "Open Plugins or Apps, depending on your ChatGPT version." },
+        { "text": "Find Google Drive and select the option to connect your account." },
+        { "text": "Sign in to the Google account you want to use. Pick the one that can open the files you need." },
+        { "text": "Review the Google permissions requested for the available actions." },
+        { "text": "Complete Google's authorization flow and return to ChatGPT." }
+      ],
+      "source": { "url": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "google-drive-google-mcp",
+      "label": "vendor-docs",
+      "needs": "A Claude Pro, Max, Team or Enterprise plan and a Google Cloud project, the doc says.",
+      "steps": [
+        { "text": "For your own single account, open the Personal mode onboarding page in the Google Cloud console (the Quick setup link on Google's page). A Web application client is already picked." },
+        { "text": "Select a personal-mode project or create one." },
+        { "text": "Name the client and add this callback URI. Check that `Use this client for an AI-powered agent` is selected.", "code": "https://claude.ai/api/mcp/auth_callback", "lang": "text" },
+        { "text": "Accept the Google API Services User Data Policy and click Continue. The console turns on the APIs and MCP services and creates the client." },
+        { "text": "Copy the Client ID and Client Secret." },
+        { "text": "In Claude.ai or Claude Desktop, go to Settings > Connectors (or Admin settings > Connectors)." },
+        { "text": "Click Add custom connector." },
+        { "text": "Enter a Server name and this Remote MCP server URL.", "code": "https://drivemcp.googleapis.com/mcp/v1", "lang": "text" },
+        { "text": "In Advanced settings, enter the OAuth client ID and OAuth client secret." },
+        { "text": "Click Add." },
+        { "text": "Setting it up for several people? Google's page has a longer path in place of the first five steps: enable the Drive MCP service and the Drive API, set up the OAuth consent screen, add the Drive scopes, then create a Web application client with the same callback URI." }
+      ],
+      "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "In ChatGPT, files are missing from the results.",
+      "fix": "Check that the right Google account is connected and that it can open the file in Drive. Ask an admin to check shared-drive or My Drive restrictions. After a policy change, test in a new conversation.",
+      "source": { "url": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "problem": "ChatGPT finds the file but cannot use what is in it.",
+      "fix": "Seeing a file name does not mean ChatGPT read the file. Check that your account can open the file, start a new conversation, paste the file link and ask ChatGPT to read or summarize it.",
+      "source": { "url": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "problem": "In ChatGPT, the Google authorization is blocked.",
+      "fix": "Ask your Google Workspace admin to review the scopes the app needs. Or ask your ChatGPT admin to switch off the actions that need scopes your organisation has not approved.",
+      "source": { "url": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Claude shows a prompt to reconnect your Google Drive account.",
+      "fix": "Go to Customize > Connectors, open your Google connector, click Disconnect and confirm. Sign in to Google again the next time you use a Workspace feature. If that fails, go to myaccount.google.com/connections, find the Claude connection and delete all connections, but keep the separate entry you use to sign in to Claude with Google.",
+      "source": { "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Google's server asks you to sign in again every hour.",
+      "fix": "The assistant must ask Google for offline access (`access_type=offline` or the `offline_access` scope). A fixed bearer token ends after one hour.",
+      "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Summarize the file Marketing Plan."
+    ],
+    "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "When Claude reads a Drive file it takes the text only. Images inside documents are not processed.",
+      "Claude can share, move and trash only the files it created.",
+      "In Claude, Drive files can be added to private projects only, not shared ones.",
+      "Saving files that Claude made to Drive needs code execution and file creation turned on.",
+      "You can add several files to one Claude chat, as long as they fit in the context window."
+    ],
+    "source": { "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "read": "2026-12-13" }
+  },
+  "notes": "Pages read 2026-12-13: developers.google.com/workspace/guides/configure-mcp-servers, developers.google.com/workspace/guides/mcp-server-tools, support.claude.com article 10166901, help.openai.com articles 10929079, 10408842, 11487775. GAPS: (1) Built-in connectors are made by Anthropic and OpenAI, not Google, so kind is community per rule 6; the editor may want a display rule for type builtin. (2) OpenAI's Drive page gives no exact menu path beyond 'Plugins or Apps'; article 11487775 says Settings > Plugins. Plans are not listed on the page. (3) OpenAI's data controls FAQ says the ChatGPT Library shows My Drive and files shared with you but not Shared Drives yet; not put in limits because the limits block is sourced to Anthropic's page. (4) Google's page gives client steps for Antigravity and Claude only. (5) Claude help page fix for admins (allow the Claude app in Google Admin > Security > Access and data control > API controls > Manage third-party app access) left out because the option name is a banned word. (6) Nobody on our team ran these steps."
+}

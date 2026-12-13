@@ -1,0 +1,141 @@
+{
+  "slug": "webflow",
+  "name": "Webflow",
+  "status": "ok",
+  "jobs": ["online-stores", "marketing"],
+  "about": "Webflow is a visual tool for designing, building and hosting websites.",
+  "summary": "Once connected, your assistant can work on your Webflow sites: build and edit elements, components and styles, manage CMS content, pages and assets, and check a site for problems such as missing alt text.",
+  "connectors": [
+    {
+      "id": "webflow-mcp",
+      "name": "Webflow MCP server",
+      "kind": "official",
+      "maker": "Webflow",
+      "type": "hosted",
+      "url": "https://mcp.webflow.com/mcp",
+      "altUrls": [
+        { "url": "https://mcp.eu.webflow.com/mcp", "note": "For workspaces hosted in the EU. Sign in with an EU account." },
+        { "url": "https://mcp.webflow.com/beta/mcp", "note": "Beta server, with features still in development." }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in to Webflow in the browser and pick the sites and Workspaces to share. The sign-in also installs the Webflow MCP Bridge App on those sites.",
+      "docs": "https://developers.webflow.com/mcp/reference/getting-started",
+      "stage": "unknown",
+      "source": { "url": "https://developers.webflow.com/mcp/reference/getting-started", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Create and edit elements and components on a site",
+      "Create and edit styles and variables",
+      "Manage CMS content",
+      "Manage pages, assets and fonts",
+      "Take visual snapshots of elements (needs the Designer open with the Bridge App)",
+      "Read or change the current selection, page, mode and branch in the Designer (needs the Designer open with the Bridge App)"
+    ],
+    "source": { "url": "https://developers.webflow.com/mcp/reference/how-it-works", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You sign in with your Webflow account (OAuth). No API key is stored on your computer.",
+      "You choose which sites and Workspaces the assistant can reach during sign-in.",
+      "The server follows your Webflow permissions and roles, including custom roles. The assistant can do only what you can do in the Designer.",
+      "Changes the assistant makes are recorded in the site's activity log.",
+      "The Webflow MCP Bridge App is installed on the sites you authorize during sign-in. It must be open in the Designer only for a few things, such as visual snapshots and reading the current selection.",
+      "The tools read and write. Most work goes through Webflow's Data API and does not need the Designer open."
+    ],
+    "source": { "url": "https://developers.webflow.com/mcp/reference/how-it-works", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "webflow-mcp",
+      "label": "vendor-docs",
+      "needs": "A Webflow account with at least one site you can access.",
+      "steps": [
+        { "text": "In the Claude chat window, click the + symbol, then click Add connectors." },
+        { "text": "Search for the Webflow connector by name. If you do not see it, select All instead of Featured." },
+        { "text": "Click the Webflow connector, then click Connect." },
+        { "text": "Grant Claude access to your Webflow account. Log in to Webflow if asked." },
+        { "text": "Select the Webflow sites and Workspaces you want Claude to access, then click Authorize App." }
+      ],
+      "source": { "url": "https://developers.webflow.com/mcp/installing/claude-desktop", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "webflow-mcp",
+      "label": "vendor-docs",
+      "needs": "Claude Code installed, access to the Webflow sites you want to manage, and permission to install the MCP Bridge App on those sites.",
+      "steps": [
+        { "text": "Check that Claude Code is installed.", "code": "claude --version", "lang": "bash" },
+        { "text": "Add the Webflow MCP server.", "code": "claude mcp add --transport http webflow https://mcp.webflow.com/mcp", "lang": "bash" },
+        { "text": "Start Claude Code.", "code": "claude", "lang": "bash" },
+        { "text": "Inside Claude Code, list the MCP servers.", "code": "/mcp list", "lang": "text" },
+        { "text": "Select the Webflow MCP server from the list. A browser window opens with a sign-in page. Authorize the Webflow sites it can access and install the MCP Bridge App." },
+        { "text": "Try a prompt in the chat.", "code": "List all my collections and show me their field structures", "lang": "text" }
+      ],
+      "source": { "url": "https://developers.webflow.com/mcp/installing/claude-code", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "webflow-mcp",
+      "label": "vendor-docs",
+      "needs": "Webflow's page calls the app Grok Build (formerly Cursor). Some labels and addresses still say Cursor.",
+      "steps": [
+        { "text": "In the left sidebar, click Customize and select the MCPs filter." },
+        { "text": "Click New MCP Server (Add a Custom MCP Server). This opens `mcp.json`." },
+        { "text": "Add this to `.cursor/mcp.json`, or add the `webflow` entry to the configuration you already have.", "code": "{\n  \"mcpServers\": {\n    \"webflow\": {\n      \"url\": \"https://mcp.webflow.com/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Save and close the file." },
+        { "text": "Go back to Customize, then MCPs. Next to the Webflow MCP server, click Authenticate." },
+        { "text": "On the page that opens, authorize the Webflow sites you want to access and install the MCP Bridge App." },
+        { "text": "When it is done, the Webflow MCP indicator turns green." }
+      ],
+      "source": { "url": "https://developers.webflow.com/mcp/installing/cursor", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The Webflow MCP server does not appear in your AI client.",
+      "fix": "Restart the AI client completely, check that it is up to date, and check the server configuration in your config file.",
+      "source": { "url": "https://developers.webflow.com/mcp/faqs", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The sites you want to authorize are greyed out.",
+      "fix": "Only site owners and admins can authorize the MCP server and the MCP Bridge App. Ask for owner or admin access, or ask an owner or admin to authorize it for the site.",
+      "source": { "url": "https://developers.webflow.com/mcp/faqs", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The MCP server cannot connect to the Webflow Designer.",
+      "fix": "Open your site in the Webflow Designer, press `E` to open the Apps panel, launch the Webflow MCP Bridge App and wait for it to connect. Keep the app open. You can minimize it.",
+      "source": { "url": "https://developers.webflow.com/mcp/faqs", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The MCP server times out in the Designer.",
+      "fix": "Your browser may put the tab to sleep. In Chrome, go to `chrome://settings/performance` and add `webflow.com` under Always keep these sites active. Pinning the Designer tab can also help.",
+      "source": { "url": "https://developers.webflow.com/mcp/faqs", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You get a ModeForbidden error.",
+      "fix": "The assistant called a tool that the current Designer mode does not allow. Switch to the mode the tool needs, then try again. For canvas changes, be in Build mode with the Bridge App connected.",
+      "source": { "url": "https://developers.webflow.com/mcp/faqs", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "List all my collections and show me their field structures",
+      "Audit my site for broken links, missing alt text, and incomplete meta descriptions",
+      "Create a responsive hero section with a headline, description, and CTA button"
+    ],
+    "source": { "url": "https://developers.webflow.com/mcp/installing/claude-desktop", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Each authorization gives access to one workspace. To switch workspace, remove the Webflow connector and add it again.",
+      "The server supports a focused set of Data and Designer API tools, not every Webflow API endpoint.",
+      "Localization is partly supported. It can read and update existing content in secondary locales, but it cannot create new localized CMS items."
+    ],
+    "source": { "url": "https://developers.webflow.com/mcp/faqs", "read": "2026-12-13" }
+  },
+  "notes": "Pages read 2026-12-13 (WebFetch): developers.webflow.com/mcp/reference/getting-started, /mcp/installing/claude-desktop, /mcp/installing/claude-code, /mcp/installing/cursor, /mcp/faqs, /mcp/reference/how-it-works, and github.com/webflow/mcp-server. NOTES: (1) IMPORTANT for the editor: Webflow's own page at /mcp/installing/cursor is titled 'Grok Build' and says the app was formerly called Cursor (the getting-started page lists it as 'Grok Build (formerly Cursor)' at /mcp/installing/grok-build). Other vendors read today (Stripe, Wix, Twilio) still say Cursor. I filed these steps under `cursor` because the page uses `.cursor/mcp.json` and says it is the former Cursor, with Webflow's menu names (Customize > MCPs > New MCP Server > Authenticate). Please check the naming and menus by hand. The page also has a plugin option (find the Webflow plugin in the marketplace, 'Add to Cursor') that I did not write up. (2) The Claude page also has a manual option: create a custom connector with https://mcp.webflow.com/mcp. (3) The GitHub repo webflow/mcp-server was archived by its owner on Nov 18, 2026 (README: a change in how it is distributed; Webflow points to the hosted server). Its README still shows the older /sse address and a local npm package (webflow-mcp-server with WEBFLOW_TOKEN). I did not list the local package because the repo is archived. (4) No tool-name list on the pages read, so no `tools` block. (5) No VS Code or ChatGPT pages exist in the install list (Claude Desktop, Claude Code, Grok Build, Postman); the FAQ mentions ChatGPT as an app-based client without steps. (6) Webflow also has a documentation-only MCP server (/mcp/installing/documentation-server), not opened. (7) No plan requirement, stage label or rate limit found."
+}

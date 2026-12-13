@@ -1,0 +1,190 @@
+{
+  "slug": "todoist",
+  "name": "Todoist",
+  "status": "ok",
+  "jobs": ["notes-docs"],
+  "about": "Todoist is a to-do list and task manager app for personal tasks and team projects.",
+  "summary": "Once connected, your assistant can read your Todoist tasks and projects, add and change tasks, complete them, reorganize a project and work with templates. You can also connect it read-only, so it can look but not change anything.",
+  "connectors": [
+    {
+      "id": "todoist-official",
+      "name": "Todoist MCP",
+      "kind": "official",
+      "maker": "Doist",
+      "type": "hosted",
+      "url": "https://ai.todoist.net/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Your assistant sends you to Todoist to log in. On the \"allow access\" screen you choose Full access or Read-only. The assistant gets a token, not your password.",
+      "docs": "https://www.todoist.com/help/articles/connect-todoist-to-an-ai-assistant-xMSzFfHng",
+      "stage": "unknown",
+      "stageNote": "The help article names no release stage. The README of the open-source project says the project is in its early stages.",
+      "cost": "The help article lists it as available for the Beginner, Pro and Business plans of Todoist.",
+      "source": { "url": "https://www.todoist.com/help/articles/connect-todoist-to-an-ai-assistant-xMSzFfHng", "read": "2026-12-13" }
+    },
+    {
+      "id": "todoist-local",
+      "name": "@todoist/mcp (run it yourself)",
+      "kind": "official",
+      "maker": "Doist",
+      "type": "package",
+      "package": { "registry": "npm", "name": "@todoist/mcp" },
+      "repo": "https://github.com/todoist/todoist-mcp",
+      "transport": "stdio",
+      "auth": "api-key",
+      "authNote": "Needs your Todoist API key in the `TODOIST_API_KEY` setting. Tool calls run as that Todoist user.",
+      "docs": "https://github.com/todoist/todoist-mcp/blob/main/docs/mcp-server.md",
+      "stage": "unknown",
+      "stageNote": "The package was earlier published as `@doist/todoist-mcp`.",
+      "source": { "url": "https://github.com/todoist/todoist-mcp/blob/main/docs/mcp-server.md", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Read your tasks and projects",
+      "Add tasks",
+      "Change existing tasks",
+      "Complete tasks",
+      "Reorganize a project",
+      "Create a template from scratch, or save an existing project as a template",
+      "Create a project from a template, or add a template to an existing project",
+      "Find your templates, your team workspace templates and Todoist's ready-made templates",
+      "Export a project as a CSV file",
+      "Tell you what you completed, from your Todoist activity history"
+    ],
+    "source": { "url": "https://www.todoist.com/help/articles/connect-todoist-to-an-ai-assistant-xMSzFfHng", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Sign-in uses OAuth. You approve access on Todoist's \"allow access\" screen. Your Todoist password is not shared with the assistant.",
+      "Full access is the default. The assistant can read and change your data: create and edit tasks and projects, and complete tasks.",
+      "Read-only is the other choice. The assistant can view tasks and projects but cannot add, change, complete or delete anything.",
+      "Read-only applies to your whole account. You cannot limit it to some projects.",
+      "You cannot change the access level of a connection that already exists. Disconnect, reconnect and pick the other option.",
+      "You can review or revoke the token at any time in Todoist under Settings > Integrations. Disconnecting revokes the token and the assistant loses access at once.",
+      "With a work or school account, your organization's administrator may have to allow third-party connections first."
+    ],
+    "source": { "url": "https://www.todoist.com/help/articles/connect-todoist-to-an-ai-assistant-xMSzFfHng", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "todoist-official",
+      "label": "vendor-docs",
+      "needs": "A Claude account on any plan. On Claude Team and Enterprise plans, an Owner or Primary Owner must enable connectors for the organization first.",
+      "steps": [
+        { "text": "Log in to Claude." },
+        { "text": "Click the plus icon at the lower-left corner of the chat." },
+        { "text": "Click Connectors." },
+        { "text": "Click Add connector." },
+        { "text": "Select Browse connectors." },
+        { "text": "Search for Todoist in the Connector directory." },
+        { "text": "Click Connect." },
+        { "text": "Log in to your Todoist account when asked and review the requested permissions. Choose Full access or read-only access, then click Allow access (the button reads Allow read-only access if you chose read-only)." },
+        { "text": "Open a new chat. The Todoist tools load at the start of each conversation." }
+      ],
+      "source": { "url": "https://www.todoist.com/help/todoist/todoist-and-ai/use-todoist-in-claude-ANlg7v13q", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "todoist-official",
+      "label": "vendor-docs",
+      "needs": "Claude Code installed and signed in, with a paid Claude plan (Pro, Max, Team or Enterprise) or API access through the Console.",
+      "steps": [
+        { "text": "Option A, the Todoist plugin: in Claude Code, run these two commands. Your browser opens for the OAuth sign-in the first time you use a Todoist tool.", "code": "/plugin marketplace add todoist/todoist-mcp\n/plugin install todoist@doist", "lang": "text" },
+        { "text": "Option B, by hand: run this in your terminal. Add the server only once. Running the command again makes duplicate entries that can cause sign-in loops.", "code": "claude mcp add --transport http todoist https://ai.todoist.net/mcp", "lang": "bash" },
+        { "text": "For option B, open Claude Code, run `/mcp`, select Todoist and complete the OAuth sign-in in your browser." }
+      ],
+      "source": { "url": "https://www.todoist.com/help/todoist/todoist-and-ai/use-todoist-in-claude-code-b1USJ4HB3", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "todoist-official",
+      "label": "vendor-docs",
+      "needs": "A ChatGPT account and a Todoist account.",
+      "steps": [
+        { "text": "Open ChatGPT." },
+        { "text": "Select Plugins in the sidebar to open the plugin directory." },
+        { "text": "Search the directory for Todoist." },
+        { "text": "Select the official Todoist plugin." },
+        { "text": "Click the plus icon to connect it. A browser tab opens." },
+        { "text": "Log in to your Todoist account." },
+        { "text": "Choose Full access or Read-only." },
+        { "text": "Click Allow access. With Read-only, the button reads Allow read-only access." }
+      ],
+      "source": { "url": "https://www.todoist.com/help/todoist/todoist-and-ai/use-todoist-in-chatgpt-ZvyCjjtmj", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "todoist-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Create a configuration file: `~/.cursor/mcp.json` for all projects, or `.cursor/mcp.json` for one project. Put this in it.", "code": "{\n    \"mcpServers\": {\n        \"todoist\": {\n            \"command\": \"npx\",\n            \"args\": [\"-y\", \"mcp-remote\", \"https://ai.todoist.net/mcp\"]\n        }\n    }\n}", "lang": "json" },
+        { "text": "Enable the server in Cursor settings if asked." }
+      ],
+      "source": { "url": "https://github.com/todoist/todoist-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "todoist-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Open the Command Palette and run MCP: Add Server." },
+        { "text": "Select HTTP transport and use this.", "code": "{\n    \"servers\": {\n        \"todoist\": {\n            \"type\": \"http\",\n            \"url\": \"https://ai.todoist.net/mcp\"\n        }\n    }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/todoist/todoist-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "todoist-local",
+      "label": "vendor-docs",
+      "needs": "Your Todoist API token. The config runs the server with `npx`.",
+      "steps": [
+        { "text": "Add this section to your `mcp.json` config. Put your own Todoist API token in place of `your-todoist-token-here`.", "code": "{\n    \"mcpServers\": {\n        \"todoist-mcp\": {\n            \"type\": \"stdio\",\n            \"command\": \"npx\",\n            \"args\": [\"-p\", \"@todoist/mcp\", \"todoist-mcp\"],\n            \"env\": {\n                \"TODOIST_API_KEY\": \"your-todoist-token-here\"\n            }\n        }\n    }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/todoist/todoist-mcp/blob/main/docs/mcp-server.md", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The sign-in window does not open or keeps failing.",
+      "fix": "Turn off strict pop-up blockers for the sign-in in your browser, then try again.",
+      "source": { "url": "https://www.todoist.com/help/articles/connect-todoist-to-an-ai-assistant-xMSzFfHng", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You see \"Sorry, something went wrong\" after you allow access.",
+      "fix": "Allow third-party cookies for `todoist.com`, log in to Todoist in that same browser, and turn off strict tracking protection, ad blockers or privacy extensions for `todoist.com`. Repeat the setup steps and approve access right away. If it still fails, clear the `todoist.com` cookies and try once more.",
+      "source": { "url": "https://www.todoist.com/help/articles/connect-todoist-to-an-ai-assistant-xMSzFfHng", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The assistant is connected but its Todoist tools do not appear.",
+      "fix": "Most assistants load tools only when a conversation starts. Open a new chat. If that does not help, check in the assistant's settings that Todoist is still connected, and update the assistant to its latest version.",
+      "source": { "url": "https://www.todoist.com/help/articles/connect-todoist-to-an-ai-assistant-xMSzFfHng", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The assistant cannot add or change tasks.",
+      "fix": "The connection probably has read-only access. Disconnect Todoist from the assistant, reconnect and choose Full access.",
+      "source": { "url": "https://www.todoist.com/help/articles/connect-todoist-to-an-ai-assistant-xMSzFfHng", "read": "2026-12-13" }
+    },
+    {
+      "problem": "A recurring task lost its repeat schedule.",
+      "fix": "The assistant changed the date instead of rescheduling. Use prompts like \"reschedule this task to [date]\" and not \"change the task date\". If the repeat is already lost, set it again in the task's Date field.",
+      "source": { "url": "https://www.todoist.com/help/articles/connect-todoist-to-an-ai-assistant-xMSzFfHng", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Using my Todoist activity, what did I complete yesterday?"
+    ],
+    "source": { "url": "https://www.todoist.com/help/articles/connect-todoist-to-an-ai-assistant-xMSzFfHng", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Claude can add up to 25 tasks in a single action.",
+      "Not supported yet: adding or moving a new project inside a team workspace folder, and reordering projects in the sidebar.",
+      "In the Claude iOS and Android apps, Todoist tools that do not load are a known issue on Claude's side. Todoist says to use the web browser or the desktop app in the meantime."
+    ],
+    "source": { "url": "https://www.todoist.com/help/todoist/todoist-and-ai/use-todoist-in-claude-ANlg7v13q", "read": "2026-12-13" }
+  },
+  "notes": "Pages read 2026-12-13: todoist.com/help/articles/connect-todoist-to-an-ai-assistant-xMSzFfHng (main article), todoist.com/help/todoist/todoist-and-ai/use-todoist-in-claude-ANlg7v13q, /use-todoist-in-claude-code-b1USJ4HB3, /use-todoist-in-chatgpt-ZvyCjjtmj (all through WebFetch, which returns a condensed rendering: an editor should check button names against the live pages), plus the README and docs/mcp-server.md of github.com/todoist/todoist-mcp (read raw; the repo moved from Doist/todoist-mcp, not archived, last push 2026-12-12). No `tools` block: the README only points to the src/tools folder; file names there (add-tasks, find-tasks, complete-tasks, update-tasks, find-projects, add-projects, add-comments, find-labels, reschedule-tasks, delete-object, get-overview, user-info and more) were seen, but no descriptions were read, so none are written. The Cursor and VS Code blocks come from the GitHub README, not the help centre; the README's VS Code steps stop at the config and do not describe sign-in. The README also has a Claude Desktop two-step version (Settings, Connectors, Add custom connector, enter the URL); the help-centre directory steps were used instead. The ChatGPT article calls the place 'Plugins' in the sidebar; kept as written. The Claude Code article also offers a Todoist CLI method (td); left out because it is not MCP. Maker is given as Doist, the company named in the old repo and package name; the repo now sits under the 'todoist' GitHub organisation. Only one example prompt was found in the docs."
+}

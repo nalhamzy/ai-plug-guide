@@ -1,0 +1,165 @@
+{
+  "slug": "github",
+  "name": "GitHub",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "GitHub is a service for storing code and working on it with others through issues and pull requests.",
+  "summary": "Once connected, your assistant can read your repositories and code, search code, create and update issues and pull requests, and check GitHub Actions runs.",
+  "connectors": [
+    {
+      "id": "github-remote",
+      "name": "GitHub MCP Server (remote)",
+      "kind": "official",
+      "maker": "GitHub",
+      "type": "hosted",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Sign in with OAuth where the assistant supports it for GitHub, such as VS Code. Other assistants send a GitHub Personal Access Token in an `Authorization: Bearer` header.",
+      "docs": "https://github.com/github/github-mcp-server",
+      "stage": "unknown",
+      "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "id": "github-local",
+      "name": "GitHub MCP Server (local, Docker)",
+      "kind": "official",
+      "maker": "GitHub",
+      "type": "package",
+      "package": { "registry": "docker", "name": "ghcr.io/github/github-mcp-server" },
+      "repo": "https://github.com/github/github-mcp-server",
+      "transport": "stdio",
+      "auth": "oauth",
+      "authNote": "Runs on your computer in Docker. On github.com it opens a browser login on first use and keeps the token in memory only. You can set `GITHUB_PERSONAL_ACCESS_TOKEN` to use a token instead.",
+      "docs": "https://github.com/github/github-mcp-server",
+      "stage": "unknown",
+      "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Read files and folders in a repository",
+      "Search code, repositories, issues and pull requests",
+      "Create and update issues and add comments",
+      "Open, review, edit and merge pull requests",
+      "Create branches and push files",
+      "List commits, branches, tags and releases",
+      "Check GitHub Actions workflow runs and read job logs",
+      "List and manage your notifications",
+      "Read code scanning, secret scanning and Dependabot alerts"
+    ],
+    "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "get_me", "does": "Gets your user profile." },
+      { "name": "get_file_contents", "does": "Gets file or directory contents." },
+      { "name": "search_code", "does": "Searches code." },
+      { "name": "search_repositories", "does": "Searches repositories." },
+      { "name": "list_commits", "does": "Lists commits." },
+      { "name": "create_branch", "does": "Creates a branch." },
+      { "name": "push_files", "does": "Pushes files to a repository." },
+      { "name": "issue_read", "does": "Gets issue details." },
+      { "name": "issue_write", "does": "Creates or updates an issue." },
+      { "name": "search_issues", "does": "Searches issues." },
+      { "name": "add_issue_comment", "does": "Adds a comment to an issue or pull request." },
+      { "name": "create_pull_request", "does": "Opens a new pull request." },
+      { "name": "pull_request_read", "does": "Gets details for a single pull request." },
+      { "name": "merge_pull_request", "does": "Merges a pull request." },
+      { "name": "actions_list", "does": "Lists GitHub Actions workflows in a repository." }
+    ],
+    "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "With a Personal Access Token, the assistant can do what the token's permissions allow. The README says to enable only the permissions you are comfortable granting your AI tools.",
+      "For OAuth on the remote server, each assistant has to set up a GitHub App or OAuth App. Any assistant that supports remote servers should work with a Personal Access Token.",
+      "It can read and write: tools include creating and deleting files and repositories, and merging pull requests.",
+      "If you choose no toolsets, the default ones are used: context, repos, issues, pull_requests and users.",
+      "The local server has a read-only mode (`--read-only`) that offers only tools that read.",
+      "Lockdown mode limits what the server shows from public repositories to content from people with push access. The README says it is not an authorization boundary."
+    ],
+    "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "vscode",
+      "connector": "github-remote",
+      "label": "vendor-docs",
+      "needs": "VS Code 1.101 or later.",
+      "steps": [
+        { "text": "Add this block to your VS Code MCP configuration. It uses OAuth.", "code": "{\n  \"servers\": {\n    \"github\": {\n      \"type\": \"http\",\n      \"url\": \"https://api.githubcopilot.com/mcp/\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Toggle Agent mode, located by the Copilot Chat text input, and the server will start." }
+      ],
+      "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "github-remote",
+      "label": "vendor-docs",
+      "needs": "Claude Code CLI 2.1.1 or newer and a GitHub Personal Access Token.",
+      "steps": [
+        { "text": "Run this command in the terminal, not inside Claude Code. Put your token in place of `YOUR_GITHUB_PAT`.", "code": "claude mcp add-json github '{\"type\":\"http\",\"url\":\"https://api.githubcopilot.com/mcp\",\"headers\":{\"Authorization\":\"Bearer YOUR_GITHUB_PAT\"}}'", "lang": "bash" },
+        { "text": "If that returns `Invalid input`, or you use Claude Code 2.1.0 or earlier, use this command instead.", "code": "claude mcp add --transport http github https://api.githubcopilot.com/mcp -H \"Authorization: Bearer YOUR_GITHUB_PAT\"", "lang": "bash" },
+        { "text": "Restart Claude Code." },
+        { "text": "Run `claude mcp list` to see if the GitHub server is configured." }
+      ],
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "github-local",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop (latest version) and Docker installed and running. The guide says the remote server cannot be added to Claude Desktop as a custom connector at this time.",
+      "steps": [
+        { "text": "Open Claude Desktop." },
+        { "text": "Go to Settings, then Developer, then Edit Config." },
+        { "text": "Paste this block into `claude_desktop_config.json`. It logs you in with OAuth in the browser on first use.", "code": "{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"docker\",\n      \"args\": [\n        \"run\",\n        \"-i\",\n        \"--rm\",\n        \"-p\",\n        \"127.0.0.1:8085:8085\",\n        \"-e\",\n        \"GITHUB_OAUTH_CALLBACK_PORT\",\n        \"ghcr.io/github/github-mcp-server\"\n      ],\n      \"env\": {\n        \"GITHUB_OAUTH_CALLBACK_PORT\": \"8085\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Save the file." },
+        { "text": "Restart Claude Desktop." }
+      ],
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "github-remote",
+      "label": "vendor-docs",
+      "needs": "Cursor v0.48.0 or later and a GitHub Personal Access Token.",
+      "steps": [
+        { "text": "Open your global MCP configuration file at `~/.cursor/mcp.json` and enter this block.", "code": "{\n  \"mcpServers\": {\n    \"github\": {\n      \"url\": \"https://api.githubcopilot.com/mcp/\",\n      \"headers\": {\n        \"Authorization\": \"Bearer YOUR_GITHUB_PAT\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "In Tools & Integrations, then MCP tools, click the pencil icon next to \"github\"." },
+        { "text": "Replace `YOUR_GITHUB_PAT` with your actual GitHub Personal Access Token." },
+        { "text": "Save the file." },
+        { "text": "Restart Cursor." }
+      ],
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-cursor.md", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Authentication fails in Claude Code or Claude Desktop.",
+      "fix": "Verify that the token has the `repo` scope and has not expired. For the remote server, verify the URL is `https://api.githubcopilot.com/mcp`.",
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The Docker image will not pull.",
+      "fix": "Make sure Docker Desktop is running. Try `docker pull ghcr.io/github/github-mcp-server`. If the pull fails, run `docker logout ghcr.io` and try again.",
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The server does not start or tools do not show in Claude Code.",
+      "fix": "Run `claude mcp list` to see the configured servers and check `/mcp`. If needed, run `claude mcp remove github` and set it up again with a different method.",
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The remote server does not work in Cursor.",
+      "fix": "Make sure you use Cursor v0.48.0 or later, check that the token has the correct scopes, and restart Cursor completely after changing the configuration. The server should show a green dot in the MCP settings.",
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-cursor.md", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": ["List my GitHub repositories"],
+    "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-cursor.md", "read": "2026-12-13" }
+  },
+  "notes": "Read 2026-12-13: README of github.com/github/github-mcp-server and docs/installation-guides/install-claude.md and install-cursor.md (raw files; source URLs are the github.com pages of the same files). Not read: docs/remote-server.md, docs/policies-and-governance.md, docs/oauth-login.md, docs.github.com pages, and any Anthropic/OpenAI help page, so no builtin connector entry and no ChatGPT block (the README lists a Codex guide, not ChatGPT). The README writes the remote URL with a trailing slash (https://api.githubcopilot.com/mcp/) and the Claude guide without it; both are copied as written. VS Code also has one-click install buttons (deep links, not copied); the README does not name the config file for the manual JSON block. The install-claude guide's Claude Desktop section says some users reported compatibility issues with Docker-based servers there. The Claude Desktop steps in the guide are a little muddled (steps 4 to 7 mention opening the file outside the app and replacing YOUR_GITHUB_PAT, which only applies to the token variant); I kept the OAuth block and the clear steps. The cursor guide says the npm package @modelcontextprotocol/server-github is deprecated as of April 2025. No community connector listed since the official one exists. No rate limits stated in the pages read."
+}

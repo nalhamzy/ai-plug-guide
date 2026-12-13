@@ -1,0 +1,383 @@
+{
+  "slug": "shopify",
+  "name": "Shopify",
+  "status": "ok",
+  "jobs": [
+    "online-stores"
+  ],
+  "about": "Shopify is a platform for building and running an online store.",
+  "summary": "Store owners can link a store they own to Claude or ChatGPT with Shopify's own connector, then ask the assistant to work with products, collections, stock, orders, customers and discounts. Shopify also has separate connectors for developers and for people who build shopping assistants.",
+  "connectors": [
+    {
+      "id": "shopify-connector-claude",
+      "name": "Shopify connector for Claude",
+      "kind": "official",
+      "maker": "Shopify",
+      "type": "builtin",
+      "assistant": "claude",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "For store owners and staff. You install it from the Claude directory, then approve the data access in your Shopify admin. It is not on the Shopify App Store.",
+      "docs": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude",
+      "stage": "unknown",
+      "cost": "No extra Shopify fee for the connector. Normal Shopify plan prices apply. Any Claude subscription is paid to Anthropic.",
+      "source": {
+        "url": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "shopify-plugin-chatgpt",
+      "name": "Shopify plugin for ChatGPT",
+      "kind": "official",
+      "maker": "Shopify",
+      "type": "builtin",
+      "assistant": "chatgpt",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "For store owners and staff. You install it from the Shopify plugin page in ChatGPT, then approve the data access in your Shopify admin.",
+      "docs": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-plugin-for-chatgpt",
+      "stage": "unknown",
+      "cost": "No extra Shopify fee for the plugin. Normal Shopify plan prices apply. Any ChatGPT subscription is paid to OpenAI.",
+      "source": {
+        "url": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-plugin-for-chatgpt",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "shopify-ai-toolkit",
+      "name": "Shopify AI Toolkit (with the Shopify CLI connector)",
+      "kind": "official",
+      "maker": "Shopify",
+      "type": "package",
+      "repo": "https://github.com/Shopify/shopify-ai-toolkit",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "For developers who work on a store from their own computer. It is a plugin for coding assistants. It looks up Shopify developer docs, checks code, and can run store tasks through the Shopify CLI after you authorize a store.",
+      "docs": "https://shopify.dev/docs/api/ai-toolkit",
+      "stage": "unknown",
+      "source": {
+        "url": "https://shopify.dev/docs/api/ai-toolkit",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "shopify-dev-mcp",
+      "name": "Shopify Dev MCP server",
+      "kind": "official",
+      "maker": "Shopify",
+      "type": "package",
+      "package": {
+        "registry": "npm",
+        "name": "@shopify/dev-mcp"
+      },
+      "transport": "stdio",
+      "auth": "none",
+      "authNote": "For developers. It runs on your own computer and needs no sign-in. It gives a coding assistant Shopify's developer docs and API schemas. It does not connect to a store's products or orders.",
+      "docs": "https://shopify.dev/docs/api/ai-toolkit",
+      "stage": "unknown",
+      "stageNote": "Shopify's page lists the plugin (the AI Toolkit) as the recommended install and the Dev MCP server as another way.",
+      "source": {
+        "url": "https://shopify.dev/docs/api/ai-toolkit",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "shopify-storefront-catalog-mcp",
+      "name": "Storefront Catalog MCP",
+      "kind": "official",
+      "maker": "Shopify",
+      "type": "hosted",
+      "url": "https://{storedomain}/api/ucp/mcp",
+      "perAccount": true,
+      "transport": "http",
+      "auth": "none",
+      "authNote": "For developers who build a shopping assistant for one store's customers. Replace {storedomain} with the store's domain. No key is described, but every request must carry a link to the agent's UCP profile. It searches the store's public catalog. It does not reach the store admin.",
+      "docs": "https://shopify.dev/docs/agents/catalog/storefront-catalog",
+      "stage": "unknown",
+      "stageNote": "This replaces the older Storefront MCP address https://{shop}/api/mcp, whose catalog and cart tools were removed.",
+      "source": {
+        "url": "https://shopify.dev/docs/agents/catalog/storefront-catalog",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "shop-mcp",
+      "name": "Shop MCP",
+      "kind": "official",
+      "maker": "Shopify",
+      "type": "hosted",
+      "url": "https://mcp.shop.com/",
+      "transport": "http",
+      "auth": "other",
+      "authNote": "For people who build shopping agents and apps. It finds products across Shopify merchants and can check out for a buyer. No API key is needed and search works without an account. A buyer signs in with a Shop account for saved addresses, payment and order tracking. It is not a tool for running your own store.",
+      "docs": "https://shopify.dev/docs/agents/shop-mcp",
+      "stage": "unknown",
+      "stageNote": "The page says your MCP client must support the 2026-07-28 MCP specification. If it does not, use the Shop CLI or call the server over HTTP.",
+      "source": {
+        "url": "https://shopify.dev/docs/agents/shop-mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Add products and update their prices, descriptions and status",
+      "Create and update collections and add products to them",
+      "Check stock by location and set quantities",
+      "List recent orders and show one order's details, with tracking",
+      "Look up customers by name, email, location or tag",
+      "Create discount codes for the store, for products or for collections",
+      "Answer questions about your store's analytics (read only)",
+      "Change the store design by editing a theme",
+      "Build a new store in the chat before you have a Shopify account, then save it to your account"
+    ],
+    "source": {
+      "url": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "You approve the access in your Shopify admin during install. Read-only lets the tool view data. Write access lets it edit data and take actions.",
+      "The tool can only do what the person using it is allowed to do in Shopify. A staff member who cannot edit products cannot give the tool that ability.",
+      "You can connect one store at a time, even if your stores are in the same organization.",
+      "Data you share goes to the AI tool's company and is handled under that company's terms and privacy policy.",
+      "To end the access, uninstall the integration from your Shopify admin. To lower the access level, uninstall and install again.",
+      "Shopify says to install each integration from the AI tool itself, not from the Shopify App Store."
+    ],
+    "source": {
+      "url": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/authorizing-access",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "shopify-connector-claude",
+      "label": "vendor-docs",
+      "needs": "A desktop browser for setup. Whether it works on a phone depends on Claude.",
+      "steps": [
+        {
+          "text": "Open the Shopify connector install page in the Claude directory.",
+          "code": "https://claude.ai/directory/connectors/shopify",
+          "lang": "text"
+        },
+        {
+          "text": "You are sent to your Shopify admin. Review the data access it asks for and approve it."
+        },
+        {
+          "text": "In a chat, name Shopify in your request and check that the connector is turned on."
+        }
+      ],
+      "source": {
+        "url": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "shopify-plugin-chatgpt",
+      "label": "vendor-docs",
+      "needs": "A desktop browser for setup. Whether it works on a phone depends on ChatGPT.",
+      "steps": [
+        {
+          "text": "Open the Shopify plugin for ChatGPT install page and install the plugin.",
+          "code": "https://chatgpt.com/plugins/shopify",
+          "lang": "text"
+        },
+        {
+          "text": "You are sent to your Shopify admin. Review the data access it asks for and approve it."
+        },
+        {
+          "text": "In a chat, mention @Shopify in your message."
+        }
+      ],
+      "source": {
+        "url": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-plugin-for-chatgpt",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "shopify-ai-toolkit",
+      "label": "vendor-docs",
+      "needs": "Node.js 18 or higher.",
+      "steps": [
+        {
+          "text": "Run this command to install the plugin.",
+          "code": "claude plugin install shopify-ai-toolkit@claude-plugins-official",
+          "lang": "bash"
+        }
+      ],
+      "source": {
+        "url": "https://shopify.dev/docs/api/ai-toolkit",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "shopify-ai-toolkit",
+      "label": "vendor-docs",
+      "needs": "Node.js 18 or higher.",
+      "steps": [
+        {
+          "text": "In Cursor Chat, run this command.",
+          "code": "/add-plugin shopify",
+          "lang": "text"
+        }
+      ],
+      "source": {
+        "url": "https://shopify.dev/docs/api/ai-toolkit",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "shopify-ai-toolkit",
+      "label": "vendor-docs",
+      "needs": "Node.js 18 or higher.",
+      "steps": [
+        {
+          "text": "Turn on the Agent plugins preview in your VS Code settings."
+        },
+        {
+          "text": "Open the Command Palette (`Cmd+Shift+P` on macOS, `Ctrl+Shift+P` on Windows or Linux) and run `Chat: Install Plugin From Source`."
+        },
+        {
+          "text": "Enter this repository address.",
+          "code": "https://github.com/Shopify/shopify-ai-toolkit",
+          "lang": "text"
+        }
+      ],
+      "source": {
+        "url": "https://shopify.dev/docs/api/ai-toolkit",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "shopify-dev-mcp",
+      "label": "vendor-docs",
+      "needs": "Node.js 18 or higher.",
+      "steps": [
+        {
+          "text": "Run this command.",
+          "code": "claude mcp add --transport stdio shopify-dev-mcp -- npx -y @shopify/dev-mcp@latest",
+          "lang": "bash"
+        },
+        {
+          "text": "Restart Claude Code."
+        }
+      ],
+      "source": {
+        "url": "https://shopify.dev/docs/api/ai-toolkit",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "shopify-dev-mcp",
+      "label": "vendor-docs",
+      "needs": "Node.js 18 or higher.",
+      "steps": [
+        {
+          "text": "Go to Cursor, then Settings, then Cursor Settings, then Tools and MCP, then New MCP server."
+        },
+        {
+          "text": "Add this configuration.",
+          "code": "{\n  \"mcpServers\": {\n    \"shopify-dev-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@shopify/dev-mcp@latest\"]\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Restart Cursor."
+        }
+      ],
+      "source": {
+        "url": "https://shopify.dev/docs/api/ai-toolkit",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "shopify-dev-mcp",
+      "label": "vendor-docs",
+      "needs": "Node.js 18 or higher.",
+      "steps": [
+        {
+          "text": "Open the Command Palette and run `MCP: Open User Configuration`."
+        },
+        {
+          "text": "Add this to your user-level `mcp.json`.",
+          "code": "{\n  \"servers\": {\n    \"shopify-dev-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@shopify/dev-mcp@latest\"]\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Restart VS Code."
+        }
+      ],
+      "source": {
+        "url": "https://shopify.dev/docs/api/ai-toolkit",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Claude gives you manual instructions instead of doing the task in your store.",
+      "fix": "Name Shopify in your request and check that the connector is turned on. If Claude still gives general advice, the problem is connector access in Claude, not your store.",
+      "source": {
+        "url": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "After you switch stores, the connector keeps asking you to authorize the old store.",
+      "fix": "Start a new conversation. An older conversation can keep using the earlier connection.",
+      "source": {
+        "url": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "ChatGPT gives general advice and does not use the Shopify plugin.",
+      "fix": "Mention @Shopify in your message. If it still does not work, the problem is plugin access in ChatGPT, not your store.",
+      "source": {
+        "url": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-plugin-for-chatgpt",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The Dev MCP server shows a connection error in Cursor on Windows.",
+      "fix": "Use `cmd` as the command and `/k`, `npx`, `-y`, `@shopify/dev-mcp@latest` as the args in the configuration.",
+      "source": {
+        "url": "https://shopify.dev/docs/api/ai-toolkit",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Give me the link to save my store."
+    ],
+    "source": {
+      "url": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude",
+      "read": "2026-12-13"
+    }
+  },
+  "limits": {
+    "items": [
+      "It cannot move money. No refunds, no cancelling or capturing orders, no marking orders as paid, no returns and no gift cards, even with write access. It can edit an order, including a paid one.",
+      "It cannot change your plan, payments, taxes or domains. Those stay in your Shopify admin.",
+      "It cannot delete a theme. It can edit any theme, including the live one, and publish a theme after you confirm.",
+      "Batch changes run one item at a time and can stop partway. Finish them in your Shopify admin.",
+      "Uploads are up to 20 MB per file. Video and 3D models are not supported.",
+      "Analytics is read only."
+    ],
+    "source": {
+      "url": "https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "Pages read 2026-12-13 (WebFetch): help.shopify.com connecting-ai-tools overview, shopify-connector-for-claude, shopify-plugin-for-chatgpt, authorizing-access, considerations, shopify-cli-connector; shopify.dev/docs/api/ai-toolkit (the old /docs/apps/build/devmcp and /docs/apps/build/ai-toolkit addresses 301 to it), shopify.dev/docs/apps/build/storefront-mcp (migration page), shopify.dev/docs/agents, /docs/agents/shop-mcp, /docs/agents/catalog/storefront-catalog, github.com/Shopify/shopify-ai-toolkit. help.shopify.com answers 403 to scripts (curl) but WebFetch read it. GAPS: (1) The Claude connector and ChatGPT plugin are published by Shopify but installed from each assistant's own directory and Shopify gives no MCP URL, so I typed them `builtin` with kind `official`; the editor may prefer another type. (2) The Claude and ChatGPT help pages do not name a required Claude/ChatGPT plan or Shopify plan. The third step in both blocks (name Shopify / mention @Shopify) comes from the pages' troubleshooting text, not a numbered install step. (3) The help overview also lists Shopify integrations for Gemini, Grok, Muse, Perplexity and Microsoft Copilot (not in version 1). (4) The AI Toolkit is a plugin with skills plus the CLI store part, not a plain MCP server; the docs page I read gives install commands but not the step where you authorize a store through the Shopify CLI. The help page 'Shopify CLI connector' says setup is in the AI Toolkit docs. (5) No tool-name list found for the Dev MCP server on the pages read, so no `tools` block. (6) Storefront Catalog MCP tools per the doc: search_catalog, lookup_catalog, get_product, search_locations, lookup_locations. Its URL holds a {storedomain} placeholder. Related per-store MCPs not listed as connectors: Cart MCP, Checkout MCP, Order MCP, Customer Accounts MCP, Global Catalog MCP. (7) No rate limits found. (8) No stage (GA/beta) wording seen on any page. No community connectors listed since official ones cover store owners."
+}

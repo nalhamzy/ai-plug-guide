@@ -1,0 +1,210 @@
+{
+  "slug": "outlook",
+  "name": "Outlook",
+  "status": "ok",
+  "jobs": ["sales-support", "notes-docs"],
+  "about": "Outlook is Microsoft's email and calendar app, part of Microsoft 365.",
+  "summary": "Once connected, your assistant can search and read your Outlook email and calendar, and where write actions are turned on it can draft and send email and create or change calendar events. Claude and ChatGPT each ship their own Outlook connection, and Microsoft has its own server called Work IQ MCP.",
+  "connectors": [
+    {
+      "id": "microsoft-365-connector-claude",
+      "name": "Microsoft 365 connector (built into Claude)",
+      "kind": "community",
+      "maker": "Anthropic (the maker of Claude, not Microsoft)",
+      "type": "builtin",
+      "assistant": "claude",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You find Microsoft 365 in Claude's connector list and sign in with your Microsoft account. It covers Outlook email and calendar and OneDrive, plus SharePoint and Teams with a work or school account. For a work or school account, a Microsoft Entra Global Administrator must first grant a one-time consent, and on Claude Team and Enterprise plans an organization owner must turn the connector on. A personal Microsoft account (Outlook.com, Hotmail, Live or MSN) needs no admin setup.",
+      "docs": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365",
+      "stage": "unknown",
+      "cost": "Available on all Claude plans: Free, Pro, Max, Ultra, Team and Enterprise. A personal Microsoft account can be connected on Free, Pro, Max and Ultra plans only.",
+      "source": { "url": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365", "read": "2026-12-13" }
+    },
+    {
+      "id": "outlook-apps-chatgpt",
+      "name": "Outlook Email and Outlook Calendar apps (built into ChatGPT)",
+      "kind": "community",
+      "maker": "OpenAI (the maker of ChatGPT, not Microsoft)",
+      "type": "builtin",
+      "assistant": "chatgpt",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Two separate apps in ChatGPT, one for email and one for calendar. You connect your Microsoft account to each. Some actions need Microsoft Graph permissions that a Microsoft Entra administrator must approve for the organization, and a ChatGPT workspace administrator chooses which read and write actions are turned on. OpenAI's setup steps are in its general article on connecting app accounts, not in the Outlook article.",
+      "docs": "https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-apps-in-chatgpt",
+      "stage": "unknown",
+      "source": { "url": "https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-apps-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "id": "work-iq-mcp",
+      "name": "Work IQ MCP server",
+      "kind": "official",
+      "maker": "Microsoft",
+      "type": "hosted",
+      "url": "https://workiq.svc.cloud.microsoft/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Microsoft's own server for Microsoft 365 data: email, calendar, Teams, files and more through one address. It is for organizations, not personal accounts. To use it in Claude, your organization registers its own app in Microsoft Entra, an administrator consents to the `WorkIQAgent.Ask` permission, and each user signs in with a work or school account. Microsoft says `WorkIQAgent.Ask` is not a read-only permission.",
+      "docs": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/claude",
+      "stage": "unknown",
+      "stageNote": "The overview page does not give a stage for the server. It says the `retrieve` tool is in public preview.",
+      "cost": "Work IQ API usage is billed in Copilot Credits through the Microsoft 365 admin center, separately from your Claude subscription. It needs usage-based billing and a spending policy that covers the users.",
+      "source": { "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/claude", "read": "2026-12-13" }
+    },
+    {
+      "id": "work-iq-plugin-chatgpt",
+      "name": "Work IQ plugin for ChatGPT",
+      "kind": "official",
+      "maker": "Microsoft",
+      "type": "builtin",
+      "assistant": "chatgpt",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "The published Work IQ plugin connects ChatGPT to emails, calendars, Teams messages and files in SharePoint and OneDrive. Requests run on behalf of the signed-in user. You do not create an app registration or enter a client secret. It does not support personal Microsoft accounts. A Microsoft Entra administrator must approve the plugin's permissions for the ChatGPT application.",
+      "docs": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/chatgpt-plugin",
+      "stage": "unknown",
+      "cost": "Only in ChatGPT Business and Enterprise workspaces. Work IQ API usage is billed in Copilot Credits through the Microsoft 365 admin center, separately from your ChatGPT subscription.",
+      "source": { "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/chatgpt-plugin", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search email threads and conversations",
+      "Read message content and details, filtered by date, sender, subject and other criteria",
+      "Search shared mailboxes you have delegate access to (work or school account)",
+      "Review calendar events, attendee information and content to prepare for meetings",
+      "Draft, send and organize email (work or school accounts: only if your admin has turned on write tools)",
+      "Create, update and delete calendar events and send invitations to attendees (same condition)",
+      "Manage categories, inbox rules and automatic replies (work or school account with write tools)"
+    ],
+    "source": { "url": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "fetch", "does": "Work IQ MCP: reads a resource by its path. Microsoft's example: `fetch /me/messages` reads my emails." },
+      { "name": "create_entity", "does": "Work IQ MCP: creates an item. Microsoft's example: `create_entity /me/events` creates a calendar event." },
+      { "name": "update_entity", "does": "Work IQ MCP: updates an item in Microsoft 365 or a connected source." },
+      { "name": "delete_entity", "does": "Work IQ MCP: deletes an item in Microsoft 365 or a connected source." },
+      { "name": "do_action", "does": "Work IQ MCP: runs an action. Microsoft's example: `do_action /me/sendMail` sends an email." },
+      { "name": "call_function", "does": "Work IQ MCP: calls a function. Microsoft's example: `call_function /search/query` runs a semantic search." },
+      { "name": "ask", "does": "Work IQ MCP: sends a plain-language question to Microsoft 365 Copilot." },
+      { "name": "retrieve", "does": "Work IQ MCP: returns grounding content and source details. In public preview." },
+      { "name": "list_agents", "does": "Work IQ MCP: shows the available agents." },
+      { "name": "get_schema", "does": "Work IQ MCP: gets the schema for a path at runtime." },
+      { "name": "search_paths", "does": "Work IQ MCP: finds the available resource paths." }
+    ],
+    "source": { "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Claude's Microsoft 365 connector uses delegated permissions: Claude acts on behalf of each user and can only reach data that user can already see in Microsoft 365.",
+      "For work and school accounts it is read-only by default. Claude can send, create or update content only if an admin turns on write tools.",
+      "A Microsoft Entra Global Administrator must grant a one-time consent for the tenant before anyone with a work or school account can connect. Personal Microsoft accounts need no admin setup.",
+      "Email permissions it asks for: `Mail.Read`, `Mail.ReadBasic`, `Mail.Read.Shared`, `MailboxFolder.Read`, `MailboxItem.Read` and `MailboxSettings.Read`.",
+      "Calendar permissions it asks for: `Calendars.Read` and `Calendars.Read.Shared`.",
+      "Write permissions in the updated consent set include `Mail.Send`, `Mail.ReadWrite`, `Calendars.ReadWrite` and `MailboxSettings.ReadWrite`.",
+      "The same sign-in also asks for Teams, meeting, OneDrive and SharePoint permissions, because the connector covers all of Microsoft 365. An Entra admin can revoke single permissions.",
+      "Emails Claude sends carry a header that marks them as agent-initiated. When Claude creates or updates a calendar event, Microsoft 365 sends attendees an invitation or update notice."
+    ],
+    "source": { "url": "https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "microsoft-365-connector-claude",
+      "label": "vendor-docs",
+      "needs": "For a work or school account: your admin has finished setup (Entra admin consent, and on Team and Enterprise plans the connector turned on for the organization). A personal account works on Free, Pro, Max and Ultra plans and must be chosen in Claude on the web.",
+      "steps": [
+        { "text": "In Claude, go to Customize > Connectors." },
+        { "text": "Find Microsoft 365 in the list and click \"Add\" (the personal account section of the article says \"Connect\")." },
+        { "text": "Choose \"Work or school account\" if you are asked. For an Outlook.com, Hotmail, Live or MSN account, choose \"Personal account\"." },
+        { "text": "Sign in with that account when prompted." },
+        { "text": "After that you can also use it in Claude for iOS and Claude for Android. You can connect one Microsoft account at a time." }
+      ],
+      "source": { "url": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "work-iq-mcp",
+      "label": "vendor-docs",
+      "needs": "For organizations. A Claude account with access to custom remote MCP connectors (on Team or Enterprise, an Owner or other role that may add custom connectors). A Microsoft 365 tenant enabled for Work IQ. Permission to create app registrations in Microsoft Entra. An administrator who can consent to Work IQ delegated permissions. Work IQ usage-based billing and a spending policy that covers the users.",
+      "steps": [
+        { "text": "Sign in to the Microsoft Entra admin center and go to Entra ID > App registrations > New registration. Enter a name, such as Work IQ custom connector for Claude. Under Supported account types, select Accounts in this organizational directory only (Single tenant). Under Redirect URI, select Web and enter this URI exactly. Select Register.", "code": "https://claude.ai/api/mcp/auth_callback", "lang": "text" },
+        { "text": "On Overview, record the Application (client) ID." },
+        { "text": "Open the app registration and select API permissions > Add a permission > APIs my organization uses. Search for this Work IQ resource application ID and select the matching API. Select Delegated permissions, select WorkIQAgent.Ask, then select Add permissions.", "code": "fdcc1f02-fc51-4226-8753-f668596af7f7", "lang": "text" },
+        { "text": "An authorized administrator opens the app registration's API permissions page and selects Grant admin consent for your organization." },
+        { "text": "Select Certificates & secrets > Client secrets > New client secret, then Add. Copy the secret's Value right away. You cannot get it again after leaving the page." },
+        { "text": "In Entra ID > Enterprise apps > All applications, find your client application. Under Properties, set Assignment required? to Yes and save. Under Users and groups, assign the approved users or groups." },
+        { "text": "Set up usage-based billing in the Microsoft 365 admin center, and a spending policy that covers the approved users and the Work IQ API for custom apps and agents service." },
+        { "text": "In Claude, open Organization settings > Connectors, select Add, and choose Custom > Web. For an eligible individual account, use Customize > Connectors > Add custom connector instead. Enter a name and this remote MCP server URL exactly, including `/mcp`.", "code": "https://workiq.svc.cloud.microsoft/mcp", "lang": "text" },
+        { "text": "Continue. Under Authentication, choose Sign in now. Do not choose No sign in. Under OAuth client, choose Use your own OAuth client, and enter your app registration's Application (client) ID and the client secret Value. Complete the connector setup." },
+        { "text": "Each user: open Customize > Connectors, find the custom connector and select Connect. Sign in with a work or school account." },
+        { "text": "Test with this prompt.", "code": "Use Work IQ to show my meetings for today. Don't create or change anything.", "lang": "text" }
+      ],
+      "source": { "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/claude", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "work-iq-plugin-chatgpt",
+      "label": "vendor-docs",
+      "needs": "A ChatGPT Business or Enterprise workspace where a workspace administrator has made Work IQ available (OpenAI Admin Console > Plugins > Work IQ). A work or school account in a Microsoft 365 tenant enabled for Work IQ. Microsoft Entra admin consent, and a Work IQ spending policy that covers you.",
+      "steps": [
+        { "text": "Sign in to ChatGPT and select your organization's approved workspace." },
+        { "text": "Open Plugins in the sidebar and find Work IQ." },
+        { "text": "Review the publisher, included capabilities and setup requirements, and then select Install plugin." },
+        { "text": "Follow the connection prompts. To manage the connection later, open Settings > Plugins, select Work IQ, and select Connect when prompted." },
+        { "text": "Sign in with the work or school account that has access to the Microsoft 365 content you need." },
+        { "text": "Review the application identity and requested permissions before you complete authorization." },
+        { "text": "Return to ChatGPT and confirm that the right Microsoft 365 account is connected. If Microsoft asks for admin approval, your Microsoft Entra administrator must grant admin consent first. Then connect again." }
+      ],
+      "source": { "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/chatgpt-plugin", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Claude's Microsoft 365 connector shows an error during sign-in with a work or school account.",
+      "fix": "Check with your admin that tenant-wide consent has been granted for Microsoft 365. A Microsoft Entra Global Administrator must do this once. On a Team or Enterprise plan, your Claude organization owner must also turn on Microsoft 365 in organization settings.",
+      "source": { "url": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Microsoft keeps asking you to verify or sends you back to sign in.",
+      "fix": "A Conditional Access policy may be blocking the connection. Ask your Microsoft Entra admin to check it.",
+      "source": { "url": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in in Claude fails for another reason.",
+      "fix": "Confirm you chose \"Work or school account\" for a work account. Confirm your Microsoft 365 license is active. Try a different browser, or turn off ad blockers and privacy extensions that might block the sign-in pop-up. Clear cookies and cache and try again.",
+      "source": { "url": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You do not see write tools in Claude (for example Claude cannot send email).",
+      "fix": "Write tools need extra admin setup: a Microsoft Entra administrator consents to the updated permissions, and your organization turns on write tools. Ask your admin to complete both steps.",
+      "source": { "url": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Work IQ custom connector in Claude: redirect URI mismatch, or invalid client or secret.",
+      "fix": "Compare the URI in the error with `https://claude.ai/api/mcp/auth_callback` under the app's Web platform. Check that the client ID belongs to your registration and that you entered the secret Value, not its ID, and that it has not expired.",
+      "source": { "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/claude", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Show my latest emails from the finance team.",
+      "List unread emails from yesterday.",
+      "Identify action items from the last three emails about [project].",
+      "What is on my schedule this afternoon?",
+      "Summarize my next three meetings, including attendees and locations."
+    ],
+    "source": { "url": "https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-apps-in-chatgpt", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Claude's Microsoft 365 connector: you can connect one Microsoft account at a time.",
+      "Claude's Microsoft 365 connector: attachments are not supported in write tools, so Claude cannot send, forward or draft emails with attachments.",
+      "Claude's Microsoft 365 connector: write tools are subject to per-user limits. The article gives no numbers.",
+      "Claude's Microsoft 365 connector: a personal account does not include SharePoint, Teams, meeting summaries, inbox rules, automatic replies, shared mailboxes or calendars, or finding times when other people are free."
+    ],
+    "source": { "url": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365", "read": "2026-12-13" }
+  },
+  "notes": "KIND QUESTION for the editor: the two built-in connectors are made by Anthropic and OpenAI, not Microsoft. The schema only allows official or community, and rule 6 says official means made by the app's own company, so both are marked community with the real maker named. Change if the site has a better label for assistant-made built-ins. Pages read today (curl, 200): support.claude.com articles 15183774 (.md twin, read to the end of the personal account section) and 12542951 (.md twin, read up to the write-permissions list; the Conditional Access troubleshooting section further down was not read); help.openai.com article 12512241 (HTML); learn.microsoft.com Work IQ pages: work-iq/claude, work-iq/chatgpt-plugin (read up to Privacy and access management), work-iq/mcp/overview; and Agent 365 pages tooling-servers-overview and mcp-server-reference/mail. ChatGPT Outlook apps: the OpenAI article gives no connect steps of its own (it points to help.openai.com/articles/20001494, a general article I did not open), so there is no step block for them; it also does not state which ChatGPT plans have the apps. can and limits describe Claude's connector (source: Claude article); tools are the Work IQ MCP tool names from Microsoft's overview page (fetch_blob left out because the page gives no separate description; the per-tool one-liners for update_entity and delete_entity are from the category description 'CRUD operations'); prompts are OpenAI's examples for its Outlook apps. The Work IQ Claude steps are a shortened version of a 7-part Microsoft walkthrough with about 45 sub-steps; order and names kept, some sub-steps dropped (owner assignment, verification checks). Microsoft's older 'Mail (preview)' server (mcp_MailTools, agent365.svc.cloud.microsoft) is not listed: Microsoft's page says the application-specific Microsoft 365 MCP tools are only for backward compatibility and should not be used in new projects, and they are for agents built in Copilot Studio. Work IQ MCP quickstarts also exist for GitHub Copilot CLI and Microsoft Foundry (not opened, not in our assistant list). No stage is stated for Claude's connector, ChatGPT's apps or Work IQ MCP. No community Outlook server was researched."
+}

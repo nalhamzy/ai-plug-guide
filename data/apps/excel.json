@@ -1,0 +1,170 @@
+{
+  "slug": "excel",
+  "name": "Excel",
+  "status": "ok",
+  "jobs": ["notes-docs"],
+  "about": "Excel is Microsoft's spreadsheet program, and `.xlsx` is its file format.",
+  "summary": "Once connected, your assistant can create, read and edit Excel files for you: cells, formulas, formatting, tables, charts and PivotTables. Both connectors here are made by the community, not by Microsoft.",
+  "connectors": [
+    {
+      "id": "excel-mcp-server",
+      "name": "Excel MCP Server (haris-musa/excel-mcp-server)",
+      "kind": "community",
+      "maker": "haris-musa (an independent developer, not Microsoft)",
+      "type": "package",
+      "package": { "registry": "pypi", "name": "excel-mcp-server" },
+      "repo": "https://github.com/haris-musa/excel-mcp-server",
+      "transport": "stdio",
+      "auth": "none",
+      "authNote": "No sign-in. It works on Excel files stored on your own computer, and Microsoft Excel does not need to be installed. You name the folders it may open with `--allow-dir`.",
+      "docs": "https://github.com/haris-musa/excel-mcp-server",
+      "stage": "unknown",
+      "cost": "Open source under the MIT license.",
+      "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "id": "ms-365-mcp-server",
+      "name": "ms-365-mcp-server (Softeria)",
+      "kind": "community",
+      "maker": "Softeria (not Microsoft)",
+      "type": "package",
+      "package": { "registry": "npm", "name": "@softeria/ms-365-mcp-server" },
+      "repo": "https://github.com/softeria/ms-365-mcp-server",
+      "transport": "stdio",
+      "auth": "oauth",
+      "authNote": "You sign in with your Microsoft account through a device code: the server gives you a web address and a code to enter. It reaches Microsoft 365 through the Microsoft Graph API and covers Excel together with Outlook mail, calendar, OneDrive files, OneNote, To Do and more. Sign-in tokens are kept in your system's credential store. A `--read-only` flag turns off all write actions.",
+      "docs": "https://github.com/softeria/ms-365-mcp-server",
+      "stage": "unknown",
+      "cost": "Open source under the MIT license.",
+      "source": { "url": "https://github.com/softeria/ms-365-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Create a workbook, describe what is in it, and import or export CSV",
+      "Create, rename, copy and delete sheets, and insert or delete rows and columns",
+      "Read, write, clear, copy, sort, find and replace cells",
+      "Trace how a formula gets its value and run a goal seek, with formulas worked out without Excel",
+      "Set formats, merged cells, conditional formats and data validation",
+      "Add tables, charts, PivotTables, slicers, images and sparklines",
+      "Work with defined names and cell notes",
+      "Read the VBA macro code in a workbook"
+    ],
+    "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "There is no sign-in. The server reads and writes Excel files on your own computer.",
+      "With `--allow-dir`, it only opens workbooks inside the folders you name, including their subfolders. With no such flag, any full path to an Excel file works.",
+      "`--read-only` offers only the tools that change nothing.",
+      "The README says the server never silently overwrites an existing workbook.",
+      "Writing VBA macros is off by default and needs `--allow-vba-write`. The server stores macro code but never runs it.",
+      "Formulas that call the network or outside programs (such as `WEBSERVICE`) are rejected, and so are network (UNC) paths."
+    ],
+    "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "excel-mcp-server",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop. For the manual way you also need `uv` installed.",
+      "steps": [
+        { "text": "Easiest: download `excel-mcp-server.mcpb` from the latest release on GitHub and open it. Claude asks which folder the server may use." },
+        { "text": "Manual way: in Claude Desktop open **Settings**, then **Developer**, then **Edit Config**. Add this to `claude_desktop_config.json`, with your own folder in place of `/path/to/workbooks`.", "code": "{\n  \"mcpServers\": {\n    \"excel\": {\n      \"command\": \"uvx\",\n      \"args\": [\"excel-mcp-server\", \"stdio\", \"--allow-dir\", \"/path/to/workbooks\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "Restart Claude." }
+      ],
+      "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "excel-mcp-server",
+      "label": "vendor-docs",
+      "needs": "`uv` installed, because the server is run with `uvx`.",
+      "steps": [
+        { "text": "Run this command, with your own folder in place of `/path/to/workbooks`.", "code": "claude mcp add excel --scope user -- uvx excel-mcp-server stdio --allow-dir /path/to/workbooks", "lang": "bash" }
+      ],
+      "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "excel-mcp-server",
+      "label": "vendor-docs",
+      "needs": "`uv` installed, because the server is run with `uvx`.",
+      "steps": [
+        { "text": "Add this to `~/.cursor/mcp.json`, with your own folder in place of `/path/to/workbooks`.", "code": "{\n  \"mcpServers\": {\n    \"excel\": {\n      \"command\": \"uvx\",\n      \"args\": [\"excel-mcp-server\", \"stdio\", \"--allow-dir\", \"/path/to/workbooks\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "excel-mcp-server",
+      "label": "vendor-docs",
+      "needs": "`uv` installed, because the server is run with `uvx`.",
+      "steps": [
+        { "text": "Add this to `.vscode/mcp.json` in your workspace. Note that the top key is `servers`.", "code": "{\n  \"servers\": {\n    \"excel\": {\n      \"type\": \"stdio\",\n      \"command\": \"uvx\",\n      \"args\": [\"excel-mcp-server\", \"stdio\", \"--allow-dir\", \"${workspaceFolder}\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "ms-365-mcp-server",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop and Node.js 20 or later.",
+      "steps": [
+        { "text": "In Claude Desktop, open the config file under **Settings > Developer** and add this. For a work or school account, add `\"--org-mode\"` to `args`.", "code": "{\n  \"mcpServers\": {\n    \"ms365\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@softeria/ms-365-mcp-server\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "Sign in before you use the tools: ask the assistant to call the `login` tool, or run this in a terminal. Then open the web address it shows and enter the code.", "code": "npx @softeria/ms-365-mcp-server --login", "lang": "bash" }
+      ],
+      "source": { "url": "https://github.com/softeria/ms-365-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "ms-365-mcp-server",
+      "label": "vendor-docs",
+      "needs": "Node.js 20 or later.",
+      "steps": [
+        { "text": "For a personal Microsoft account, run this.", "code": "claude mcp add ms365 -- npx -y @softeria/ms-365-mcp-server", "lang": "bash" },
+        { "text": "For a work or school account on macOS or Linux, run this instead.", "code": "claude mcp add ms365 -- npx -y @softeria/ms-365-mcp-server --org-mode", "lang": "bash" },
+        { "text": "For a work or school account on Windows, run this instead.", "code": "claude mcp add ms365 -s user -- cmd /c \"npx -y @softeria/ms-365-mcp-server --org-mode\"", "lang": "bash" },
+        { "text": "Sign in before you use the tools: ask the assistant to call the `login` tool, then open the web address it shows and enter the code." }
+      ],
+      "source": { "url": "https://github.com/softeria/ms-365-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Excel MCP Server: a desktop app cannot find `uvx`.",
+      "fix": "Desktop apps often do not get your shell's PATH, mostly on macOS. Use the full path that `which uvx` prints as the command.",
+      "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Excel MCP Server: an `.xls` file does not open.",
+      "fix": "The old `.xls` format is not supported. Save the file as `.xlsx`, or convert it to CSV and use `import_csv`.",
+      "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Excel MCP Server: a workbook is refused.",
+      "fix": "Check the file size and cell limits, and check that the file is inside a folder you allowed with `--allow-dir`.",
+      "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Excel MCP Server: a formula shows null.",
+      "fix": "Look at `uncalculated` in the response. It gives the reason. The server does not guess the value of a formula it cannot work out.",
+      "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Excel MCP Server: tool names changed after an upgrade from version 1.x.",
+      "fix": "Version 2.0 renamed tools and parameters. The changelog in the repository maps the old names to the new ones.",
+      "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "limits": {
+    "items": [
+      "The largest workbook it opens is 100 MB by default (`--max-file-mb`).",
+      "One call handles at most 100,000 cells by default (`--max-cells`).",
+      "It works with `.xlsx`, `.xlsm`, `.xltx` and `.xltm` files. The old `.xls` format is not supported."
+    ],
+    "source": { "url": "https://github.com/haris-musa/excel-mcp-server", "read": "2026-12-13" }
+  },
+  "notes": "No official Excel connector found. I read Microsoft's 'Understand MCP server options in Agent 365' page (learn.microsoft.com/en-us/microsoft-agent-365/tooling-servers-overview, updated 2026-11-19): it lists Work IQ MCP and Microsoft-hosted workload servers (Copilot, Calendar, Mail, SharePoint, OneDrive, Teams, User, Word; marked legacy / preview) but NO Excel server, and those are for agents built in Copilot Studio, Foundry or GitHub Copilot CLI inside a Microsoft 365 tenant, not for adding to Claude, ChatGPT, Cursor or VS Code as far as that page says. I did not open the Work IQ MCP pages or github.com/microsoft/mcp. Vendor-partner Excel servers seen in search (Workato, Arcade, Composio) were not opened. So both connectors are community. (1) haris-musa/excel-mcp-server: about 4.4k stars, last commit 2026-12-12 (release 2.5.3), MIT, built on openpyxl, works on local files without Excel. `can`, `access`, `limits` and all `fixes` describe this one. The README does not list tool names in the part I got (areas only; trace_formula, goal_seek, read_vba, write_vba_module, delete_vba_module, import_csv, write_range are named), so no `tools` block. The README also has Codex, Gemini CLI, Devin, Streamable HTTP and Docker setups (skipped). PyPI as registry is inferred from the `uvx excel-mcp-server` command; the PyPI page was not opened. (2) softeria/ms-365-mcp-server: about 1.2k stars, last commit 2026-12-12, MIT; a general Microsoft 365 connector over Microsoft Graph whose personal tool set and `excel` preset include Excel (workbooks in OneDrive). README is 115K chars; I read the first 100K. It gives steps for Claude Desktop and Claude Code only (says to check each client's docs for Cursor and VS Code). The README does not say where the Claude Desktop config file is beyond 'Settings > Developer'. Its Excel tool names were not in the part I read. The README notes that for personal accounts, refresh tokens from the default authority are rejected from June 2026 so sessions end about an hour after login unless MS365_MCP_TENANT_ID=consumers is set: worth checking before publishing."
+}

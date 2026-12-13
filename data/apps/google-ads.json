@@ -1,0 +1,157 @@
+{
+  "slug": "google-ads",
+  "name": "Google Ads",
+  "status": "ok",
+  "jobs": ["marketing"],
+  "about": "Google Ads is Google's advertising platform for search, display, shopping and video campaigns.",
+  "summary": "Once connected, your assistant can list your Google Ads accounts, run reports on campaigns and create a few items such as assets and labels. Google publishes the connector itself. You run it on your own computer or on your own Google Cloud Run service, so the setup is for people at ease with a terminal.",
+  "connectors": [
+    {
+      "id": "google-ads-mcp",
+      "name": "Google Ads MCP server",
+      "kind": "official",
+      "maker": "Google",
+      "type": "package",
+      "package": { "registry": "pypi", "name": "google-ads-mcp" },
+      "repo": "https://github.com/googleads/google-ads-mcp",
+      "transport": "stdio",
+      "auth": "oauth",
+      "authNote": "On your own computer it uses Google Application Default Credentials: your own Google sign-in through the gcloud tool, or a service account. On Cloud Run it uses a Google OAuth Web application client and each user signs in with Google.",
+      "docs": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server",
+      "stage": "unknown",
+      "stageNote": "Google's page states no release stage. Its examples pin version 0.0.6.",
+      "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List the Google Ads accounts you can reach",
+      "Run reports on campaigns and other account data, written as Google Ads queries",
+      "Look up which fields a report can select, filter and sort by",
+      "Create assets such as text, images, YouTube videos, sitelinks, callouts and structured snippets",
+      "Upload a video from your computer to YouTube for use as an asset",
+      "Create, change and remove labels",
+      "Put labels on campaigns, ad groups, ad group criteria and customers, or take them off"
+    ],
+    "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "customers_list_accessible_customers", "does": "Lists the customer IDs you can reach." },
+      { "name": "search_search", "does": "Builds and runs Google Ads Query Language reports from structured inputs." },
+      { "name": "metadata_get_resource_metadata", "does": "Lists the fields of a resource that can be selected, filtered and sorted." },
+      { "name": "assets_create_asset", "does": "Creates standalone assets: text, image, YouTube video, sitelink, callout, structured snippet and others." },
+      { "name": "assets_upload_video_asset", "does": "Uploads a local video to YouTube. Works only when the server runs on your computer." },
+      { "name": "labels_manage_labels", "does": "Creates, updates and removes labels." },
+      { "name": "labels_manage_label_associations", "does": "Adds and removes labels on campaigns, customers, ad groups and ad group criteria." }
+    ],
+    "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "On your own computer the server signs in with Google Application Default Credentials. The sign-in command asks for the `adwords` and `cloud-platform` scopes.",
+      "It reads account data and can make a small set of changes: assets and labels. It cannot create or change campaigns, ad groups, ads, budgets or bids.",
+      "Every change runs first as a dry run. The server returns the proposed changes with a checksum, and the change is made only after you approve and the assistant calls the tool again with that checksum.",
+      "You can make it read-only by switching off the `labels` and `assets` tool groups in its `tools_config.yaml` file.",
+      "You need a Google Cloud project with the Google Ads API enabled. That gives Test access. Work on live accounts needs the Explorer, Basic or Standard access level.",
+      "To reach client accounts through a manager account, set `GOOGLE_ADS_LOGIN_CUSTOMER_ID` (10 digits, no hyphens).",
+      "The server adds `google-ads-mcp/VERSION` to a header on its calls to Google, as usage data."
+    ],
+    "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "cursor",
+      "connector": "google-ads-mcp",
+      "label": "vendor-docs",
+      "needs": "Python 3.11 or newer, pipx, the gcloud tool and a Google Cloud project with the Google Ads API enabled.",
+      "steps": [
+        { "text": "Sign in with the gcloud tool to create your credentials file. Replace YOUR_CLIENT_JSON_FILE with the OAuth client JSON file from your Google Cloud project.", "code": "gcloud auth application-default login \\\n  --scopes=https://www.googleapis.com/auth/adwords,https://www.googleapis.com/auth/cloud-platform \\\n  --client-id-file=YOUR_CLIENT_JSON_FILE", "lang": "bash" },
+        { "text": "Put this in `.cursor/mcp.json`. Replace PATH_TO_CREDENTIALS_JSON and YOUR_PROJECT_ID with your own values.", "code": "{\n  \"mcpServers\": {\n    \"google-ads-mcp\": {\n      \"command\": \"pipx\",\n      \"args\": [\n        \"run\",\n        \"--spec\",\n        \"git+https://github.com/googleads/google-ads-mcp.git\",\n        \"google-ads-mcp\"\n      ],\n      \"env\": {\n        \"GOOGLE_APPLICATION_CREDENTIALS\": \"PATH_TO_CREDENTIALS_JSON\",\n        \"GOOGLE_CLOUD_PROJECT\": \"YOUR_PROJECT_ID\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "If you work through a manager account, add this line to the `env` part with your manager customer ID.", "code": "\"GOOGLE_ADS_LOGIN_CUSTOMER_ID\": \"YOUR_MANAGER_CUSTOMER_ID\"", "lang": "json" },
+        { "text": "Ask a first question, for example: What customers do I have access to?" }
+      ],
+      "source": { "url": "https://github.com/googleads/google-ads-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "google-ads-mcp",
+      "label": "vendor-docs",
+      "needs": "Your own copy of the server running on Google Cloud Run. Google's page has the deploy steps. CLOUD_RUN_SERVICE_HOST below is the address of that service.",
+      "steps": [
+        { "text": "Run this command. Replace CLOUD_RUN_SERVICE_HOST with your service address.", "code": "claude mcp add --transport http google-ads-mcp https://CLOUD_RUN_SERVICE_HOST/mcp", "lang": "bash" },
+        { "text": "Or add this to `~/.claude.json` (for you) or `.mcp.json` (for the project). Keep the `\"type\": \"http\"` line.", "code": "{\n  \"mcpServers\": {\n    \"google-ads-mcp\": {\n      \"type\": \"http\",\n      \"url\": \"https://CLOUD_RUN_SERVICE_HOST/mcp\"\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "google-ads-mcp",
+      "label": "vendor-docs",
+      "needs": "Your own copy of the server running on Google Cloud Run. Google's page has the deploy steps.",
+      "steps": [
+        { "text": "Open the connector settings in Claude and add a custom connector." },
+        { "text": "Point it to your service address with `/mcp` at the end. Google's example looks like this.", "code": "https://google-ads-mcp-xyz-uc.a.run.app/mcp", "lang": "text" },
+        { "text": "Leave the optional OAuth client ID and client secret fields empty. Claude then registers itself with the server and you sign in with Google." }
+      ],
+      "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "google-ads-mcp",
+      "label": "vendor-docs",
+      "needs": "Your own copy of the server running on Google Cloud Run. Google's page has the deploy steps.",
+      "steps": [
+        { "text": "Open the connector settings in ChatGPT and add a custom connector." },
+        { "text": "Point it to your service address with `/mcp` at the end. Google's example looks like this.", "code": "https://google-ads-mcp-xyz-uc.a.run.app/mcp", "lang": "text" },
+        { "text": "Leave the optional OAuth client ID and client secret fields empty. ChatGPT then registers itself with the server and you sign in with Google." }
+      ],
+      "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You get `AuthorizationError.CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION`.",
+      "fix": "Your Google Cloud project has no production access to the Google Ads API. A new project has Test access only. Live accounts need the Explorer, Basic or Standard access level.",
+      "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in on your Cloud Run copy fails with `redirect_uri_mismatch`.",
+      "fix": "Add `https://<host>/auth/callback` as an authorized redirect URI on your OAuth Web client, where `<host>` is your service address.",
+      "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Tools are missing after an upgrade.",
+      "fix": "Version 0.0.6 added a prefix to tool names, for example `search_search`. Use the new names, or set an empty prefix in the tools config to keep the old ones.",
+      "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The read tools disappeared after you edited `tools_config.yaml`.",
+      "fix": "Once you list any tool group, every group you leave out is switched off. List every group you want on.",
+      "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in from a web connector breaks at the token step.",
+      "fix": "Do not type the server's own client secret into the web connector. Leave the client ID and client secret fields empty.",
+      "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "What can the google-ads-mcp server do?",
+      "What customers do I have access to?",
+      "How is my campaign performance this week?"
+    ],
+    "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "It cannot link assets to campaigns, and it cannot create or change campaigns, ad groups, ads, budgets or bids.",
+      "Video upload works only when the server runs on your own computer. The uploaded video must finish processing before it can be used.",
+      "On a Cloud Run copy, an image sent as base64 can be at most 20 MB.",
+      "Changing a label link and labels on single ads are not supported."
+    ],
+    "source": { "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "read": "2026-12-13" }
+  },
+  "notes": "Pages read 2026-12-13: developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server (twice), github.com/googleads/google-ads-mcp README (twice), code.claude.com/docs/en/mcp (to check file names). GAPS AND DOUBTS: (1) Google's docs page and the README both name `~/.claude/settings.json` as the Claude Code file for the local mcpServers block. Anthropic's Claude Code docs read today list only `~/.claude.json` and `.mcp.json` for MCP servers. Because of this conflict NO local Claude Code block was written; the Claude Code block here is Google's remote (Cloud Run) one. (2) The README also names `.vscode/mcp.json` for the same mcpServers JSON; I could not confirm VS Code accepts that key, so no VS Code block. (3) Cursor block is from the README (main branch, installs from git). The docs page gives a pinned PyPI variant instead: args run --spec google-ads-mcp==0.0.6 google-ads-mcp, with Python 3.10+ (README says 3.11+). (4) README on main lists two more tools not on the docs page: criteria_manage_negative_keywords and criteria_manage_shared_negative_sets; left out because the docs page pins 0.0.6. (5) Claude and ChatGPT blocks: Google's page says only 'connector settings' with no menu names, and both need a self-run Cloud Run deployment (6 deploy steps on the page, not copied here). The sentence 'registers itself with the server' is my plain wording for 'dynamic client registration or CIMD'. (6) Latest commit date not visible on the repo page; repo is not archived. (7) The docs page says developer tokens were being sunset on 2026-09-09; not stated in the file. (8) No community connectors listed because an official one exists. (9) Nobody on our team ran these steps."
+}

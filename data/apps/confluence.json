@@ -1,0 +1,195 @@
+{
+  "slug": "confluence",
+  "name": "Confluence",
+  "status": "ok",
+  "jobs": ["notes-docs"],
+  "about": "Confluence is Atlassian's app for team pages, wikis, whiteboards and shared documents.",
+  "summary": "Once connected, your assistant can search Confluence with CQL, read pages and comments, create and update pages, and add comments and labels, using your own Confluence permissions.",
+  "connectors": [
+    {
+      "id": "confluence-atlassian",
+      "name": "Atlassian MCP server",
+      "kind": "official",
+      "maker": "Atlassian",
+      "type": "hosted",
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your Atlassian account (OAuth 2.1) and select the sites and workspaces the assistant may use. You can pick more than one site if they are in the same organization. Sign-in with an API token also exists, only if your organization admin has turned it on.",
+      "docs": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/",
+      "stage": "unknown",
+      "stageNote": "The docs name no release stage. This is version 2 of the server. Atlassian says that on March 1, 2027 any setup still on version 1 will start to use the version 2 tools.",
+      "cost": "The docs name no plan. They say enriched search and context tools called through Atlassian MCP use Rovo credits.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+    },
+    {
+      "id": "confluence-mcp-atlassian-community",
+      "name": "mcp-atlassian",
+      "kind": "community",
+      "maker": "sooperset (GitHub)",
+      "type": "package",
+      "package": { "registry": "pypi", "name": "mcp-atlassian" },
+      "repo": "https://github.com/sooperset/mcp-atlassian",
+      "transport": "stdio",
+      "auth": "token",
+      "authNote": "Needs your Confluence address, your email and an Atlassian API token that you create yourself. For Server or Data Center it uses a Personal Access Token instead.",
+      "docs": "https://github.com/sooperset/mcp-atlassian",
+      "stage": "unknown",
+      "stageNote": "The README says it is not an official Atlassian product. It supports Confluence Cloud and Confluence Server/Data Center version 6.0 and later.",
+      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search Confluence content with CQL",
+      "Read a page, blog post, live doc, whiteboard, database or folder",
+      "List the spaces you can reach and the content in a space",
+      "Create a page, blog post, live doc, whiteboard, database or folder",
+      "Update a page, whiteboard or database",
+      "Read comments, add a comment or a reply, and resolve or reopen a comment",
+      "Add labels to content",
+      "Copy, move, archive or unarchive content",
+      "See the version history of a page and compare two versions",
+      "Export content as PDF or Word and get a download link"
+    ],
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "searchConfluence", "does": "Searches Confluence content with CQL." },
+      { "name": "getConfluenceContent", "does": "Reads Confluence content such as a page, blog, live doc, comment, whiteboard, embed, database or folder." },
+      { "name": "listConfluenceSpaces", "does": "Lists the spaces the caller can reach." },
+      { "name": "listConfluenceContent", "does": "Lists content of one type inside a single space." },
+      { "name": "createConfluenceContent", "does": "Creates a page, blog post, live doc, whiteboard, database, embed, smart link or folder." },
+      { "name": "updateConfluenceContent", "does": "Updates docs, whiteboards or databases, by replacing the whole body or by small edits." },
+      { "name": "listConfluenceComments", "does": "Lists comments on a page or blog post." },
+      { "name": "createConfluenceComment", "does": "Creates a footer or inline comment on a page or blog post, or replies to one." },
+      { "name": "updateConfluenceCommentResolution", "does": "Resolves or reopens a footer or inline comment." },
+      { "name": "addLabelsToConfluenceContent", "does": "Adds labels to any content." },
+      { "name": "moveConfluenceContent", "does": "Moves a page, whiteboard, database, folder or embed to a new parent or position." },
+      { "name": "archiveConfluenceContent", "does": "Archives a single content item." },
+      { "name": "listConfluenceContentVersions", "does": "Shows the version history of a page, live doc or blog post, newest first." },
+      { "name": "exportConfluenceContent", "does": "Exports content as PDF or Word and returns a download link." },
+      { "name": "createConfluenceSpace", "does": "Creates a space." }
+    ],
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Confluence tools are sorted into three permission groups: read_confluence, write_confluence and search_confluence. Organization admins grant or revoke access per group.",
+      "Each group has its own scope: `read:confluence:agent-interface`, `write:confluence:agent-interface` and `search:confluence:agent-interface`.",
+      "The write group can do more than edit text. Its tools can also create spaces, change who may see or edit content, and turn a page's public link on or off.",
+      "All three Confluence groups work with OAuth 2.1 sign-in and with API token sign-in.",
+      "Four beta tools in the write group (infographics and interactive visualizations for a page) are marked Enriched. Atlassian says Enriched tools use Rovo credits, and that beta ones start to use credits once they leave beta.",
+      "The server shows the assistant a small set of main tools first. The assistant finds and runs the other tools when it needs them."
+    ],
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "confluence-atlassian",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app. Atlassian's steps are written for Claude Desktop.",
+      "steps": [
+        { "text": "Open Claude Desktop." },
+        { "text": "Go to Settings, then Extensions." },
+        { "text": "Select Browse extensions, then select Plugins." },
+        { "text": "Search for Atlassian and install it." },
+        { "text": "Or, instead of the steps above, add this to your config file. Atlassian's page does not say which file.", "code": "{\n  \"mcpServers\": {\n    \"atlassian\": {\n      \"url\": \"https://mcp.atlassian.com/v2/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Sign in when the Atlassian sign-in starts, and select the sites and workspaces you want the assistant to use." }
+      ],
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "confluence-atlassian",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Run this command in your terminal.", "code": "claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp", "lang": "bash" },
+        { "text": "Open a Claude Code session and run `/mcp` to sign in." },
+        { "text": "When you sign in, select the sites and workspaces you want the assistant to use." }
+      ],
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "confluence-atlassian",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Go to Atlassian plugin for Cursor with MCP on the Cursor Marketplace." },
+        { "text": "Select Add to Cursor." },
+        { "text": "Sign in when the Atlassian sign-in starts, and select the sites and workspaces you want the assistant to use." }
+      ],
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "confluence-atlassian",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Open the Extensions view and enter `@mcp Atlassian` in the search field." },
+        { "text": "Select the Atlassian MCP server from the gallery." },
+        { "text": "Select Install." },
+        { "text": "Sign in when the Atlassian sign-in starts, and select the sites and workspaces you want the assistant to use." }
+      ],
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "confluence-mcp-atlassian-community",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app, and an Atlassian API token. The config runs the server with `uvx`.",
+      "steps": [
+        { "text": "Go to https://id.atlassian.com/manage-profile/security/api-tokens and create a token." },
+        { "text": "Add this to your Claude Desktop MCP configuration. Put in your own Confluence address, email and token. The Jira lines are for Jira.", "code": "{\n  \"mcpServers\": {\n    \"mcp-atlassian\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-atlassian\"],\n      \"env\": {\n        \"JIRA_URL\": \"https://your-company.atlassian.net\",\n        \"JIRA_USERNAME\": \"your.email@company.com\",\n        \"JIRA_API_TOKEN\": \"your_api_token\",\n        \"CONFLUENCE_URL\": \"https://your-company.atlassian.net/wiki\",\n        \"CONFLUENCE_USERNAME\": \"your.email@company.com\",\n        \"CONFLUENCE_API_TOKEN\": \"your_api_token\"\n      }\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "confluence-mcp-atlassian-community",
+      "label": "vendor-docs",
+      "needs": "An Atlassian API token. The config runs the server with `uvx`.",
+      "steps": [
+        { "text": "Go to https://id.atlassian.com/manage-profile/security/api-tokens and create a token." },
+        { "text": "Add this to your Cursor MCP configuration. Put in your own Confluence address, email and token. The Jira lines are for Jira.", "code": "{\n  \"mcpServers\": {\n    \"mcp-atlassian\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-atlassian\"],\n      \"env\": {\n        \"JIRA_URL\": \"https://your-company.atlassian.net\",\n        \"JIRA_USERNAME\": \"your.email@company.com\",\n        \"JIRA_API_TOKEN\": \"your_api_token\",\n        \"CONFLUENCE_URL\": \"https://your-company.atlassian.net/wiki\",\n        \"CONFLUENCE_USERNAME\": \"your.email@company.com\",\n        \"CONFLUENCE_API_TOKEN\": \"your_api_token\"\n      }\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The assistant gives no answer about Confluence.",
+      "fix": "The tools may not be enabled or the session may not be authorized. Run the connection steps again and enable the Confluence tools.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You get access denied or other errors.",
+      "fix": "You may not have enough site or product permissions. Confirm in Atlassian Admin that you have access to Confluence.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Results are empty or only partial.",
+      "fix": "The token may have expired or scopes may be missing. Sign in again and check the scopes you approve during login.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in loops or you get a redirect error.",
+      "fix": "The browser may be blocking pop-ups or the redirect address. Allow `http://localhost:3334` in your browser and firewall settings.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The assistant opens a page from the wrong site, or cannot reach a site you have access to.",
+      "fix": "If the same page title exists on more than one connected site, include the site name or paste the URL in your request. If a site is missing, you did not select it when you connected: disconnect, reconnect and select it.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Summarize the Q2 planning page."
+    ],
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+  },
+  "notes": "Same connector and same pages as jira.json (read 2026-12-13 on support.atlassian.com/atlassian-ai-gateway/docs/: get-started-with-the-atlassian-remote-mcp-server, supported-tools, set-up-clients, troubleshoot-and-verify-your-setup, authentication-and-authorization). can, tools and access hold Confluence-only facts from the Confluence section of the supported-tools page. That page lists no delete group for Confluence. No chatgpt block: ChatGPT is listed as supported but no steps are given. The Claude Desktop config snippet names no file. No rate limits page was read. Stage is 'unknown' because the docs name none. Community connector sooperset/mcp-atlassian: repo not archived, last push 2026-12-13, about 6,200 stars; a vscode block was not written because the README says 'GitHub Copilot' without naming VS Code or its file format; its docs site (mcp-atlassian.soomiles.com) was not opened. Only one example prompt in the vendor docs is about Confluence."
+}

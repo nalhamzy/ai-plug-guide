@@ -1,0 +1,201 @@
+{
+  "slug": "twilio",
+  "name": "Twilio",
+  "status": "ok",
+  "jobs": [
+    "sales-support",
+    "code-data"
+  ],
+  "about": "Twilio is a service that developers use to send text messages, make calls and send email from their own software.",
+  "summary": "Twilio's hosted connector gives your assistant Twilio's API documentation, so it can answer how-to questions with the right endpoints and parameters. It is read only and does not touch your Twilio account: it cannot send a message. A separate package from Twilio's labs team can call the Twilio API with your own API key.",
+  "connectors": [
+    {
+      "id": "twilio-docs-mcp",
+      "name": "Twilio Docs MCP server",
+      "kind": "official",
+      "maker": "Twilio",
+      "type": "hosted",
+      "url": "https://mcp.twilio.com/docs",
+      "transport": "http",
+      "auth": "none",
+      "authNote": "No Twilio account, Account SID or API key is needed or accepted. It only searches and returns documentation.",
+      "docs": "https://www.twilio.com/docs/ai/mcp",
+      "stage": "beta",
+      "stageNote": "Public Beta. Twilio says features may change and that Public Beta products are not covered by the Twilio Support Terms or the Twilio Service Level Agreement.",
+      "source": {
+        "url": "https://www.twilio.com/docs/ai/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "twilio-alpha-mcp",
+      "name": "Twilio MCP (twilio-labs)",
+      "kind": "official",
+      "maker": "Twilio (twilio-labs, Twilio Alpha)",
+      "type": "package",
+      "package": {
+        "registry": "npm",
+        "name": "@twilio-alpha/mcp"
+      },
+      "repo": "https://github.com/twilio-labs/mcp",
+      "transport": "stdio",
+      "auth": "api-key",
+      "authNote": "Runs on your own computer and exposes Twilio's public API as tools. You give it your Account SID with a Twilio API key and secret, in the form ACCOUNT_SID/API_KEY:API_SECRET.",
+      "docs": "https://github.com/twilio-labs/mcp",
+      "stage": "unknown",
+      "source": {
+        "url": "https://github.com/twilio-labs/mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search Twilio's API documentation with a plain question",
+      "Return the full parameter and response details for an API operation",
+      "Search Twilio docs and support articles",
+      "Search Twilio SendGrid docs and support articles",
+      "Search Twilio Segment docs"
+    ],
+    "source": {
+      "url": "https://www.twilio.com/docs/ai/mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "twilio__search",
+        "does": "Takes a plain-language question and returns ranked API operations, documentation articles and their IDs."
+      },
+      {
+        "name": "twilio__retrieve",
+        "does": "Takes one or more IDs from the search results and returns the full parameter and response schemas."
+      }
+    ],
+    "source": {
+      "url": "https://www.twilio.com/docs/ai/mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "The docs server needs no sign-in and no credentials.",
+      "It is read only. It does not connect to a Twilio account and does not run API calls, so it cannot send an SMS or make any other request for you.",
+      "It covers only Twilio's public API specs and public documentation."
+    ],
+    "source": {
+      "url": "https://www.twilio.com/docs/ai/mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "twilio-docs-mcp",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "Open the Twilio connector, or search for Twilio in the connectors directory in the Claude web, desktop or mobile app.",
+          "code": "https://claude.com/connectors/twilio",
+          "lang": "text"
+        },
+        {
+          "text": "To check it works, ask a Twilio question, such as: How do I send an SMS with Twilio?"
+        }
+      ],
+      "source": {
+        "url": "https://www.twilio.com/docs/ai/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "twilio-docs-mcp",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "Run this command.",
+          "code": "claude mcp add --transport http twilio-docs https://mcp.twilio.com/docs",
+          "lang": "bash"
+        },
+        {
+          "text": "Check that it was added.",
+          "code": "claude mcp list",
+          "lang": "bash"
+        },
+        {
+          "text": "Ask a Twilio question, such as: How do I send an SMS with Twilio? The answer should name specific endpoints, and `twilio__search` should be called."
+        }
+      ],
+      "source": {
+        "url": "https://www.twilio.com/docs/ai/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "twilio-docs-mcp",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "Install the Twilio plugin from the Cursor marketplace. Or in Composer (Command+I or Control+I), run this.",
+          "code": "/add-plugin twilio-developer-kit",
+          "lang": "text"
+        },
+        {
+          "text": "To add the server by hand instead, go to Cursor Settings > MCP Servers and add this.",
+          "code": "{\n  \"mcpServers\": {\n    \"twilio-docs\": {\n      \"url\": \"https://mcp.twilio.com/docs\"\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Ask a Twilio question, such as: How do I send an SMS with Twilio? The answer should name specific endpoints."
+        }
+      ],
+      "source": {
+        "url": "https://www.twilio.com/docs/ai/mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "With the twilio-labs package, the assistant gets too many tools to work well.",
+      "fix": "Load only the APIs you need with the `--services` or `--tags` options.",
+      "source": {
+        "url": "https://github.com/twilio-labs/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The twilio-labs package fails to sign in.",
+      "fix": "Check that the credentials are in the form ACCOUNT_SID/API_KEY:API_SECRET and that the key has the permissions it needs.",
+      "source": {
+        "url": "https://github.com/twilio-labs/mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "How do I send an SMS with Twilio?"
+    ],
+    "source": {
+      "url": "https://www.twilio.com/docs/ai/mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "limits": {
+    "items": [
+      "Read only. It does not run API calls.",
+      "Only public API specs are included.",
+      "Search returns the latest API version unless you filter for another one. For example, Programmable Messaging search returns v1 unless you filter for v2010.",
+      "Twilio says tools that can call Twilio APIs with a sign-in are planned, not available yet."
+    ],
+    "source": {
+      "url": "https://www.twilio.com/docs/ai/mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "Pages read 2026-12-13 (WebFetch): twilio.com/docs/ai/mcp and github.com/twilio-labs/mcp (README). GitHub API for twilio-labs/mcp: not archived, last push 2026-02-14, 114 stars. NOTES: (1) The official hosted server is documentation only. Readers who search 'connect Twilio to Claude' may expect to send texts; the page says execute-ready tools with OAuth are on the roadmap. The editor should decide whether a docs-only connector is enough for a page; I judged it meets rule 7 (one connector, three assistants with steps, five things it can do) but it is thin. (2) The twilio-labs package is published in Twilio's own labs organisation with 'Twilio Alpha' branding and its README calls the servers 'our official ones', so I marked it official; the README has no stage or support statement. Its README gives one generic config block (command npx, args -y, @twilio-alpha/mcp, YOUR_ACCOUNT_SID/YOUR_API_KEY:YOUR_API_SECRET) and names no assistant, so I wrote NO steps for it. (3) The twilio.com page came through a summarising reader; the Cursor marketplace address it gave is cursor.com/marketplace/twilio. The page also covers OpenCode, Codex, Figma Make and Replit (not version 1). No VS Code or ChatGPT steps on the page. (4) The page has no troubleshooting section; the two fixes are from the twilio-labs README. (5) No rate limits stated. No community connectors listed."
+}

@@ -1,0 +1,194 @@
+{
+  "slug": "google-search-console",
+  "name": "Google Search Console",
+  "status": "ok",
+  "jobs": ["marketing"],
+  "about": "Google Search Console is Google's free tool that shows how a website performs in Google Search.",
+  "summary": "Once connected, your assistant can read your search queries, clicks and positions, compare two periods, check whether pages are indexed and list your sitemaps. Both connectors listed here are made by community developers, not by Google. They run on your own computer.",
+  "connectors": [
+    {
+      "id": "mcp-search-console",
+      "name": "mcp-search-console (mcp-gsc)",
+      "kind": "community",
+      "maker": "Amin Foroutan",
+      "type": "package",
+      "package": { "registry": "pypi", "name": "mcp-search-console" },
+      "repo": "https://github.com/AminForou/mcp-gsc",
+      "transport": "stdio",
+      "auth": "oauth",
+      "authNote": "You create your own Google OAuth client (type Desktop app) and sign in through the browser on first use. The sign-in is then saved on your computer. A service account key is the other option, for automation or teams.",
+      "docs": "https://github.com/AminForou/mcp-gsc",
+      "stage": "unknown",
+      "stageNote": "Version 0.6.0 was released on 9 December 2026. The readme states no release stage.",
+      "cost": "Free and open source (MIT licence). The readme also points to a separate hosted version at advancedgsc.com with no price given.",
+      "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+    },
+    {
+      "id": "mcp-server-gsc",
+      "name": "mcp-server-gsc",
+      "kind": "community",
+      "maker": "ahonn (GitHub)",
+      "type": "package",
+      "package": { "registry": "npm", "name": "mcp-server-gsc" },
+      "repo": "https://github.com/ahonn/mcp-server-gsc",
+      "transport": "stdio",
+      "auth": "oauth",
+      "authNote": "You create your own Google OAuth client (type Desktop app) and run a login command once. The login is saved to `~/.config/mcp-server-gsc/oauth-token.json`. A service account key file is the other option. Read-only by default: it asks for the `webmasters.readonly` scope unless you set `GSC_ALLOW_WRITE=true`.",
+      "docs": "https://github.com/ahonn/mcp-server-gsc",
+      "stage": "unknown",
+      "source": { "url": "https://github.com/ahonn/mcp-server-gsc", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List your Search Console properties and show details of one site",
+      "Show top queries and pages with clicks, impressions, click rate and position",
+      "Compare two date ranges",
+      "Filter search data by country, device, query or page",
+      "Show the queries that bring visits to one page",
+      "Show clicks and impressions from AI Overviews and AI Mode",
+      "Look into a traffic drop: which pages and queries lost visits, plus an index check",
+      "Check the crawl and index status of a URL, or of up to 10 URLs at once",
+      "List sitemaps with their errors and warnings",
+      "Submit or delete a sitemap, only after you switch on write access"
+    ],
+    "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "get_capabilities", "does": "Lists all tools and the sign-in status. Call it first when unsure." },
+      { "name": "list_properties", "does": "Shows all your Search Console properties." },
+      { "name": "get_site_details", "does": "Shows details about one site." },
+      { "name": "get_search_analytics", "does": "Top queries and pages with clicks, impressions, CTR and position." },
+      { "name": "get_performance_overview", "does": "A summary of how the site performs." },
+      { "name": "compare_search_periods", "does": "Compares two date ranges." },
+      { "name": "get_search_by_page_query", "does": "The queries that drive traffic to one page." },
+      { "name": "get_advanced_search_analytics", "does": "Search data filtered by country, device, query or page." },
+      { "name": "get_ai_performance", "does": "Clicks and impressions from AI Overviews and AI Mode, with the AI share." },
+      { "name": "diagnose_traffic_drop", "does": "One call that finds the losing pages and queries and checks indexing." },
+      { "name": "inspect_url_enhanced", "does": "Detailed crawl and index status for a URL." },
+      { "name": "batch_url_inspection", "does": "Inspects up to 10 URLs at once." },
+      { "name": "check_indexing_issues", "does": "Checks several URLs for indexing problems." },
+      { "name": "list_sitemaps_enhanced", "does": "Sitemap details, with errors and warnings." },
+      { "name": "manage_sitemaps", "does": "Submits or deletes sitemaps." }
+    ],
+    "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "mcp-search-console is read-only by default. It asks Google for the `webmasters.readonly` scope.",
+      "Setting `GSC_ALLOW_WRITE=true` switches on `submit_sitemap`. Setting `GSC_ALLOW_DESTRUCTIVE=true` also switches on `add_site`, `delete_site` and `delete_sitemap`. Either setting moves the server to the write scope, and you are asked to sign in again once.",
+      "You sign in with your own Google account through an OAuth client that you create in your own Google Cloud project, with the Search Console API enabled.",
+      "With a service account, you add the service account's email to your property in Search Console under Settings > Users and permissions with Full access.",
+      "The server runs on your own computer. Write actions have a `dry_run` option and are recorded in a `writes.log` file.",
+      "The readme says its optional network mode (SSE transport) has no sign-in of its own."
+    ],
+    "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "mcp-search-console",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app. The readme says it does not work on the claude.ai website.",
+      "steps": [
+        { "text": "Go to Google Cloud Console and create or select a project." },
+        { "text": "Enable the Search Console API." },
+        { "text": "Go to Credentials, then Create Credentials, then OAuth client ID." },
+        { "text": "Configure the OAuth consent screen, select Desktop app and click Create." },
+        { "text": "Download the JSON file and save it somewhere permanent, for example `~/Documents/client_secrets.json`." },
+        { "text": "Short way: download the file `mcp-search-console-<version>.mcpb` from the latest release on GitHub. Double-click it, or drag it into Claude Desktop under Settings > Extensions. In the install window choose your OAuth client secrets file. Leave Allow add/delete tools off unless you need those tools. Then go to the last step." },
+        { "text": "Long way: install uv with these three commands, then check it with `uv --version`.", "code": "# 1. Download and install\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n\n# 2. Activate in the current Terminal session\nsource $HOME/.local/bin/env\n\n# 3. Make it permanent for all future sessions\necho 'source $HOME/.local/bin/env' >> ~/.zshrc", "lang": "bash" },
+        { "text": "Find the full path of uvx. On macOS or Linux run `which uvx`. On Windows run `Get-Command uvx | Select-Object -ExpandProperty Source`." },
+        { "text": "Add this to `~/Library/Application Support/Claude/claude_desktop_config.json`. Put your uvx path in place of /FULL/PATH/TO/uvx and the full path of your JSON file in place of /full/path/to/client_secrets.json.", "code": "{\n  \"mcpServers\": {\n    \"gscServer\": {\n      \"command\": \"/FULL/PATH/TO/uvx\",\n      \"args\": [\"mcp-search-console\"],\n      \"env\": {\n        \"GSC_OAUTH_CLIENT_SECRETS_FILE\": \"/full/path/to/client_secrets.json\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Fully quit Claude Desktop and open it again." },
+        { "text": "Ask: List my GSC properties. A browser window opens for the Google sign-in the first time." }
+      ],
+      "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "mcp-search-console",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Go to Google Cloud Console and create or select a project." },
+        { "text": "Enable the Search Console API." },
+        { "text": "Go to Credentials, then Create Credentials, then OAuth client ID." },
+        { "text": "Configure the OAuth consent screen, select Desktop app and click Create." },
+        { "text": "Download the JSON file and save it somewhere permanent, for example `~/Documents/client_secrets.json`." },
+        { "text": "Install uv with these three commands, then check it with `uv --version`.", "code": "# 1. Download and install\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n\n# 2. Activate in the current Terminal session\nsource $HOME/.local/bin/env\n\n# 3. Make it permanent for all future sessions\necho 'source $HOME/.local/bin/env' >> ~/.zshrc", "lang": "bash" },
+        { "text": "Find the full path of uvx. On macOS or Linux run `which uvx`. On Windows run `Get-Command uvx | Select-Object -ExpandProperty Source`." },
+        { "text": "Add this to `~/.cursor/mcp.json`. Put your uvx path in place of /FULL/PATH/TO/uvx and the full path of your JSON file in place of /full/path/to/client_secrets.json.", "code": "{\n  \"mcpServers\": {\n    \"gscServer\": {\n      \"command\": \"/FULL/PATH/TO/uvx\",\n      \"args\": [\"mcp-search-console\"],\n      \"env\": {\n        \"GSC_OAUTH_CLIENT_SECRETS_FILE\": \"/full/path/to/client_secrets.json\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Fully quit Cursor and open it again." },
+        { "text": "Ask: List my GSC properties. A browser window opens for the Google sign-in the first time." },
+        { "text": "Other way: search for `mcp-search-console` in the Cursor Marketplace and install it there, then set up your credentials as in the first five steps." }
+      ],
+      "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "mcp-server-gsc",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop, Node.js 18 or later and a Google Cloud project with the Search Console API enabled.",
+      "steps": [
+        { "text": "Open the Google Cloud Console and create or select a project." },
+        { "text": "Enable the Search Console API." },
+        { "text": "Go to APIs & Services > Credentials." },
+        { "text": "Create an OAuth client ID of type Desktop app." },
+        { "text": "Download the client JSON file." },
+        { "text": "Run this login command with the path of that file.", "code": "npx mcp-server-gsc auth login --client-secret /path/to/client_secret.json", "lang": "bash" },
+        { "text": "Approve access in the browser." },
+        { "text": "Add this to your Claude Desktop config. If you signed in with the login command above, remove the `env` part. Keep it only when you use a service account key file.", "code": "{\n  \"mcpServers\": {\n    \"gsc\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"mcp-server-gsc\"],\n      \"env\": {\n        \"GOOGLE_APPLICATION_CREDENTIALS\": \"/path/to/credentials.json\"\n      }\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/ahonn/mcp-server-gsc", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You see `spawn uvx ENOENT` or `command not found: uvx`.",
+      "fix": "The assistant cannot find uvx. In your config, replace `\"command\": \"uvx\"` with the full path to uvx.",
+      "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+    },
+    {
+      "problem": "`uv --version` says command not found right after installing.",
+      "fix": "Run `source $HOME/.local/bin/env` in the current Terminal window, then add that line to `~/.zshrc`.",
+      "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in fails or the credentials file is not found.",
+      "fix": "Use the full path to the credentials file in your config, not just the file name.",
+      "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+    },
+    {
+      "problem": "It does not show up on the claude.ai website.",
+      "fix": "The server runs on your own computer, so it works in the Claude Desktop app only, not in claude.ai in a browser.",
+      "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The tools still do not appear after you changed the config.",
+      "fix": "Check that the file paths are full paths, fully quit and reopen the app, then ask the assistant to call `get_capabilities` to see the sign-in status.",
+      "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "List all my GSC properties and tell me which ones have the most pages indexed.",
+      "Check these pages for indexing issues: mywebsite.com/product, mywebsite.com/services, mywebsite.com/about",
+      "Compare my site's performance between January and February. What queries improved the most?",
+      "Analyze queries with high impressions but positions below 10, filtered to mobile traffic in the US only.",
+      "How much of my traffic comes from AI Overviews and AI Mode? Which pages get the most AI impressions?"
+    ],
+    "source": { "url": "https://github.com/AminForou/mcp-gsc", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "mcp-server-gsc notes that Google allows 2,000 URL inspections per site per day and 600 per minute.",
+      "Its batch URL check takes up to 100 URLs and returns partial results if Google reports a quota error.",
+      "Hourly data covers up to 10 days.",
+      "Query totals can be lower than property totals, because Google does not report anonymized queries.",
+      "Request indexing is not available through the API."
+    ],
+    "source": { "url": "https://github.com/ahonn/mcp-server-gsc", "read": "2026-12-13" }
+  },
+  "notes": "NO OFFICIAL CONNECTOR FOUND: web search today for a Google-published Search Console MCP server returned only third-party projects; Google's Workspace MCP page (developers.google.com/workspace/guides/configure-mcp-servers) does not list Search Console. I did not find a Google page that says 'there is none', so the summary only says the two listed are community-made. Pages read 2026-12-13: github.com/AminForou/mcp-gsc (README twice, commits page: latest commit 9 Dec 2026 'Release 0.6.0', 2.4k stars, 310 forks, not archived), pypi.org/project/mcp-search-console (0.6.0, 9 Dec 2026, author Amin Foroutan, homepage = the repo), github.com/ahonn/mcp-server-gsc (README, commits page: latest commit 24 Nov 2026, 293 stars, not archived). GAPS: (1) ahonn/mcp-server-gsc has only 293 stars; 'widely used' is doubtful, the editor may cut it. It is kept as the Node.js option with a read-only default. Its maker's real name was not on the page. (2) can/tools/access describe mcp-search-console only (readme says 'all 23 tools' but its table lists 17; four write tools appear only in the write-access section). mcp-server-gsc has 19 tools of its own (search_analytics, compare_periods, diagnose_site, detect_quick_wins, index_inspect, batch_url_inspect, list_sitemaps and others), not listed. (3) limits are from the mcp-server-gsc readme; the two Google quota numbers are that readme's claim, not read on a Google page. (4) The uv install commands in the readme are for macOS (zsh); the readme gives no Windows install command. The Claude Desktop config path given is the macOS one only. (5) mcp-server-gsc readme does not name the Claude Desktop config file path. Its Claude Code command is only for a self-deployed Cloudflare Worker, so no Claude Code block. (6) No VS Code, ChatGPT or Claude Code steps in either readme (mcp-gsc mentions ChatGPT only for its separate hosted product at advancedgsc.com/mcp, which I did not open). (7) Nobody on our team ran these steps."
+}

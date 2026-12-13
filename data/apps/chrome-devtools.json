@@ -1,0 +1,142 @@
+{
+  "slug": "chrome-devtools",
+  "name": "Chrome DevTools",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Chrome DevTools is the set of developer tools built into the Google Chrome browser for inspecting and debugging web pages.",
+  "summary": "Once connected, your assistant can control a live Chrome browser on your computer, open pages, click and fill forms, read console and network activity and measure page performance.",
+  "connectors": [
+    {
+      "id": "chrome-devtools-mcp",
+      "name": "Chrome DevTools for agents (chrome-devtools-mcp)",
+      "kind": "official",
+      "maker": "Google",
+      "type": "package",
+      "package": { "registry": "npm", "name": "chrome-devtools-mcp" },
+      "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "transport": "stdio",
+      "auth": "none",
+      "authNote": "No account or key. It runs on your computer with npx and starts Chrome when a tool needs a browser.",
+      "docs": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "stage": "unknown",
+      "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Open a web address, go back, go forward or reload",
+      "Open new tabs and list the open pages",
+      "Click on page elements and fill in forms",
+      "Take a screenshot or a text snapshot of a page",
+      "List the console messages of a page",
+      "List the network requests a page made",
+      "Record a performance trace and explain the results",
+      "Run a Lighthouse audit for accessibility, SEO and best practices",
+      "Run JavaScript inside the page",
+      "Emulate device features on a page"
+    ],
+    "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "navigate_page", "does": "Goes to a URL, or back, forward, or reloads." },
+      { "name": "new_page", "does": "Opens a new tab and loads a URL." },
+      { "name": "list_pages", "does": "Gets a list of pages open in the browser, including extension service workers." },
+      { "name": "click", "does": "Clicks on the provided element." },
+      { "name": "fill", "does": "Types text into an input or text area, or selects an option from a select element." },
+      { "name": "fill_form", "does": "Fills out multiple form elements at once." },
+      { "name": "take_screenshot", "does": "Takes a screenshot of the page or an element." },
+      { "name": "take_snapshot", "does": "Takes a text snapshot of the page based on the accessibility tree." },
+      { "name": "list_console_messages", "does": "Lists all console messages for the page since the last navigation." },
+      { "name": "list_network_requests", "does": "Lists the most recent requests for the page since the last navigation." },
+      { "name": "evaluate_script", "does": "Evaluates JavaScript inside the page or a service worker." },
+      { "name": "performance_start_trace", "does": "Starts a performance trace on the page to find frontend performance issues." },
+      { "name": "performance_analyze_insight", "does": "Gives more detail on one performance insight from a trace recording." },
+      { "name": "lighthouse_audit", "does": "Gets Lighthouse scores and failing audits for accessibility, SEO, best practices and agentic browsing." },
+      { "name": "emulate", "does": "Emulates various features on the page." }
+    ],
+    "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "It runs on your own computer and controls a Chrome browser there. No sign-in is needed.",
+      "The README says it exposes the content of the browser to your assistant, which can inspect, debug and modify any data in the browser or DevTools. It says to avoid sharing sensitive or personal information you do not want to share with the assistant.",
+      "Google collects usage statistics, such as tool success rates, latency and environment information. This is on by default. You can turn it off with the `--no-usage-statistics` flag.",
+      "Performance tools may send trace URLs to the Google CrUX API to fetch real-user data. You can turn this off with the `--no-performance-crux` flag.",
+      "By default the server checks the npm registry for updates from time to time.",
+      "Only Google Chrome and Chrome for Testing are officially supported."
+    ],
+    "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "chrome-devtools-mcp",
+      "label": "vendor-docs",
+      "needs": "A Node.js LTS version, npm and the current stable Chrome or newer.",
+      "steps": [
+        { "text": "Use the Claude Code CLI to add the Chrome DevTools MCP server. This installs the server only.", "code": "claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest", "lang": "bash" },
+        { "text": "Or install it as a plugin, which adds the server and skills. If you had Chrome DevTools MCP installed before, remove it first. Then add the marketplace registry in Claude Code.", "code": "/plugin marketplace add ChromeDevTools/chrome-devtools-mcp", "lang": "text" },
+        { "text": "Then install the plugin.", "code": "/plugin install chrome-devtools-mcp@chrome-devtools-plugins", "lang": "text" },
+        { "text": "Restart Claude Code so the server and skills load. Check with `/skills`." }
+      ],
+      "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "chrome-devtools-mcp",
+      "label": "vendor-docs",
+      "needs": "A Node.js LTS version, npm and the current stable Chrome or newer.",
+      "steps": [
+        { "text": "Go to `Cursor Settings`, then `MCP`, then `New MCP Server`." },
+        { "text": "Use the standard config.", "code": "{\n  \"mcpServers\": {\n    \"chrome-devtools\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"chrome-devtools-mcp@latest\"]\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "chrome-devtools-mcp",
+      "label": "vendor-docs",
+      "needs": "A Node.js LTS version, npm and the current stable Chrome or newer.",
+      "steps": [
+        { "text": "Open the Command Palette: `Cmd+Shift+P` on macOS or `Ctrl+Shift+P` on Windows and Linux." },
+        { "text": "Search for and run the `Chat: Install Plugin From Source` command." },
+        { "text": "Paste in the repository name. This installs the server and all skills as a plugin.", "code": "ChromeDevTools/chrome-devtools-mcp", "lang": "text" },
+        { "text": "To install the server only, use the VS Code CLI instead. This is the command for macOS and Linux.", "code": "code --add-mcp '{\"name\":\"io.github.ChromeDevTools/chrome-devtools-mcp\",\"command\":\"npx\",\"args\":[\"-y\",\"chrome-devtools-mcp\"],\"env\":{}}'", "lang": "bash" }
+      ],
+      "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You are not sure the server runs on your machine.",
+      "fix": "Run `npx chrome-devtools-mcp@latest --help` in a terminal. Make sure your assistant uses the same npm and node version as your terminal.",
+      "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/troubleshooting.md", "read": "2026-12-13" }
+    },
+    {
+      "problem": "`Error [ERR_MODULE_NOT_FOUND]: Cannot find module ...`",
+      "fix": "This usually means an unsupported Node version or a corrupted npm or npx cache. Clear the cache with `npm cache clean --force`, uninstall `chrome-devtools-mcp` and install it again.",
+      "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/troubleshooting.md", "read": "2026-12-13" }
+    },
+    {
+      "problem": "`Target closed` error.",
+      "fix": "The browser could not be started. Close any running Chrome windows and make sure you have the latest stable Chrome installed.",
+      "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/troubleshooting.md", "read": "2026-12-13" }
+    },
+    {
+      "problem": "On Windows 10: `MCP error -32000: Connection closed` during discovery.",
+      "fix": "Call npx through `cmd`: set `\"command\": \"cmd\"` and `\"args\": [\"/c\", \"npx\", \"-y\", \"chrome-devtools-mcp@latest\"]`. Or write the full path to `npx` as the command.",
+      "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/troubleshooting.md", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Claude Code plugin installation fails with `Failed to clone repository`.",
+      "fix": "Your network may block HTTPS to github.com. Install the server with the CLI instead: `claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest`. This installs the server without the skills.",
+      "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/troubleshooting.md", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": ["Check the performance of https://developers.chrome.com"],
+    "source": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp", "read": "2026-12-13" }
+  },
+  "notes": "Read 2026-12-13: README, docs/client-configurations.md, docs/tool-reference.md, docs/troubleshooting.md of github.com/ChromeDevTools/chrome-devtools-mcp (raw files; source URLs are the github.com blob pages of the same files). The client guide has no entry for Claude Desktop or ChatGPT, so no blocks for them. Cursor and VS Code also have one-click install buttons (deep links, not copied). The VS Code Windows PowerShell variant of the CLI command is on the page but not included. Maker written as Google: the README says 'Google collects usage statistics' and the repo is in the ChromeDevTools GitHub organisation. No GA/beta label in the README. The docs/configuration.md and advanced-usage.md pages (flags like --headless, --isolated, --slim, --autoConnect) were not read."
+}

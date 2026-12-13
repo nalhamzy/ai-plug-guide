@@ -1,0 +1,17 @@
+{
+ "first": "2026-12-13",
+ "events": [],
+ "repo": {
+  "archived": false,
+  "pushed": "2026-10-14",
+  "stars": 174,
+  "license": "Apache-2.0",
+  "checked": "2026-12-13"
+ },
+ "docs": {
+  "state": "ok",
+  "http": 200,
+  "since": "2026-12-13",
+  "checked": "2026-12-13"
+ }
+}

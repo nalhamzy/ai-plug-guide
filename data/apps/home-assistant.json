@@ -1,0 +1,129 @@
+{
+  "slug": "home-assistant",
+  "name": "Home Assistant",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Home Assistant is open source software that runs your smart home from a device in your own house.",
+  "summary": "Once connected, your assistant can read the state of your home and control the devices you choose to expose, through an integration that is part of Home Assistant itself.",
+  "connectors": [
+    {
+      "id": "home-assistant-mcp-server",
+      "name": "Model Context Protocol Server integration",
+      "kind": "official",
+      "maker": "Home Assistant",
+      "type": "package",
+      "package": { "registry": "other", "name": "Model Context Protocol integration (built into Home Assistant)" },
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You log in to your own Home Assistant in the browser (OAuth 2.0 with PKCE). There is no client secret. The address is your own Home Assistant URL ending in `/api/mcp`, copied from Settings > System > AI.",
+      "docs": "https://www.home-assistant.io/integrations/mcp_server/",
+      "stage": "unknown",
+      "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Read the state of the devices and entities you expose to voice assistants",
+      "Control those devices (the Device control tool set)",
+      "Get a plain-text snapshot of your exposed entities",
+      "With the admin-only Home Assistant tool set: read all entities, logs, history, automations, scripts and scenes",
+      "With the admin-only Home Assistant tool set: perform any action in Home Assistant",
+      "Use extra tool sets that other integrations add, such as KNX"
+    ],
+    "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You log in to your own Home Assistant with OAuth. No client secret is used.",
+      "By default the main URL (`/api/mcp`) exposes all AI tool sets and needs an administrator account. You can change this under Settings > System > AI with Configure next to Main URL.",
+      "A Read-only option exposes only tools that do not change anything. It is off by default.",
+      "The Device control tool set only covers entities you expose to voice assistants. The Home Assistant tool set can reach all entities.",
+      "Each tool set also has its own URL, for example `/api/mcp/assist` for Device control only. These individual URLs ignore the main URL options and are never read-only.",
+      "Claude connects from the cloud, also when you use Claude Desktop, so Home Assistant must be reachable from the internet, for example through Home Assistant Cloud."
+    ],
+    "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "home-assistant-mcp-server",
+      "label": "vendor-docs",
+      "needs": "Home Assistant reachable from the internet (Home Assistant Cloud or another remote access method), because Claude connects from the cloud.",
+      "steps": [
+        { "text": "In Home Assistant, go to **Settings > Devices & services**, select **Add Integration** and search for **Model Context Protocol**. Follow the on-screen instructions." },
+        { "text": "Go to **Settings > System > AI**. If the **Model Context Protocol** card shows an **Enable** button, select it. Then select **Copy URL** next to the URL you want." },
+        { "text": "On claude.ai open the connectors page, or in Claude Desktop open **Settings > Connectors**. Select **Add > Add custom connector**." },
+        { "text": "Set **Name** to `Home Assistant` and **MCP Server URL** to the URL you copied. Select **Add**." },
+        { "text": "In the dialog, set **Authentication** to **Sign in now** and **OAuth client** to **Use Claude's published identity**. Select **Add**." },
+        { "text": "On the connector page, select **Connect** and log in to Home Assistant." }
+      ],
+      "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "home-assistant-mcp-server",
+      "label": "vendor-docs",
+      "needs": "Home Assistant reachable from the internet, as for any cloud-based AI app.",
+      "steps": [
+        { "text": "In Home Assistant, go to **Settings > Devices & services**, select **Add Integration** and search for **Model Context Protocol**. Follow the on-screen instructions." },
+        { "text": "Go to **Settings > System > AI**. If the **Model Context Protocol** card shows an **Enable** button, select it. Then select **Copy URL** next to the URL you want." },
+        { "text": "On chatgpt.com, go to the plugins page and select **Add > Add custom MCP server**. In ChatGPT Desktop, go to **Settings > Plugins** and select **Add > Add MCP server**." },
+        { "text": "Set **Name** to `Home Assistant`, **Connection** to the URL you copied, and **Authentication** to **OAuth**." },
+        { "text": "Select **I understand and want to continue**, then **Create as plugin**." },
+        { "text": "Select **Continue to Home Assistant** and log in." }
+      ],
+      "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "home-assistant-mcp-server",
+      "label": "vendor-docs",
+      "needs": "An HTTPS address for your Home Assistant. The doc says Claude Code works with HTTPS only.",
+      "steps": [
+        { "text": "In Home Assistant, go to **Settings > Devices & services**, select **Add Integration** and search for **Model Context Protocol**. Follow the on-screen instructions." },
+        { "text": "Go to **Settings > System > AI**. If the **Model Context Protocol** card shows an **Enable** button, select it. Then select **Copy URL** next to the URL you want." },
+        { "text": "Add the server in a terminal. Put your copied URL in place of the placeholder.", "code": "claude mcp add --transport http home-assistant <your_mcp_server_url>", "lang": "bash" },
+        { "text": "Start the login.", "code": "claude mcp login home-assistant", "lang": "bash" },
+        { "text": "Log in to Home Assistant in your browser." },
+        { "text": "Run `/mcp` in Claude Code and select `home-assistant` to see the tools." }
+      ],
+      "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "OAuth fails again and again because of the client ID.",
+      "fix": "The client ID must be the AI app's base URL, such as `https://claude.ai` or `https://chatgpt.com`, not your Home Assistant URL.",
+      "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The app asks for a client secret.",
+      "fix": "Home Assistant does not use one. If the app requires it, enter any text. If it is optional, leave it blank.",
+      "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "OAuth fails because the URL does not match.",
+      "fix": "The URL you use must match the **Internal URL** or **External URL** in **Settings > System > Network**.",
+      "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Login keeps failing and you use IP bans.",
+      "fix": "Check `ip_bans.yaml` in your configuration directory. Remove your IP if it is listed, restart Home Assistant and try again.",
+      "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "OAuth discovery fails behind a tunnel, reverse proxy or custom domain.",
+      "fix": "Make sure the External URL (or Internal URL) in **Settings > System > Network** matches the hostname and scheme the AI app uses, and that the `X-Forwarded-Host` and `X-Forwarded-Proto` headers are set. Home Assistant Cloud handles hostnames and SSL for you.",
+      "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+    }
+  ],
+  "limits": {
+    "items": [
+      "Sampling and notifications are not supported.",
+      "Resources are supported only when the URL exposes Device control.",
+      "Home Assistant uses Client ID Metadata Documents, not RFC 7591 Dynamic Client Registration. Apps that need RFC 7591 cannot register by themselves."
+    ],
+    "source": { "url": "https://www.home-assistant.io/integrations/mcp_server/", "read": "2026-12-13" }
+  },
+  "notes": "One page read today: home-assistant.io/integrations/mcp_server/. The connector is an integration inside Home Assistant; the address is the reader's own instance URL plus /api/mcp, so there is no fixed hosted URL and I used type 'package' with registry 'other' (the validator rejects a placeholder URL). The page gives no beta/GA label that I saw (integration quality scale not captured), so stage is unknown. The page text says OAuth only; it did not mention long-lived access tokens. No tool names listed on the page except `homeassistant__GetLiveContext` (the Get live context tool) and the resource `homeassistant://assist/context-snapshot`; it points to the Llm integration docs for the full list, which I did not open, so no `tools` block. The doc also has steps for Codex and OpenCode (skipped). No Cursor or VS Code steps on the page. The page was read through WebFetch's summariser: menu and button names are as it reported them; worth one eyeball check against the live page."
+}

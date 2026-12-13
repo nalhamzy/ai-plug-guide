@@ -1,0 +1,181 @@
+{
+  "slug": "semrush",
+  "name": "Semrush",
+  "status": "ok",
+  "jobs": ["marketing"],
+  "about": "Semrush is a marketing data platform for SEO, keyword research, backlinks and competitor traffic.",
+  "summary": "Once connected, your assistant can pull Semrush data into its answers: keyword and backlink research, competitor and traffic reports, and data from your Semrush projects. Each request uses API units from your Semrush subscription.",
+  "connectors": [
+    {
+      "id": "semrush-official",
+      "name": "Semrush MCP server",
+      "kind": "official",
+      "maker": "Semrush",
+      "type": "hosted",
+      "url": "https://mcp.semrush.com/v2/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "OAuth is the default: the assistant sends you to the Semrush login page and you approve access. If an assistant cannot use OAuth, you can pass a Semrush API key in the Authorization header as `Authorization: Apikey YOUR_API_KEY`.",
+      "docs": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/",
+      "stage": "unknown",
+      "stageNote": "The docs page names no release stage.",
+      "cost": "Needs an eligible Semrush subscription. For SEO data: Semrush One Starter, Semrush One Pro+, SEO Classic Pro or SEO Classic Guru (these include 50,000 API units), or SEO Classic Business or Semrush One Advanced with an API units package. For traffic and market data: any Trends API plan. Semrush says there are no extra MCP fees.",
+      "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Get an overview of a domain",
+      "Research organic search results and keywords",
+      "Research competitors",
+      "Research backlinks",
+      "Get traffic and audience data for websites (needs a Trends API plan)",
+      "Research paid search and shopping ads",
+      "Read position tracking and site audit data",
+      "Read data from your Semrush projects"
+    ],
+    "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "domain_overview", "does": "Discovery tool that finds the available domain overview reports." },
+      { "name": "organic_research", "does": "Discovery tool for organic research reports." },
+      { "name": "keyword_research", "does": "Discovery tool for keyword research reports." },
+      { "name": "competitors_research", "does": "Discovery tool for competitor research reports." },
+      { "name": "backlinks_research", "does": "Discovery tool for backlink research reports." },
+      { "name": "audience_research", "does": "Discovery tool for audience research reports." },
+      { "name": "traffic_overview", "does": "Discovery tool for traffic overview reports." },
+      { "name": "paid_search_research", "does": "Discovery tool for paid search research reports." },
+      { "name": "shopping_research", "does": "Discovery tool for shopping research reports." },
+      { "name": "position_tracking", "does": "Discovery tool for position tracking reports." },
+      { "name": "site_audit", "does": "Discovery tool for site audit reports." },
+      { "name": "projects", "does": "Discovery tool for project reports." },
+      { "name": "get_report_schema", "does": "Gets the parameters for a specific report." },
+      { "name": "execute_report", "does": "Runs the report." }
+    ],
+    "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "With OAuth you log in to Semrush and approve a permission screen where Semrush asks for access to your Semrush account for the app.",
+      "Without OAuth, the assistant sends your Semrush API key in the Authorization header.",
+      "The server gives data from the Trends API (by your Trends subscription level), the SEO API, and the read-only methods of the Projects API.",
+      "For projects it is read-only: the assistant can get data from your projects but cannot create projects or change settings.",
+      "Every request uses API units, the same as a direct API request."
+    ],
+    "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "semrush-official",
+      "label": "vendor-docs",
+      "needs": "An eligible Semrush subscription with API units.",
+      "steps": [
+        { "text": "Open Claude." },
+        { "text": "Go to Customize → Connect your apps." },
+        { "text": "Search for Semrush." },
+        { "text": "Select the app and click Connect." },
+        { "text": "You are sent to a permission screen where Semrush asks for access to your Semrush account for the app." },
+        { "text": "Review the access details, then click Approve. The app is now in your Connectors list." },
+        { "text": "To use it in a chat, tag it as @Semrush and ask your question." }
+      ],
+      "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "semrush-official",
+      "label": "vendor-docs",
+      "needs": "An eligible Semrush subscription with API units.",
+      "steps": [
+        { "text": "In the terminal, run this command.", "code": "claude mcp add semrush https://mcp.semrush.com/v2/mcp -t http", "lang": "bash" },
+        { "text": "Open Claude Code and run the `/mcp` command." },
+        { "text": "Select Semrush MCP from the list of MCP integrations." },
+        { "text": "Select Authenticate. You are sent to the Semrush login page." }
+      ],
+      "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "semrush-official",
+      "label": "vendor-docs",
+      "needs": "An eligible Semrush subscription with API units.",
+      "steps": [
+        { "text": "In ChatGPT, go to Account → Settings → Apps." },
+        { "text": "Find and select Semrush." },
+        { "text": "Click Connect to turn on the app." },
+        { "text": "In the window that opens, click Continue. You are sent to a permission screen where Semrush asks for access to your Semrush account for the app." },
+        { "text": "Review the access details, then click Approve. The app is now on." },
+        { "text": "To use it in a chat, tag it as @Semrush." }
+      ],
+      "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "semrush-official",
+      "label": "vendor-docs",
+      "needs": "An eligible Semrush subscription with API units.",
+      "steps": [
+        { "text": "In Settings → Cursor Settings → Tools & MCP, add this to your Cursor MCP settings.", "code": "{\n  \"mcpServers\": {\n    \"semrush\": {\n      \"url\": \"https://mcp.semrush.com/v2/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "The sign-in sends you to the Semrush login page. Log in and approve." }
+      ],
+      "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "semrush-official",
+      "label": "vendor-docs",
+      "needs": "An eligible Semrush subscription with API units.",
+      "steps": [
+        { "text": "Create a `.vscode/mcp.json` file in your VS Code workspace." },
+        { "text": "Add this to the file and save it.", "code": "{\n  \"servers\": {\n    \"semrush\": {\n      \"url\": \"https://mcp.semrush.com/v2/mcp\",\n      \"type\": \"http\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "When sign-in is needed, you are sent to the Semrush login page. Log in and approve." }
+      ],
+      "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You get the error `redirect URI <AI_AGENT_URI> is not allowed`.",
+      "fix": "Contact Semrush Customer Support and give them the name of your AI tool and the redirect URI.",
+      "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You are not sent to the Semrush login page.",
+      "fix": "Your assistant usually shows a unique URL. Open that URL yourself to reach the login page.",
+      "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You get a 400 error during sign-in.",
+      "fix": "Clear your browser cookies and start the sign-in again. If it still fails, contact Semrush Customer Support.",
+      "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The assistant cannot get the data you ask for.",
+      "fix": "Check that your Semrush subscription covers that API. For example, Trends data needs Trends API Basic or Premium. Check that you have enough API units in My Profile → Subscription info → Summary.",
+      "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Some Semrush tools are missing in your assistant.",
+      "fix": "Make sure sign-in finished, check your Semrush access, and look for error messages in your assistant's console.",
+      "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "List domains in the human resources industry for July 2025.",
+      "Who’s winning traffic among streaming services in Germany in July 2025."
+    ],
+    "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Each request uses API units. How many depends on the report and the amount of data.",
+      "Semrush One Starter, Semrush One Pro+, SEO Classic Pro and SEO Classic Guru include 50,000 API units, refreshed on your renewal date.",
+      "More API units are sold in packages of 2 million, 5 million, 10 million or 20 million units.",
+      "The server uses streamable HTTP only."
+    ],
+    "source": { "url": "https://developer.semrush.com/api/v3/introduction/semrush-mcp/", "read": "2026-12-13" }
+  },
+  "notes": "One page read 2026-12-13: https://developer.semrush.com/api/basics/semrush-mcp/ which redirects to https://developer.semrush.com/api/v3/introduction/semrush-mcp/ (page says 'Last updated: December 9, 2026'). Endpoint on the page today is https://mcp.semrush.com/v2/mcp (search snippets and third-party sites still show /v1/mcp; not used). The Claude and ChatGPT steps are for Semrush's own listed apps in those assistants (the page calls them 'official Semrush app'); modelled under the one hosted connector since the page says 'Semrush MCP is available as' those apps. The ChatGPT steps start at 'Navigate to Account → Settings → Apps' as written. The tool 'does' lines for the 12 discovery tools are thin because the page only says they are 'Discovery tools to find available reports'; 'can' items are derived from those tool names plus the API list, so the editor may want to trim. The page also has an enterprise-managed authorization section for Claude (not read in detail), Microsoft Copilot, Gemini/Antigravity, Perplexity, Lovable and Notion sections (not v1 assistants). Example prompts mention July 2025 as written by the vendor."
+}

@@ -1,0 +1,225 @@
+{
+  "slug": "mongodb",
+  "name": "MongoDB",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "MongoDB is a document database. MongoDB Atlas is the company's hosted cloud version of it.",
+  "summary": "Once connected, your assistant can list your databases and collections, run queries, show a collection's schema, add or change documents, and manage Atlas clusters and database users. MongoDB offers a hosted server for Atlas and a local one for any MongoDB database.",
+  "connectors": [
+    {
+      "id": "mongodb-atlas-managed",
+      "name": "MongoDB Atlas Managed MCP Server",
+      "kind": "official",
+      "maker": "MongoDB",
+      "type": "hosted",
+      "url": "https://mcp.mongodb.com",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "With the plugin or connector you sign in to Atlas in the browser and the assistant acts with your own Atlas identity and role. For automated agents, an Organization Owner or Project Owner creates an MCP configuration in Atlas that gives a client ID and client secret.",
+      "docs": "https://www.mongodb.com/docs/mcp-server/get-started/",
+      "stage": "unknown",
+      "stageNote": "Works with Atlas (cloud) deployments only. The docs say it is not supported on Atlas Infinite clusters during their public preview.",
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/overview/", "read": "2026-12-13" }
+    },
+    {
+      "id": "mongodb-local",
+      "name": "Local MCP for MongoDB MCP Server",
+      "kind": "official",
+      "maker": "MongoDB",
+      "type": "package",
+      "package": { "registry": "npm", "name": "mongodb-mcp-server" },
+      "repo": "https://github.com/mongodb-js/mongodb-mcp-server",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "Runs on your computer. You give it a MongoDB connection string, and optionally Atlas service account credentials (`apiClientId` and `apiClientSecret`) for the Atlas tools.",
+      "docs": "https://www.mongodb.com/docs/mcp-server/get-started/",
+      "stage": "unknown",
+      "stageNote": "Needs Node.js 22.12.0 or later, or Docker. Works with self-managed MongoDB and with Atlas.",
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/get-started/", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List databases and collections",
+      "Run a query or an aggregation pipeline and count documents",
+      "Show a collection's schema, indexes and size",
+      "Add, change and delete documents",
+      "Create and drop indexes, collections and databases",
+      "List Atlas organizations, projects and clusters",
+      "Create an Atlas cluster or database user and manage the IP access list",
+      "Get Performance Advisor recommendations for an Atlas cluster",
+      "Search the MongoDB documentation knowledge base"
+    ],
+    "source": { "url": "https://www.mongodb.com/docs/mcp-server/tools/", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "find", "does": "Runs a MongoDB database query." },
+      { "name": "aggregate", "does": "Runs a MongoDB aggregation pipeline." },
+      { "name": "count", "does": "Returns the number of documents in a collection." },
+      { "name": "list-databases", "does": "Returns a list of all databases available through the current connection." },
+      { "name": "list-collections", "does": "Returns a list of collections in a database." },
+      { "name": "collection-schema", "does": "Returns collection schema information." },
+      { "name": "insert-many", "does": "Adds documents to a collection." },
+      { "name": "update-many", "does": "Modifies multiple documents in a collection." },
+      { "name": "delete-many", "does": "Removes documents from a collection." },
+      { "name": "create-index", "does": "Creates an index on a collection." },
+      { "name": "drop-database", "does": "Deletes a database." },
+      { "name": "atlas-list-clusters", "does": "Returns list of Atlas clusters." },
+      { "name": "atlas-create-db-user", "does": "Creates an Atlas database user." },
+      { "name": "atlas-get-performance-advisor", "does": "Returns Performance Advisor recommendations for an Atlas cluster." },
+      { "name": "search-knowledge", "does": "Searches for information in the MongoDB Assistant knowledge base." }
+    ],
+    "source": { "url": "https://www.mongodb.com/docs/mcp-server/tools/", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "With the Atlas plugin or connector, the assistant acts under your own Atlas identity and role. It cannot do more than your role allows.",
+      "You cannot hand over only part of your permissions. The assistant gets all of them, within the access mode (read-only or read-write) that your Organization Owner has set.",
+      "An organization owner must switch on the AI Clients setting in Atlas before members can connect with a plugin.",
+      "You sign in to Atlas in your browser. The assistant never receives your Atlas password or the database connection details.",
+      "Access ends after 7 days without use, or 30 days after you granted it. Then you sign in again. You can revoke an assistant's access at any time in the Atlas UI.",
+      "Atlas records what the assistant does under your name in the audit log, with the ID of the AI client.",
+      "The tools `aggregate`, `aggregate-db` and `export` are labelled read tools but can write data if a pipeline has a `$out` or `$merge` stage. With read-only access that write fails.",
+      "Some tools ask you to confirm first, but only if your assistant supports MCP elicitation. Without it the tool runs with no question."
+    ],
+    "source": { "url": "https://www.mongodb.com/docs/mcp-server/remote-mcp/security/", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "mongodb-atlas-managed",
+      "label": "vendor-docs",
+      "needs": "An Atlas organization owner must first enable the AI Clients setting.",
+      "steps": [
+        { "text": "Open a Claude Desktop or Claude Web session." },
+        { "text": "In the bottom-left corner, click the card with your profile name and select Settings." },
+        { "text": "In the Settings menu, click Connectors. Click the Add dropdown and select Browse connectors. Search for and select the MongoDB Atlas connector." },
+        { "text": "Click Connect and complete the guided Atlas sign-in." },
+        { "text": "Click Authorize." }
+      ],
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/get-started/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "mongodb-atlas-managed",
+      "label": "vendor-docs",
+      "needs": "An Atlas organization owner must first enable the AI Clients setting.",
+      "steps": [
+        { "text": "Open a Claude Code CLI session." },
+        { "text": "Install the plugin with this command and follow the prompts.", "code": "/plugin install mongodb-atlas@claude-plugins-official", "lang": "text" },
+        { "text": "Run `/reload-plugins` to apply the changes." },
+        { "text": "Run `/mcp`, select plugin:mongodb-atlas:mongodb-atlas, and select Authenticate." },
+        { "text": "Complete the guided Atlas sign-in and click Authorize." }
+      ],
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/get-started/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "mongodb-atlas-managed",
+      "label": "vendor-docs",
+      "needs": "An Atlas organization owner must first enable the AI Clients setting. ChatGPT works with Atlas only, not self-managed MongoDB.",
+      "steps": [
+        { "text": "Open a ChatGPT session (Desktop or Web)." },
+        { "text": "Go to Settings → Plugins → Browse directory." },
+        { "text": "Search for MongoDB Atlas, select it, and click Install plugin." },
+        { "text": "Click Connect to MongoDB Atlas and complete the guided Atlas sign-in." },
+        { "text": "Click Authorize." }
+      ],
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/get-started/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "mongodb-atlas-managed",
+      "label": "vendor-docs",
+      "needs": "An Atlas organization owner must first enable the AI Clients setting.",
+      "steps": [
+        { "text": "Open a Cursor session." },
+        { "text": "Go to Cursor Settings → Customize → Browse Marketplace." },
+        { "text": "Search for MongoDB Atlas and click Add." },
+        { "text": "Go to Tools & MCPs → Authenticate → MongoDB-Atlas and complete the guided sign-in." },
+        { "text": "Click Authorize." }
+      ],
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/get-started/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "mongodb-local",
+      "label": "vendor-docs",
+      "needs": "Node.js 22.12.0 or later. Check with `node --version`.",
+      "steps": [
+        { "text": "Open a Claude Code CLI session." },
+        { "text": "Install the plugin with this command and follow the prompts.", "code": "/plugin install mongodb@claude-plugins-official", "lang": "text" },
+        { "text": "Run the `/mongodb:mongodb-mcp-setup` skill and follow the prompts." }
+      ],
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/get-started/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "mongodb-local",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app and Node.js 22.12.0 or later. Check with `node --version`.",
+      "steps": [
+        { "text": "From the command line, run the set up utility. It guides you through making the JSON configuration file.", "code": "npx mongodb-mcp-server@latest setup", "lang": "bash" },
+        { "text": "When it asks about read-only mode, enter `Y` to turn it on. The docs say to always enable read-only mode unless you must write. You can allow writes later." },
+        { "text": "Enter the connection string for your MongoDB cluster." },
+        { "text": "Optional: enter a different path for the configuration file if you want one." },
+        { "text": "Restart Claude Desktop so that it uses the new configuration file." }
+      ],
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/get-started/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "mongodb-local",
+      "label": "vendor-docs",
+      "needs": "Node.js 22.12.0 or later. Check with `node --version`.",
+      "steps": [
+        { "text": "Open a Cursor session." },
+        { "text": "Go to Cursor Settings → Customize → Browse Marketplace." },
+        { "text": "Search for MongoDB and click Add." },
+        { "text": "Open a New Agent, run the `/mongodb-mcp-setup` skill, and follow the prompts." }
+      ],
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/get-started/", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The local server does not work and you do not know why.",
+      "fix": "Read the server logs. On Windows they are in `%LOCALAPPDATA%\\mongodb\\mongodb-mcp\\.app-logs`. On macOS and Linux they are in `~/.mongodb/mongodb-mcp/.app-logs`.",
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/local-mcp/configuration/troubleshooting/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The local server cannot connect to your database.",
+      "fix": "Check that your configuration file is correct and that the connection string is valid for your MongoDB deployment.",
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/local-mcp/configuration/troubleshooting/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You run the local server over HTTP and the assistant cannot connect.",
+      "fix": "Make sure the address ends in `/mcp`, like `http://<server-address>:3000/mcp`. If the server runs on another computer or in a container, start it with `--httpHost=0.0.0.0`, and check that the port is open.",
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/local-mcp/configuration/troubleshooting/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "An Atlas tool returns \"Atlas API credentials not configured\".",
+      "fix": "The Atlas tools of the local server need Atlas service account credentials. Set `MDB_MCP_API_CLIENT_ID` and `MDB_MCP_API_CLIENT_SECRET`, or `--apiClientId` and `--apiClientSecret`.",
+      "source": { "url": "https://www.mongodb.com/docs/mcp-server/local-mcp/configuration/troubleshooting/", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Show the schema of the 'users' collection and explain the purpose of each field.",
+      "Find all users from the past week and update their orders to 'shipped'.",
+      "Create a new database user for my Atlas cluster with read-only access.",
+      "Show me slow queries from the last 24 hours and suggest indexes to improve performance."
+    ],
+    "source": { "url": "https://www.mongodb.com/docs/mcp-server/overview/", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "The Atlas Managed MCP Server works with Atlas (cloud) deployments only. For self-managed MongoDB use the local server.",
+      "ChatGPT does not support self-managed MongoDB.",
+      "The MongoDB MCP Server is not supported on Atlas Infinite clusters during their public preview."
+    ],
+    "source": { "url": "https://www.mongodb.com/docs/mcp-server/get-started/", "read": "2026-12-13" }
+  },
+  "notes": "Pages opened 2026-12-13 (WebFetch on the HTML page, exact text taken from the same page's .md version with ?allTabs=true): /docs/mcp-server/get-started/, /overview/, /tools/, /prerequisites/ (md only), /remote-mcp/security/, /local-mcp/configuration/troubleshooting/. Points for the editor: 1) The get-started page has an AI Client dropdown: Claude Code, Claude Desktop & Web, ChatGPT Desktop & Web, Cursor, Codex, Devin (3), Grok Build, fx, Other, AI Frameworks. There is NO VS Code tab, so no VS Code block. 2) I wrote the plugin/connector path for the Atlas server. The page also has a long 'Manual Setup' path (Atlas UI / Atlas CLI / Admin API: create an MCP configuration, copy client ID and secret, paste a config that uses `npx -y mongodb-atlas-mcp-remote@latest` with MDB_MCP_API_BASE_URL https://mcp.mongodb.com); not written out. 3) Claude Code and Cursor also have a 'Manual Setup: Local MCP Server' path identical to the Claude Desktop one (npx mongodb-mcp-server@latest setup); I used the plugin path for those two. 4) Hosted address https://mcp.mongodb.com is stated on the overview page and in the get-started configs; no /mcp path is given. 5) Stage (GA/preview) of the Atlas Managed server is not stated on the pages I read. 6) The first limits item is from the overview page's comparison table; the other two are on the get-started page. 7) The 4th fix comes from the 'Error Scenarios' row of the troubleshooting page's comparison table. 8) GitHub repo mongodb-js/mongodb-mcp-server is linked from the docs; I did not open its README."
+}

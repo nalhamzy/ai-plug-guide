@@ -1,0 +1,128 @@
+{
+  "slug": "obsidian",
+  "name": "Obsidian",
+  "status": "ok",
+  "jobs": ["notes-docs"],
+  "about": "Obsidian is a note-taking app that keeps your notes as plain Markdown files in a folder called a vault.",
+  "summary": "Once connected, your assistant can list, read and search the notes in your vault, and add to them or change them. Both connectors here are made by the community, not by Obsidian.",
+  "connectors": [
+    {
+      "id": "mcp-obsidian",
+      "name": "mcp-obsidian",
+      "kind": "community",
+      "maker": "MarkusPfundstein (an independent developer, not Obsidian)",
+      "type": "package",
+      "package": { "registry": "pypi", "name": "mcp-obsidian" },
+      "repo": "https://github.com/MarkusPfundstein/mcp-obsidian",
+      "transport": "stdio",
+      "auth": "api-key",
+      "authNote": "It talks to Obsidian through the Local REST API community plugin, which you install and enable in Obsidian first. You copy the API key from that plugin's settings and give it to the server as `OBSIDIAN_API_KEY`.",
+      "docs": "https://github.com/MarkusPfundstein/mcp-obsidian",
+      "stage": "unknown",
+      "cost": "Open source under the MIT license.",
+      "source": { "url": "https://github.com/MarkusPfundstein/mcp-obsidian", "read": "2026-12-13" }
+    },
+    {
+      "id": "obsidian-mcp-server",
+      "name": "obsidian-mcp-server",
+      "kind": "community",
+      "maker": "cyanheads (an independent developer, not Obsidian)",
+      "type": "package",
+      "package": { "registry": "npm", "name": "obsidian-mcp-server" },
+      "repo": "https://github.com/cyanheads/obsidian-mcp-server",
+      "transport": "stdio",
+      "auth": "api-key",
+      "authNote": "It also works through the Local REST API plugin (version 4.0.0 or later) and its API key. With no extra settings it can read and write the whole vault. Settings can limit it to chosen folders (`OBSIDIAN_READ_PATHS`, `OBSIDIAN_WRITE_PATHS`, `OBSIDIAN_DENY_PATHS`) or make it read-only (`OBSIDIAN_READ_ONLY=true`). Deletes happen without a confirmation unless you set `OBSIDIAN_DELETE_ELICITATION=true`.",
+      "docs": "https://github.com/cyanheads/obsidian-mcp-server",
+      "stage": "unknown",
+      "cost": "Open source under the Apache-2.0 license.",
+      "source": { "url": "https://github.com/cyanheads/obsidian-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List all files and folders in your vault, or in one folder",
+      "Read the content of a note",
+      "Search all notes for a piece of text",
+      "Add content to the end of a new or existing note",
+      "Insert content into a note under a heading, at a block reference or in a frontmatter field",
+      "Delete a file or folder from the vault"
+    ],
+    "source": { "url": "https://github.com/MarkusPfundstein/mcp-obsidian", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "list_files_in_vault", "does": "Lists all files and folders in the top level of your vault." },
+      { "name": "list_files_in_dir", "does": "Lists files and folders in one folder." },
+      { "name": "get_file_contents", "does": "Returns the content of one file." },
+      { "name": "search", "does": "Searches all files in the vault for text that matches a query." },
+      { "name": "patch_content", "does": "Inserts content into a note relative to a heading, block reference or frontmatter field." },
+      { "name": "append_content", "does": "Adds content to the end of a new or existing file." },
+      { "name": "delete_file", "does": "Deletes a file or folder." }
+    ],
+    "source": { "url": "https://github.com/MarkusPfundstein/mcp-obsidian", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You must install and enable the Local REST API community plugin in Obsidian. The connector reaches your notes through it.",
+      "The connector uses the API key from that plugin's settings. There is no Obsidian account sign-in.",
+      "By default it connects to Obsidian on your own computer: host `127.0.0.1`, port `27124`.",
+      "Its tools can read notes, write to notes and delete files and folders in the vault."
+    ],
+    "source": { "url": "https://github.com/MarkusPfundstein/mcp-obsidian", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "mcp-obsidian",
+      "label": "vendor-docs",
+      "needs": "Python 3.11 or later with `uv`, and the Local REST API community plugin installed and enabled in Obsidian. These steps are for Claude Desktop.",
+      "steps": [
+        { "text": "In Obsidian, install and enable the Local REST API community plugin. Copy the API key from the plugin's settings." },
+        { "text": "Open the Claude Desktop config file. On macOS it is `~/Library/Application Support/Claude/claude_desktop_config.json`. On Windows it is `%APPDATA%/Claude/claude_desktop_config.json`." },
+        { "text": "Add this and put in your API key. Host and port are optional: the defaults are `127.0.0.1` and `27124`.", "code": "{\n  \"mcpServers\": {\n    \"mcp-obsidian\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-obsidian\"],\n      \"env\": {\n        \"OBSIDIAN_API_KEY\": \"<YOUR_OBSIDIAN_API_KEY>\",\n        \"OBSIDIAN_HOST\": \"<your_obsidian_host>\",\n        \"OBSIDIAN_PORT\": \"<your_obsidian_port>\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "When you chat, first tell Claude to use Obsidian. The README says this makes it call the tools reliably." }
+      ],
+      "source": { "url": "https://github.com/MarkusPfundstein/mcp-obsidian", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "obsidian-mcp-server",
+      "label": "vendor-docs",
+      "needs": "The Obsidian Local REST API plugin, version 4.0.0 or later, enabled in your vault, with \"Non-encrypted (HTTP) Server\" turned on in the plugin settings (or set `OBSIDIAN_BASE_URL=https://127.0.0.1:27124` to use the HTTPS port).",
+      "steps": [
+        { "text": "In Obsidian, go to **Settings → Community Plugins → Local REST API** and create or copy the API key." },
+        { "text": "Run this command with your key.", "code": "claude mcp add obsidian-mcp-server -e OBSIDIAN_API_KEY=your-api-key -- npx -y obsidian-mcp-server", "lang": "bash" }
+      ],
+      "source": { "url": "https://github.com/cyanheads/obsidian-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "mcp-obsidian: Claude cannot find `uv` or `uvx`.",
+      "fix": "Run `which uvx` in a terminal and put the full path it prints in the `command` field of the config.",
+      "source": { "url": "https://github.com/MarkusPfundstein/mcp-obsidian", "read": "2026-12-13" }
+    },
+    {
+      "problem": "mcp-obsidian crashes at start with `AttributeError: 'Server' object has no attribute 'list_tools'`.",
+      "fix": "The server needs the `mcp` Python package at version 1.1.0 or later but below 2.0. An install that pulls `mcp` 2.0 or later fails with this error.",
+      "source": { "url": "https://github.com/MarkusPfundstein/mcp-obsidian", "read": "2026-12-13" }
+    },
+    {
+      "problem": "obsidian-mcp-server reports `obsidian_unreachable`.",
+      "fix": "The Local REST API plugin is not running, or its HTTP server is not turned on. Check the port and the `OBSIDIAN_BASE_URL` setting.",
+      "source": { "url": "https://github.com/cyanheads/obsidian-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "obsidian-mcp-server reports `certificate_rejected`.",
+      "fix": "`OBSIDIAN_VERIFY_SSL=true` is set but the plugin uses a self-signed certificate. Leave the setting at `false`, or make your system accept the certificate.",
+      "source": { "url": "https://github.com/cyanheads/obsidian-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "obsidian-mcp-server reports `path_forbidden`.",
+      "fix": "The note is outside the folders you allowed for reading or writing, or inside a denied folder. Check the `OBSIDIAN_READ_PATHS`, `OBSIDIAN_WRITE_PATHS` and `OBSIDIAN_DENY_PATHS` settings.",
+      "source": { "url": "https://github.com/cyanheads/obsidian-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "notes": "No official connector found: two searches (one limited to obsidian.md and help.obsidian.md) turned up no MCP server or MCP feature from Obsidian itself. Results were community servers, community plugins on community.obsidian.md that run an MCP server inside Obsidian (MCP Server by Leonezz, MCP Connector, Vault as MCP and others, none opened) and a forum feature request titled 'Official MCP core plugin' (not opened). I did not open a help.obsidian.md page, so 'no official connector' rests on search only; worth one manual check. Both connectors are community and both depend on a third community piece, the Local REST API plugin (github.com/coddingtonbear/obsidian-local-rest-api, linked from the READMEs, not opened). (1) MarkusPfundstein/mcp-obsidian: about 4.6k stars, last commit 2026-08-31, MIT. README gives Claude Desktop config only. `can`, `tools` and `access` describe this connector. Its README has example prompts, but I only have them paraphrased by the fetch summary, so no `prompts` block. The Windows config path is written in the README with forward slashes. (2) cyanheads/obsidian-mcp-server: about 731 stars (smaller; judge whether it counts as widely used), version 3.9.0, last commit 2026-11-11, Apache-2.0, 14 tools (obsidian_get_note, obsidian_list_notes, obsidian_search_notes, obsidian_write_note, obsidian_append_to_note, obsidian_patch_note, obsidian_replace_in_note, obsidian_manage_frontmatter, obsidian_manage_tags, obsidian_list_tags, obsidian_delete_note, obsidian_open_in_ui, plus two opt-in command tools). Its README gives a written command for Claude Code only. For Claude Desktop it has an .mcpb install badge, and for Cursor and VS Code one-click install badges, with no written steps, so I wrote no blocks for those. It also has a generic `mcpServers` JSON block for 'other clients' (npx -y obsidian-mcp-server with OBSIDIAN_API_KEY). Other servers seen in search and not opened: StevenStavrakis/obsidian-mcp (works on the Markdown files directly), and plugins that run an MCP server inside Obsidian."
+}

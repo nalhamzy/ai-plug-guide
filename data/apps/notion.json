@@ -1,0 +1,344 @@
+{
+  "slug": "notion",
+  "name": "Notion",
+  "status": "ok",
+  "jobs": [
+    "notes-docs"
+  ],
+  "about": "Notion is a workspace app for notes, documents, wikis, tasks and databases.",
+  "summary": "Once connected, your assistant can search your Notion workspace, read pages, write and edit pages, manage databases and views, and add comments, all with your own Notion permissions.",
+  "connectors": [
+    {
+      "id": "notion-official",
+      "name": "Notion MCP",
+      "kind": "official",
+      "maker": "Notion Labs, Inc.",
+      "type": "hosted",
+      "url": "https://mcp.notion.com/mcp",
+      "altUrls": [
+        {
+          "url": "https://mcp.notion.com/sse",
+          "note": "Older SSE address. Notion says it will retire it on February 23, 2027. Move to the main address before then."
+        }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your Notion account in the browser and approve access to one workspace. Business and Enterprise workspace owners can also create an MCP token that works without a browser sign-in.",
+      "docs": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "stage": "unknown",
+      "stageNote": "The docs do not name a release stage. They call it Notion's hosted, actively maintained server.",
+      "cost": "Notion MCP works on every Notion plan. Some features need Business or Enterprise: MCP tokens, search across connected apps (with Notion AI), unlimited SQL queries (with Notion AI), some search filters and higher request limits.",
+      "source": {
+        "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "notion-local",
+      "name": "notion-mcp-server",
+      "kind": "official",
+      "maker": "Notion Labs, Inc.",
+      "type": "package",
+      "package": {
+        "registry": "npm",
+        "name": "@notionhq/notion-mcp-server"
+      },
+      "repo": "https://github.com/makenotion/notion-mcp-server",
+      "transport": "stdio",
+      "auth": "token",
+      "authNote": "Needs an internal integration token that you create in Notion, and you share pages with that integration by hand.",
+      "docs": "https://github.com/makenotion/notion-mcp-server",
+      "stage": "deprecated",
+      "stageNote": "The README says this self-hosted server is no longer actively maintained or supported, issues are not monitored, and Notion may sunset the repository. Notion asks you to use the hosted Notion MCP instead.",
+      "source": {
+        "url": "https://github.com/makenotion/notion-mcp-server",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Find pages and databases by topic or title",
+      "Open and read a page or a database",
+      "Create new pages and apply database templates",
+      "Update a page's content and properties",
+      "Move, duplicate and delete pages",
+      "Create a database and add table, board, calendar or chart views",
+      "Query a database to find entries that match a question",
+      "Read comments and add a comment or a reply",
+      "Find your meeting notes by meeting details",
+      "Look up workspace members and teamspaces"
+    ],
+    "source": {
+      "url": "https://developers.notion.com/guides/mcp/tools-faqs",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "notion-search",
+        "does": "Finds pages and databases by topic or title."
+      },
+      {
+        "name": "notion-fetch",
+        "does": "Opens a page, a database or a supported result from a connected app."
+      },
+      {
+        "name": "notion-create-pages",
+        "does": "Drafts documents and applies database templates."
+      },
+      {
+        "name": "notion-update-page",
+        "does": "Updates a page's content and properties."
+      },
+      {
+        "name": "notion-move-pages",
+        "does": "Puts pages in a different location."
+      },
+      {
+        "name": "notion-duplicate-page",
+        "does": "Duplicates an existing page."
+      },
+      {
+        "name": "notion-delete-pages",
+        "does": "Removes pages you no longer need."
+      },
+      {
+        "name": "notion-create-database",
+        "does": "Creates a database with properties and a first view."
+      },
+      {
+        "name": "notion-query-data-sources",
+        "does": "Reads a saved view or finds entries that match your question."
+      },
+      {
+        "name": "notion-create-view",
+        "does": "Shows work in a table, board, calendar, chart or another view."
+      },
+      {
+        "name": "notion-create-comment",
+        "does": "Comments on a page or on specific content, or replies to a discussion."
+      },
+      {
+        "name": "notion-get-comments",
+        "does": "Reads comments, discussions and pending suggestions on a page."
+      },
+      {
+        "name": "notion-query-meeting-notes",
+        "does": "Finds your meeting notes by meeting details, such as a title."
+      },
+      {
+        "name": "notion-get-users",
+        "does": "Finds workspace members and guests by name or email."
+      },
+      {
+        "name": "notion-connector-search",
+        "does": "Finds content in connected apps such as Slack and Google Drive."
+      }
+    ],
+    "source": {
+      "url": "https://developers.notion.com/guides/mcp/tools-faqs",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "You sign in with your own Notion account (OAuth) and pick one workspace.",
+      "After you approve, the assistant can read and update content that you can access in that workspace.",
+      "Only workspace members can connect. Notion refuses the sign-in for workspace guests.",
+      "An admin in your organization may restrict which MCP servers or AI assistants are allowed.",
+      "On Business and Enterprise plans a workspace owner can create an MCP token. The assistant then sends that token to the server and no browser sign-in is needed.",
+      "File uploads up to 20 MiB are supported. Workspace file-size limits still apply."
+    ],
+    "source": {
+      "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "notion-official",
+      "label": "vendor-docs",
+      "needs": "Notion gives this one short route for any assistant that has a connector or plugin library. It does not name the menus of each assistant.",
+      "steps": [
+        {
+          "text": "Open your assistant's connector or plugin library and search for Notion."
+        },
+        {
+          "text": "Select it and follow the prompts to authorize access to your Notion workspace."
+        },
+        {
+          "text": "After you authorize, the assistant can read and update content that you can access in the workspace you selected."
+        },
+        {
+          "text": "If Notion is not listed, check whether your assistant supports adding a custom MCP server. Notion gives this address for manual setup.",
+          "code": "https://mcp.notion.com/mcp",
+          "lang": "text"
+        }
+      ],
+      "source": {
+        "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "notion-official",
+      "label": "vendor-docs",
+      "needs": "Notion gives this one short route for any assistant that has a connector or plugin library. It does not name the menus of each assistant.",
+      "steps": [
+        {
+          "text": "Open your assistant's connector or plugin library and search for Notion."
+        },
+        {
+          "text": "Select it and follow the prompts to authorize access to your Notion workspace."
+        },
+        {
+          "text": "After you authorize, the assistant can read and update content that you can access in the workspace you selected."
+        },
+        {
+          "text": "If Notion is not listed, check whether your assistant supports adding a custom MCP server. Notion gives this address for manual setup.",
+          "code": "https://mcp.notion.com/mcp",
+          "lang": "text"
+        }
+      ],
+      "source": {
+        "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "notion-official",
+      "label": "vendor-docs",
+      "needs": "Claude Code installed, with `claude` on your PATH.",
+      "steps": [
+        {
+          "text": "Run this command in your terminal.",
+          "code": "claude mcp add --transport http notion https://mcp.notion.com/mcp",
+          "lang": "bash"
+        },
+        {
+          "text": "In Claude Code, run `/mcp` and follow the OAuth sign-in to connect your Notion workspace."
+        },
+        {
+          "text": "Optional: add `--scope project` to share the setup with your team through a `.mcp.json` file, or `--scope user` to have it in all your projects. The default is `--scope local`, which is only you in the current project."
+        }
+      ],
+      "source": {
+        "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "notion-official",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "Create a `.cursor/mcp.json` file in your project root with this content. To use Notion in all projects, put the same content in `~/.cursor/mcp.json` instead.",
+          "code": "{\n  \"mcpServers\": {\n    \"notion\": {\n      \"url\": \"https://mcp.notion.com/mcp\"\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Open Customize in Cursor's sidebar, enable Notion and complete the OAuth sign-in to connect your workspace."
+        }
+      ],
+      "source": {
+        "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "notion-official",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "Create a `.vscode/mcp.json` file in your workspace with this content.",
+          "code": "{\n  \"servers\": {\n    \"notion\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.notion.com/mcp\"\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Open the Command Palette (`Cmd+Shift+P` or `Ctrl+Shift+P`) and run MCP: List Servers."
+        },
+        {
+          "text": "Start the Notion server and complete the OAuth sign-in when asked."
+        },
+        {
+          "text": "Optional: to use Notion in all workspaces, run MCP: Open User Configuration from the Command Palette and add the same server there."
+        }
+      ],
+      "source": {
+        "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You see an enterprise policy error and the connection is blocked.",
+      "fix": "An admin in your organization may restrict adding MCP servers. Ask your admin whether Notion MCP is allowed in your AI assistant. Notion workspace owners can also manage access in Notion's admin controls.",
+      "source": {
+        "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Sign-in fails or the assistant cannot reach your workspace.",
+      "fix": "Complete the OAuth sign-in when asked. Disconnect and reconnect the assistant: look for Clear authentication or Disconnect in its MCP settings. Check your permissions in the Notion workspace you are trying to reach.",
+      "source": {
+        "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Your assistant only supports local (stdio) servers, not remote ones.",
+      "fix": "Use the mcp-remote bridge: set the server command to `npx` with the arguments `-y`, `mcp-remote`, `https://mcp.notion.com/mcp`.",
+      "source": {
+        "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Your setup still uses the old address `https://mcp.notion.com/sse`.",
+      "fix": "Notion will retire it on February 23, 2027. In the assistant's Notion server settings, change the transport from SSE to Streamable HTTP and the URL to `https://mcp.notion.com/mcp`. Save, sign in again if asked, and check that the Notion tools are listed.",
+      "source": {
+        "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The assistant says it hit a rate limit.",
+      "fix": "Ask the assistant to do fewer things at the same time, or try again later.",
+      "source": {
+        "url": "https://developers.notion.com/guides/mcp/rate-limits",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Set up my project in Notion with a task tracker, milestones, and linked docs and meeting notes. Use the project details from our conversation.",
+      "Create a release tracker in Notion from our specs and tasks. Show work by status, highlight blockers, and link the relevant decisions and runbooks.",
+      "Remember that I prefer concise project updates with blockers first. Save this preference in my Notion memories."
+    ],
+    "source": {
+      "url": "https://developers.notion.com/guides/mcp/overview",
+      "read": "2026-12-13"
+    }
+  },
+  "limits": {
+    "items": [
+      "Notion MCP uses the same request limits as the Notion API. Every tool call counts toward them. Notion says these limits can change.",
+      "If the wait is 2 seconds or less, Notion MCP retries once. Otherwise it returns the rate limit as an error right away."
+    ],
+    "source": {
+      "url": "https://developers.notion.com/guides/mcp/rate-limits",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "Pages read 2026-12-13: developers.notion.com/guides/mcp/get-started-with-mcp, /overview, /mcp-supported-tools, /tools-faqs, /rate-limits, /mcp-security-best-practices (all read as the .md version of the same page), www.notion.com/help/notion-mcp, and the makenotion/notion-mcp-server README (repo not archived, last push 2026-12-10, but README says not actively maintained). No claude or chatgpt step block: Notion's page only says to find Notion in the assistant's own connector library and follow the prompts, with no per-assistant menu names. Its 'Codex (ChatGPT)' section is for the Codex CLI, not the ChatGPT app, so it was skipped. No builtin connector entry was added because Anthropic's and OpenAI's own help pages were not read. Stage is 'unknown' because the docs name no stage. The exact numbers for request limits are on developers.notion.com/reference/request-limits, which was not opened, so no numbers are given. No steps were written for the deprecated local server. 2026-12-13 editor pass: page re-read step by step in a browser; Claude Code, Cursor and VS Code blocks match. Added the \"Connect from your AI assistant\" route for Claude and ChatGPT, worded as Notion words it (no menu names)."
+}

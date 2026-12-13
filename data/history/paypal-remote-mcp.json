@@ -1,0 +1,17 @@
+{
+ "first": "2026-12-13",
+ "events": [],
+ "endpoint": {
+  "state": "no-answer",
+  "http": 404,
+  "why": "address not found (404)",
+  "since": "2026-12-13",
+  "checked": "2026-12-13"
+ },
+ "docs": {
+  "state": "ok",
+  "http": 200,
+  "since": "2026-12-13",
+  "checked": "2026-12-13"
+ }
+}

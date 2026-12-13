@@ -1,0 +1,123 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "maker": "Anthropic",
+  "intro": "Claude Code is Anthropic's coding assistant that runs in your terminal. It connects to apps through MCP servers. You add a server with one `claude mcp add` command, and Claude Code saves it in a config file for next time.",
+  "supports": {
+    "hosted": true,
+    "local": true,
+    "note": "Claude Code can add remote servers by web address (HTTP, which the docs recommend, and the older SSE) and local servers that run as a program on your machine (stdio). The docs say the SSE transport is deprecated and to use HTTP servers where available.",
+    "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+  },
+  "methods": [
+    {
+      "title": "Add a remote server by web address (HTTP)",
+      "type": "hosted",
+      "needs": "Claude Code installed and signed in.",
+      "steps": [
+        { "text": "In your terminal (not inside a `claude` session), run the add command with a name you choose and the server's address.", "code": "claude mcp add --transport http <name> <url>", "lang": "bash" },
+        { "text": "For example, to add Notion:", "code": "claude mcp add --transport http notion https://mcp.notion.com/mcp", "lang": "bash" },
+        { "text": "If the server takes a fixed token instead of a browser sign-in, pass it as a header.", "code": "claude mcp add --transport http secure-api https://api.example.com/mcp \\\n  --header \"Authorization: Bearer your-token\"", "lang": "bash" },
+        { "text": "If the server needs a browser sign-in, start Claude Code and run the `/mcp` command, then follow the steps in your browser to log in.", "code": "/mcp", "lang": "text" },
+        { "text": "Check that the server is listed and connected.", "code": "claude mcp list", "lang": "bash" }
+      ],
+      "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+    },
+    {
+      "title": "Add a local server that runs on your computer (stdio)",
+      "type": "local",
+      "needs": "Claude Code installed. A server started with `npx` also needs Node.js.",
+      "steps": [
+        { "text": "Run the add command. Everything after the `--` is the command that starts the server.", "code": "claude mcp add [options] <name> -- <command> [args...]", "lang": "bash" },
+        { "text": "The docs' example adds an Airtable server and passes it a key with `--env`.", "code": "claude mcp add --env AIRTABLE_API_KEY=YOUR_KEY --transport stdio airtable \\\n  -- npx -y airtable-mcp-server", "lang": "bash" },
+        { "text": "Keep the `--`. Without it, Claude Code tries to read the server's own flags as its own options." },
+        { "text": "Check the connection.", "code": "claude mcp list", "lang": "bash" }
+      ],
+      "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+    },
+    {
+      "title": "Share a server with your team in a project .mcp.json file",
+      "type": "hosted",
+      "steps": [
+        { "text": "Add the server with project scope. This writes it to `.mcp.json` in the project root.", "code": "claude mcp add --transport http shared-server --scope project https://example.com/mcp", "lang": "bash" },
+        { "text": "The file then looks like this. You can also write it by hand.", "code": "{\n  \"mcpServers\": {\n    \"shared-server\": {\n      \"type\": \"http\",\n      \"url\": \"https://example.com/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Check `.mcp.json` into version control so everyone on the team gets the same servers." },
+        { "text": "Claude Code asks each person to approve servers from a `.mcp.json` file before it uses them. To see that question again, reset the choices.", "code": "claude mcp reset-project-choices", "lang": "bash" }
+      ],
+      "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+    },
+    {
+      "title": "Use the connectors already on your Claude account",
+      "type": "directory",
+      "needs": "Claude Code logged in with a claude.ai account. The docs say connectors are not loaded when an API key or a third-party provider such as Amazon Bedrock is the active sign-in.",
+      "steps": [
+        { "text": "Add the connector at claude.ai/customize/connectors. On Team and Enterprise plans an Owner can add servers for the organization." },
+        { "text": "Finish any sign-in steps for the connector in claude.ai." },
+        { "text": "In Claude Code, run `/mcp`. Servers from claude.ai appear in the list, marked as coming from claude.ai.", "code": "/mcp", "lang": "text" }
+      ],
+      "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+    }
+  ],
+  "facts": [
+    {
+      "text": "SSE servers are still documented: `claude mcp add --transport sse <name> <url>`. The docs mark the SSE transport as deprecated and say to use HTTP servers where available.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+    },
+    {
+      "text": "There are three scopes, picked with `--scope`. Local (the default) loads in the current project only and is stored in `~/.claude.json`. Project loads in the current project, is shared through version control and is stored in `.mcp.json` in the project root. User loads in all your projects and is stored in `~/.claude.json`.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+    },
+    {
+      "text": "On Windows, `~/.claude.json` means `%USERPROFILE%\\.claude.json`, typically `C:\\Users\\YourName\\.claude.json`.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp-quickstart", "read": "2026-12-13" }
+    },
+    {
+      "text": "To manage servers: `claude mcp list` lists them with a status, `claude mcp get <name>` shows one server's details, and `claude mcp remove <name>` removes one. Inside Claude Code, `/mcp` shows server status.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+    },
+    {
+      "text": "Sign-in tokens are stored and refreshed automatically. To take access away, use \"Clear authentication\" in the `/mcp` menu. If your browser does not open by itself, copy the address Claude Code shows and open it by hand.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+    },
+    {
+      "text": "`claude mcp add-from-claude-desktop` copies servers you already set up in Claude Desktop. The docs say it only works on macOS and Windows Subsystem for Linux (WSL).",
+      "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+    },
+    {
+      "text": "A tool's output is limited to 25,000 tokens by default. You can change that with the `MAX_MCP_OUTPUT_TOKENS` environment variable. A warning shows when an output passes 10,000 tokens.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+    },
+    {
+      "text": "Anthropic's docs say to check that you trust each server before you connect it, and note that servers which fetch outside content can expose you to prompt injection.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "`/mcp` shows No MCP servers.",
+      "fix": "You may have added the server from a different project. Local-scoped servers belong to the project where you added them. Add it again from the project you are in, or add it with `--scope user`. Also check you did not edit a file in the wrong place: the right files are `~/.claude.json` and `<project>/.mcp.json`.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp-quickstart", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The status shows Failed to connect or Connection error.",
+      "fix": "Run `claude mcp get <name>` to see the error detail and the saved address or command. For a remote server, compare the address with the one in the server's docs, then remove it and add it again with the right address. For a local server, run its command by hand in your terminal to see the real error. If the saved command differs from what you typed, you probably left out the `--` before it.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp-quickstart", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Connection timed out at startup.",
+      "fix": "The server took longer than the default 30-second startup limit, which can happen the first time `npx` downloads a package. Raise the limit with the `MCP_TIMEOUT` environment variable, in milliseconds, for example `MCP_TIMEOUT=60000 claude`.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp-quickstart", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Changes to `.mcp.json` do not take effect.",
+      "fix": "Claude Code reads `.mcp.json` when a session starts, so exit and start again. If the servers still do not appear, run `claude mcp list` and look for a parse warning. If you rejected the server when asked, run `claude mcp reset-project-choices`.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp-quickstart", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Browser sign-in fails or the browser does not open.",
+      "fix": "Run `/mcp`, select the server and choose Authenticate again. If the browser does not open, copy the address shown in the terminal and open it by hand.",
+      "source": { "url": "https://code.claude.com/docs/en/mcp-quickstart", "read": "2026-12-13" }
+    }
+  ],
+  "notes": "Read 2026-12-13. The mcp page is about 190,000 characters; the middle and end were read from the raw markdown, the start through WebFetch quotes. The page also documents a WebSocket option and `claude mcp add --web` (adds a connector to the claude.ai account; needs Pro, Max or Ultra on v2.1.330+, Team or Enterprise on v2.1.332+), left out to keep the page short. The Windows `cmd /c` wrapper note for npx was not found on the page today, so it is not included. The docs' third-party-server warning uses the word 'risk'; reported as a plain fact."
+}

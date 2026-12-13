@@ -1,0 +1,158 @@
+{
+  "slug": "mailchimp",
+  "name": "Mailchimp",
+  "status": "ok",
+  "jobs": ["marketing"],
+  "about": "Mailchimp is an email marketing service from Intuit for sending campaigns and managing audiences.",
+  "summary": "Once connected, your assistant can read your Mailchimp audiences, campaigns and reports, and, if you allow it, build segments, draft campaigns, send test emails and schedule sends after you confirm each one.",
+  "connectors": [
+    {
+      "id": "mailchimp-official",
+      "name": "Mailchimp MCP server",
+      "kind": "official",
+      "maker": "Intuit Mailchimp",
+      "type": "hosted",
+      "url": "https://mcp.mailchimp.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your Mailchimp login in the browser and choose what the assistant may do in three groups: Read, Write and Send. There is no API key, client ID or secret to set up.",
+      "docs": "https://mailchimp.com/developer/mcp/guides/connect/",
+      "stage": "unknown",
+      "stageNote": "The docs do not name a release stage.",
+      "cost": "Works with a Mailchimp account on any plan. Mailchimp says the MCP server is free to use.",
+      "source": { "url": "https://mailchimp.com/developer/mcp/guides/connect/", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Find and list campaigns and read their settings and content",
+      "Read the report for a sent campaign: opens, clicks, bounces and unsubscribes",
+      "List your audiences with contact counts and growth by month",
+      "Find a contact by email or name and see their tags",
+      "List segments and create or update a segment",
+      "Create a campaign draft and set its subject line, audience and content",
+      "Run the send checklist for a campaign and list what is missing",
+      "Send a test email, schedule a campaign or unschedule it",
+      "List products in a connected store and see products sold from a campaign"
+    ],
+    "source": { "url": "https://mailchimp.com/developer/mcp/available-tools/core-catalog/", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "mailchimp_get_campaigns", "does": "Lists campaigns with status and send time. Needs Read." },
+      { "name": "mailchimp_get_search_campaigns", "does": "Finds campaigns by words in the title, subject or content. Needs Read." },
+      { "name": "mailchimp_get_reports_id", "does": "Returns the report for a sent campaign: opens, clicks, bounces and unsubscribes. Needs Read." },
+      { "name": "mailchimp_get_reports_id_click_details", "does": "Returns clicks per link in a sent campaign. Needs Read." },
+      { "name": "mailchimp_get_lists", "does": "Lists audiences with contact counts. Needs Read." },
+      { "name": "mailchimp_get_lists_id_growth_history", "does": "Returns audience growth by month. Needs Read." },
+      { "name": "mailchimp_get_search_members", "does": "Finds a contact across audiences by email or name. Needs Read." },
+      { "name": "mailchimp_list_segments", "does": "Lists the regular segments in an audience. Needs Read." },
+      { "name": "mailchimp_post_lists_id_segments", "does": "Creates a segment. The preview shows the conditions. Needs Write." },
+      { "name": "mailchimp_post_campaigns", "does": "Creates a campaign draft for an audience. Needs Write." },
+      { "name": "mailchimp_put_campaigns_id_content", "does": "Sets a draft's content from HTML or a template. Needs Write." },
+      { "name": "mailchimp_get_campaigns_id_send_checklist", "does": "Runs the send checklist for a campaign and lists what is missing. Needs Read." },
+      { "name": "mailchimp_post_campaigns_id_actions_test", "does": "Sends a test email to the addresses you name. Needs Send." },
+      { "name": "mailchimp_post_campaigns_id_actions_schedule", "does": "Schedules a campaign for a future time. Needs Send." },
+      { "name": "mailchimp_get_ecommerce_stores_id_products", "does": "Lists products in a connected store. Needs Read." }
+    ],
+    "source": { "url": "https://mailchimp.com/developer/mcp/available-tools/core-catalog/", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You sign in with your Mailchimp login through OAuth. Each assistant you connect is its own connection with its own permissions.",
+      "Read is on by default. It covers audiences, contacts, segments, campaigns, reports, templates and store data.",
+      "Write is off until you turn it on at sign-in. It covers creating and editing segments, campaign drafts, content and audience settings.",
+      "Send is off until you turn it on at sign-in. It covers sending a test email, scheduling and unscheduling a campaign, and pausing or resuming an RSS campaign. The assistant cannot send a campaign immediately.",
+      "Every Write or Send action first returns a preview in the chat and runs only after you confirm. No setting skips the preview.",
+      "The assistant acts as you and cannot do more than your Mailchimp user level allows. A Viewer gets read access only. Account billing and user management are not available at any level.",
+      "Data goes from Mailchimp to your assistant only when a tool is called, and only the fields that tool returns. Nothing is synced in the background.",
+      "To see or remove a connection, open Integrations in Mailchimp and choose Manage, then Disconnect. To change permissions, disconnect and connect again."
+    ],
+    "source": { "url": "https://mailchimp.com/developer/mcp/guides/permissions/", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "mailchimp-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Run this once in your terminal.", "code": "claude mcp add --transport http mailchimp https://mcp.mailchimp.com/mcp", "lang": "bash" },
+        { "text": "Start `claude`, run `/mcp`, select mailchimp and choose Authenticate." },
+        { "text": "A browser window opens. Sign in to Mailchimp and, if you have several accounts, pick the one to connect." },
+        { "text": "On the permissions screen, Read is on and Write and Send are off. Turn on what you need and choose Allow." },
+        { "text": "The terminal then shows the server as connected with the number of tools loaded." }
+      ],
+      "source": { "url": "https://mailchimp.com/developer/mcp/guides/connect/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "mailchimp-official",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Add the server to `~/.cursor/mcp.json`. Create the file if it does not exist. You can also open Settings, select MCP, choose Add new MCP server and paste the URL.", "code": "{\n  \"mcpServers\": {\n    \"mailchimp\": {\n      \"url\": \"https://mcp.mailchimp.com/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Cursor asks you to sign in the first time the server is used. If it does not, select the server in the MCP settings and choose Login." },
+        { "text": "Sign in to Mailchimp and, if you have several accounts, pick the one to connect." },
+        { "text": "On the permissions screen, Read is on and Write and Send are off. Turn on what you need and choose Allow." }
+      ],
+      "source": { "url": "https://mailchimp.com/developer/mcp/guides/connect/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "mailchimp-official",
+      "label": "vendor-docs",
+      "needs": "VS Code version 1.102 or later with MCP enabled.",
+      "steps": [
+        { "text": "Add the server to `.vscode/mcp.json` in your project, or to your user settings to use it everywhere.", "code": "{\n  \"servers\": {\n    \"mailchimp\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.mailchimp.com/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "VS Code asks you to allow the server, then opens the Mailchimp sign-in." },
+        { "text": "Sign in to Mailchimp and, if you have several accounts, pick the one to connect." },
+        { "text": "On the permissions screen, Read is on and Write and Send are off. Turn on what you need and choose Allow." }
+      ],
+      "source": { "url": "https://mailchimp.com/developer/mcp/guides/connect/", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The server connects but shows no tools.",
+      "fix": "Sign in again and allow at least the Read group. If your Mailchimp role is Viewer, Write and Send tools are hidden even when granted.",
+      "source": { "url": "https://mailchimp.com/developer/mcp/guides/connect/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Authentication failed, or you get a 401 error after it used to work.",
+      "fix": "The connection was disconnected in Mailchimp or the token expired. Sign in again from the assistant. In Claude Code, run `/mcp` and choose Authenticate. In Cursor and VS Code, use the server's Login action.",
+      "source": { "url": "https://mailchimp.com/developer/mcp/guides/connect/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "A tool returns \"not available with this connection\".",
+      "fix": "Some Mailchimp features are not available through AI tools yet. Use the Mailchimp app for those.",
+      "source": { "url": "https://mailchimp.com/developer/mcp/guides/connect/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "A change you asked for did not happen.",
+      "fix": "Writes run only after you confirm the preview. Look in the chat for a waiting preview, and check that Write or Send is on for this connection.",
+      "source": { "url": "https://mailchimp.com/developer/mcp/guides/connect/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The server address is not accepted.",
+      "fix": "Use the URL exactly as shown, with no slash at the end.",
+      "source": { "url": "https://mailchimp.com/developer/mcp/guides/connect/", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Which Mailchimp account am I connected to, and what plan is it on?",
+      "Compare opens and clicks for my last 3 campaigns and tell me which links did best.",
+      "Is jane@example.com in any of my audiences, and what tags does she have?",
+      "Create a draft called Summer News for my main audience with this content, run the checklist, and schedule it for next Tuesday at 10am."
+    ],
+    "source": { "url": "https://mailchimp.com/developer/mcp/guides/connect/", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Only Streamable HTTP is supported. SSE and stdio are not.",
+      "Some MCP clients ask you to sign in again about once an hour. Your permission choices are not carried over, so check them each time before you choose Allow.",
+      "Store and sales data need an e-commerce store connected to Mailchimp."
+    ],
+    "source": { "url": "https://mailchimp.com/developer/mcp/guides/connect/", "read": "2026-12-13" }
+  },
+  "notes": "Read 2026-12-13 as Mailchimp's own .md versions of mailchimp.com/developer/mcp/guides/connect, /getting-started, /permissions and /available-tools/overview + /core-catalog; source URLs are the matching HTML pages (200). 'cost' and the Intuit naming come from the getting-started page (https://mailchimp.com/developer/mcp/guides/getting-started/), not the connector source URL. NO claude or chatgpt steps: Mailchimp's docs say Claude, ChatGPT, Gemini and Perplexity users should 'install the Mailchimp connector from the tool's own directory instead' and only give links (Claude: https://claude.com/marketplace/connectors/intuit-mailchimp ; ChatGPT: https://chatgpt.com/plugins/plugin_asdk_app_693b20fccbac8191bdc178bb493de3e5), no click steps. I did not open those directory pages or an Anthropic/OpenAI help page for them, so no builtin connector entry was added. A search result (mcpservers.org) lists a different URL https://ai-inc.mailchimp.com/claude/mcp/v2; not on Mailchimp's docs, not used. A separate 'Transactional Messaging MCP' (Mandrill) exists with its own setup; not covered. No numeric rate limits are stated on the pages read. Full catalog page (/available-tools/full-catalog) not opened."
+}

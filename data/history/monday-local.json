@@ -1,0 +1,22 @@
+{
+ "first": "2026-12-13",
+ "events": [],
+ "package": {
+  "version": "3.3.1",
+  "released": "2026-09-22",
+  "checked": "2026-12-13"
+ },
+ "repo": {
+  "archived": false,
+  "pushed": "2026-12-13",
+  "stars": 440,
+  "license": "MIT",
+  "checked": "2026-12-13"
+ },
+ "docs": {
+  "state": "ok",
+  "http": 200,
+  "since": "2026-12-13",
+  "checked": "2026-12-13"
+ }
+}

@@ -1,0 +1,290 @@
+{
+  "slug": "whatsapp",
+  "name": "WhatsApp",
+  "status": "ok",
+  "jobs": [
+    "sales-support"
+  ],
+  "about": "WhatsApp is a messaging app. Businesses reach customers on it through the WhatsApp Business Platform (Cloud API) from Meta.",
+  "summary": "Meta's own connector is for the WhatsApp Business Platform. Once connected, your assistant can list the businesses and WhatsApp accounts you administer, set up phone numbers, manage message templates, configure webhooks and send messages from your registered numbers. It is made for people who build or run a WhatsApp Business integration.",
+  "connectors": [
+    {
+      "id": "whatsapp-business-tools-mcp",
+      "name": "WhatsApp Business Tools MCP",
+      "kind": "official",
+      "maker": "Meta",
+      "type": "hosted",
+      "url": "https://mcp.facebook.com/whatsapp_business_tools",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your Meta developer account. No client ID or redirect URI is needed, and you do not create a Meta app for this server. Meta lists these supported clients: Claude Code, Claude Desktop, ChatGPT, Codex CLI and the Codex app. In clients that ask for a server name, use `WhatsApp Business Tools`.",
+      "docs": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "stage": "beta",
+      "stageNote": "Meta says the interface and tool set are in beta and may change. The server is rolling out gradually, so it may not be available to your account yet, even after your client connects.",
+      "source": {
+        "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "List the businesses you administer and the WhatsApp accounts under them",
+      "List phone numbers with their status and onboarding state",
+      "Add a phone number, send it a verification code, verify it and register it for messaging",
+      "List and inspect message templates",
+      "Create, update and delete message templates",
+      "Send an approved template message, or a free-form text inside the 24-hour customer service window",
+      "Set the webhook callback URL and subscribe a WhatsApp account to your app's webhooks",
+      "Help set up a payment method so the account can send billable messages",
+      "Check business verification status and start verification"
+    ],
+    "source": {
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "whatsapp_biz_businesses",
+        "does": "Lists the businesses you administer and granted during sign-in. Use it first to pick a business."
+      },
+      {
+        "name": "whatsapp_biz_accounts",
+        "does": "Lists the WhatsApp accounts under a business."
+      },
+      {
+        "name": "whatsapp_biz_phone_numbers",
+        "does": "Lists the phone numbers on a business or WhatsApp account, with status and onboarding state."
+      },
+      {
+        "name": "whatsapp_biz_add_phone_number",
+        "does": "Adds a phone number to a WhatsApp account."
+      },
+      {
+        "name": "whatsapp_biz_send_verification_code",
+        "does": "Sends a verification code to a phone number."
+      },
+      {
+        "name": "whatsapp_biz_verify_phone_number",
+        "does": "Verifies a phone number with the code you received."
+      },
+      {
+        "name": "whatsapp_biz_register_phone_number",
+        "does": "Registers a verified number so it can send and receive."
+      },
+      {
+        "name": "whatsapp_biz_list_templates",
+        "does": "Lists the message templates on an account."
+      },
+      {
+        "name": "whatsapp_biz_create_template",
+        "does": "Creates a message template."
+      },
+      {
+        "name": "whatsapp_biz_send_message",
+        "does": "Sends a free-form text or an approved template message from a registered number. It confirms the target with you before sending."
+      },
+      {
+        "name": "whatsapp_biz_configure_webhooks",
+        "does": "Sets the callback URL and verify token for the WhatsApp topic and subscribes the allowed fields."
+      },
+      {
+        "name": "whatsapp_biz_subscribe_webhook",
+        "does": "Subscribes a WhatsApp account to your app's webhooks so its events are delivered."
+      },
+      {
+        "name": "whatsapp_biz_configure_payments",
+        "does": "Configures a payment method so the account can send billable messages."
+      },
+      {
+        "name": "whatsapp_biz_verify_business",
+        "does": "Checks and starts business verification."
+      },
+      {
+        "name": "whatsapp_biz_system_user_token",
+        "does": "Gives a link to the System Users page in Business Settings, where you generate a system user access token yourself."
+      }
+    ],
+    "source": {
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "You sign in with your Meta developer account (OAuth). The assistant acts as you, on the apps and businesses you administer.",
+      "It works with WhatsApp Business accounts and phone numbers on the WhatsApp Business Platform (Cloud API), under the businesses you select during sign-in.",
+      "Permission `business_management`: discover and act on the businesses you administer that you selected during consent.",
+      "Permission `whatsapp_business_management`: manage WhatsApp Business accounts, phone numbers, message templates and webhooks.",
+      "Permission `whatsapp_business_messaging`: send messages from your registered phone numbers.",
+      "Before most tools work you need admin access to the business (the MANAGE role), admin access to a WhatsApp-enabled app connected to that business, and the WhatsApp Business Cloud API Terms of Service accepted for that business.",
+      "You can review these permissions and revoke access on Facebook under Settings > Your Activity > Business Integrations."
+    ],
+    "source": {
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "whatsapp-business-tools-mcp",
+      "label": "vendor-docs",
+      "needs": "A current version of Claude Code and a Meta account with access to the businesses and apps you want to manage.",
+      "steps": [
+        {
+          "text": "Add the server. Replace `<SERVER_ALIAS>` with a short name without spaces, and `<SERVER_URL>` with `https://mcp.facebook.com/whatsapp_business_tools` (the address on Meta's WhatsApp Business Tools MCP page).",
+          "code": "claude mcp add --transport http <SERVER_ALIAS> <SERVER_URL>",
+          "lang": "bash"
+        },
+        {
+          "text": "This adds the server for the current project only. To use it in every project, add `--scope user`."
+        },
+        {
+          "text": "Run `/mcp` in a Claude Code session, select the server, and authenticate."
+        },
+        {
+          "text": "Sign in with the Meta account that has access to the assets you need. Review the requested permissions, select the assets the assistant can access, and approve."
+        },
+        {
+          "text": "To check, run `claude mcp list`. A connected server shows `Connected`. Then ask for a read-only tool such as `whatsapp_biz_businesses`, which lists the businesses you administer."
+        }
+      ],
+      "source": {
+        "url": "https://developers.facebook.com/documentation/mcp/connect-an-mcp-client",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude",
+      "connector": "whatsapp-business-tools-mcp",
+      "label": "vendor-docs",
+      "needs": "A current version of Claude Desktop or Claude on the web, and a Meta account with access to the businesses and apps you want to manage.",
+      "steps": [
+        {
+          "text": "In Claude Desktop or Claude on the web, open Settings > Connectors > Add custom connector."
+        },
+        {
+          "text": "Enter the server name `WhatsApp Business Tools` and this URL. Meta's steps say to take both from the server's own page. These are the values on its WhatsApp Business Tools MCP page.",
+          "code": "https://mcp.facebook.com/whatsapp_business_tools",
+          "lang": "text"
+        },
+        {
+          "text": "If sign-in does not start by itself, start it from Claude. Sign in with the Meta account that has access to the assets you need."
+        },
+        {
+          "text": "Review the requested permissions, select the assets the assistant can access, and approve the request."
+        },
+        {
+          "text": "Return to Claude and wait for it to report that the server is connected."
+        }
+      ],
+      "source": {
+        "url": "https://developers.facebook.com/documentation/mcp/connect-an-mcp-client",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "whatsapp-business-tools-mcp",
+      "label": "vendor-docs",
+      "needs": "ChatGPT Developer mode, and a Meta account with access to the businesses and apps you want to manage.",
+      "steps": [
+        {
+          "text": "In ChatGPT, open Settings > Connectors > Advanced settings, then turn on Developer mode."
+        },
+        {
+          "text": "Go to Settings > Connectors and create a connector."
+        },
+        {
+          "text": "Enter the server name `WhatsApp Business Tools` and this URL. Meta's steps say to take both from the server's own page. These are the values on its WhatsApp Business Tools MCP page.",
+          "code": "https://mcp.facebook.com/whatsapp_business_tools",
+          "lang": "text"
+        },
+        {
+          "text": "Select OAuth for authentication. This server needs no client ID."
+        },
+        {
+          "text": "Create the connector, then sign in with your Meta account, review the permissions, select the assets and approve."
+        },
+        {
+          "text": "During a conversation, select the server from the composer's Developer mode menu. Developer mode turns on both read and write tools, so review each tool call before you approve it."
+        }
+      ],
+      "source": {
+        "url": "https://developers.facebook.com/documentation/mcp/connect-an-mcp-client",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "\"It looks like this app isn't available.\"",
+      "fix": "Your account does not have approved access to that server yet. Check the server page for its availability and access requirements.",
+      "source": {
+        "url": "https://developers.facebook.com/documentation/mcp/connect-an-mcp-client",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "\"Dynamic registration is not available for this client.\" or \"Facebook login is currently unavailable for this app\".",
+      "fix": "The server does not recognize or support your client yet. Use a client that the server page lists as supported.",
+      "source": {
+        "url": "https://developers.facebook.com/documentation/mcp/connect-an-mcp-client",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Sign-in succeeds, but no tools appear.",
+      "fix": "Reconnect the server from your client. If tools still do not appear, restart the client so that it requests the tool list again, and sign in again if asked.",
+      "source": {
+        "url": "https://developers.facebook.com/documentation/mcp/connect-an-mcp-client",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "A tool reports insufficient permissions.",
+      "fix": "Sign in again and grant the required scope, or choose an asset that your account can access. If that does not help, the tool might need an app capability or asset role. Check the server page's prerequisites.",
+      "source": {
+        "url": "https://developers.facebook.com/documentation/mcp/connect-an-mcp-client",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "\"The Mcp-Session-Id is unknown or has expired.\"",
+      "fix": "The session expired, which is separate from your sign-in. Your client starts a new session on its next request. Reconnect the server if it does not.",
+      "source": {
+        "url": "https://developers.facebook.com/documentation/mcp/connect-an-mcp-client",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "List the businesses I can manage on WhatsApp.",
+      "List the phone numbers and their status for this business.",
+      "List the approved templates for this account.",
+      "Create a marketing template named order_update in en_US.",
+      "What's the business verification status, and how do I start it?"
+    ],
+    "source": {
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "limits": {
+    "items": [
+      "Requests are rate limited per user per tool. Meta gives no number. If you go over, the tool returns a rate-limit error and you retry after a short wait.",
+      "A free-form text message is only delivered inside the 24-hour customer service window. Outside it you send an approved template message.",
+      "The server is in beta and is rolling out gradually, so it may not be available to your account yet.",
+      "For accounts that clients have shared with a partner business, changing the account or sending messages from it is not supported."
+    ],
+    "source": {
+      "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "Official: Meta's WhatsApp Business Tools MCP page and Meta's 'Connect an MCP client to Meta' page, both read in full with curl (developers.facebook.com served them as markdown, 200). The step blocks are on the connect page; the server name, URL, supported clients and 'no client ID' fact are on the WhatsApp server page. The connect page also has Cursor, Codex CLI and Codex app steps, but the WhatsApp server page does not list Cursor as a supported client, so no Cursor block. The Claude block covers 'Claude Desktop or Claude on the web' as the connect page words it; the WhatsApp page's supported list names Claude Desktop only. This official connector is for the WhatsApp Business Platform, not for reading personal chats. COMMUNITY CONNECTOR NOT LISTED, editor please decide: the widely used one is lharries/whatsapp-mcp (GitHub API today: 7,050 stars, not archived, last commit 2025-07-13). Its last commit is older than 12 months, so it fails the 'clearly maintained' rule and I left it out. What its README (raw.githubusercontent.com/lharries/whatsapp-mcp/main/README.md, read today) states, if the editor wants to add it as community: it 'connects to your personal WhatsApp account directly via the Whatsapp web multidevice API (using the whatsmeow library)'; you link it by scanning a QR code with your WhatsApp mobile app the first time you run its Go bridge; after about 20 days you might need to re-authenticate; all messages are stored locally in a SQLite database and only sent to an LLM when the agent accesses them through tools; tools: search_contacts, list_messages, list_chats, get_chat, get_direct_chat_by_contact, get_contact_chats, get_last_interaction, get_message_context, send_message, send_file, send_audio_message, download_media; README gives config steps for Claude Desktop (claude_desktop_config.json) and Cursor (~/.cursor/mcp.json); needs Go, Python 3.6+, UV. Two maintained alternatives were checked and are not widely used: jlucaso1/whatsapp-mcp-ts (77 stars, last push 2026-01-23) and Sealjay/mcp-whatsapp (32 stars, last push 2026-12-06); their READMEs were not read. 2026-12-13 editor pass: both Meta pages re-read in a browser; step text now says which values come from the server page."
+}

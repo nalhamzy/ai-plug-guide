@@ -1,0 +1,176 @@
+{
+  "id": "cursor",
+  "name": "Cursor",
+  "longName": "Cursor (now Grok Build)",
+  "maker": "Anysphere",
+  "intro": "Cursor is an AI code editor. Its website now carries the banner \"Cursor is now Grok Build\", and its docs have moved to docs.grok.com/build and use the new name. Connectors (MCP servers) are added with one click from the Customize panel, or by writing them into a file called `mcp.json`, which still lives in a `.cursor` folder.",
+  "supports": {
+    "hosted": true,
+    "local": true,
+    "note": "The docs list three transports: stdio (a program started by a command on your computer), SSE and Streamable HTTP (both reached by a URL, on your machine or remote). The MCP page names no plan requirement for adding a server. Team and enterprise admins have their own controls for which servers users may run.",
+    "source": {
+      "url": "https://docs.grok.com/build/agents-window/mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "methods": [
+    {
+      "title": "Install a server with one click from Customize",
+      "type": "directory",
+      "steps": [
+        {
+          "text": "Open Customize in the sidebar."
+        },
+        {
+          "text": "Click MCPs."
+        },
+        {
+          "text": "Browse the servers on offer or search for the one you want."
+        },
+        {
+          "text": "Click Add to Grok Build next to the server."
+        },
+        {
+          "text": "Follow the sign-in prompts if it asks. The server is then connected and Agent uses its tools when they fit."
+        }
+      ],
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/help/customization/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "title": "Add a remote server by URL in mcp.json",
+      "type": "hosted",
+      "steps": [
+        {
+          "text": "Open or create the config file. For one project (shared with your team), use `.cursor/mcp.json` in the project folder. For all your projects, use `~/.cursor/mcp.json` in your home directory."
+        },
+        {
+          "text": "Add the server's address under `mcpServers`.",
+          "code": "{\n  \"mcpServers\": {\n    \"my-service\": {\n      \"url\": \"https://mcp.example.com/sse\"\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "If the server wants a token, send it in a header.",
+          "code": "{\n  \"mcpServers\": {\n    \"my-service\": {\n      \"url\": \"https://mcp.example.com/sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer your-token-here\"\n      }\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Save the file and restart Grok Build."
+        }
+      ],
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/help/customization/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "title": "Add a local server (a command on your computer) in mcp.json",
+      "type": "local",
+      "steps": [
+        {
+          "text": "Open or create `.cursor/mcp.json` in your project folder, or `~/.cursor/mcp.json` in your home directory for all projects."
+        },
+        {
+          "text": "Add the command that starts the server, its arguments and any keys it needs.",
+          "code": "{\n  \"mcpServers\": {\n    \"server-name\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"mcp-server\"],\n      \"env\": {\n        \"API_KEY\": \"your-key-here\"\n      }\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Save the file and restart Grok Build."
+        }
+      ],
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/help/customization/mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "text": "The name changed. The cursor.com home page shows the banner \"Cursor is now Grok Build\", and its footer reads \"© 2026 Anysphere, Inc.\" The docs address cursor.com/docs now forwards to docs.grok.com/build.",
+      "source": {
+        "url": "https://cursor.com/",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "text": "Config files: `.cursor/mcp.json` in the project folder (commit it to git to share it with your team) and `~/.cursor/mcp.json` in your home directory (personal, all projects). The two are merged. If the same server name is in both, the project file wins.",
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/help/customization/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "text": "Hosted Cloud Agents do not read `~/.cursor/mcp.json`.",
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "text": "You can use variables in the `command`, `args`, `env`, `url` and `headers` fields: `${env:NAME}`, `${userHome}`, `${workspaceFolder}`, `${workspaceFolderBasename}` and `${pathSeparator}`. This keeps keys out of the file itself.",
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "text": "Sign-in for remote servers uses OAuth. For a provider that gives you a fixed client ID, add an `auth` block with `CLIENT_ID` (and, if needed, `CLIENT_SECRET` and `scopes`) to the server entry. The redirect addresses to register are `https://www.cursor.com/agents/mcp/oauth/callback` for the web and `http://localhost:8787/callback` for the desktop app.",
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "text": "By default, Agent asks for your approval before it uses an MCP tool. You can switch a server off without removing it: open Customize > MCPs and click the toggle next to the server.",
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/help/customization/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "text": "The `mcp.json` file is for the Agents Window. The Terminal UI is set up differently: it uses `[mcp_servers]` in `config.toml` and the `grok mcp add` command. The docs say it also reads `.cursor/mcp.json` for compatibility.",
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "A server does not connect, cannot sign in or crashes.",
+      "fix": "Read the logs. Open the Output panel with `Cmd+Shift+U` on Mac or `Ctrl+Shift+U` on Windows and Linux, then select MCP Logs from the dropdown.",
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/help/customization/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "A server is stuck and needs a restart.",
+      "fix": "Remove the server in Customize > MCPs, then add it again.",
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/help/customization/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "A server cannot find the keys or variables set in your shell profile.",
+      "fix": "Make sure Grok Build can read those variables, and restart Grok Build after you change the profile.",
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/help/customization/mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "On Windows, a command (stdio) server will not start and MCP Logs say the server requires sandboxing.",
+      "fix": "This happens when an admin has turned on MCP Network Controls, because Windows does not support that sandbox. An admin must add a Command entry for the server with the No sandbox network mode.",
+      "source": {
+        "url": "https://docs.grok.com/build/agents-window/help/customization/mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "notes": "IMPORTANT for the editor, read 2026-12-13: every cursor.com/docs URL (cursor.com/docs, /docs/mcp, /docs/context/mcp, /help/customization/mcp) and docs.cursor.com answer 308 and forward to docs.grok.com/build/... The pages there call the product 'Grok Build' throughout and never name a company; cursor.com's home page banner says 'Cursor is now Grok Build', a post is titled 'Cursor is now a part of SpaceX', and the footer says '© 2026 Anysphere, Inc.'. The brief asked for id 'cursor', name 'Cursor' and sources on cursor.com/docs; the sources here are the docs.grok.com pages that cursor.com forwards to. Decide whether the site should show the name as 'Cursor', 'Grok Build' or both. Button and menu names are kept as the docs give them (Customize, MCPs, Add to Grok Build). NOT FOUND in the docs today: any tool-count limit (neither page states one), a 'Tools & MCP' settings screen, or step-by-step sign-in labels for a remote server added by hand. The reference page was read as a small-model summary plus exact code blocks; the help page's JSON blocks were copied as returned."
+}

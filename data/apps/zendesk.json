@@ -1,0 +1,145 @@
+{
+  "slug": "zendesk",
+  "name": "Zendesk",
+  "status": "ok",
+  "jobs": [
+    "sales-support"
+  ],
+  "about": "Zendesk is a customer service platform for support tickets, messaging and help centers.",
+  "summary": "Once connected, your assistant can create and update tickets, look up users and organizations, search your help center and apply macros, using only the tools a Zendesk admin has granted. The connection runs through Zendesk Bridge, which is in an early access program.",
+  "connectors": [
+    {
+      "id": "zendesk-mcp-server",
+      "name": "Zendesk MCP server (through Zendesk Bridge)",
+      "kind": "official",
+      "maker": "Zendesk",
+      "type": "hosted",
+      "url": "https://example.zendesk.com/mcp",
+      "perAccount": true,
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "The address above is the example from Zendesk's help article. Your own address is shown in Admin Center, under AI > External AI, on the Setup tab of your connection. A Zendesk admin first creates that connection and picks the tools it may use. Zendesk has pre-built providers for ChatGPT, Claude, Claude Code and Visual Studio Code, among others. With a pre-built provider, each user authorizes the app for their own Zendesk account and there is no client secret.",
+      "docs": "https://support.zendesk.com/hc/en-us/articles/11400026079130",
+      "stage": "preview",
+      "stageNote": "Zendesk Bridge and external AI agents are in an early access program (EAP). An admin joins it in Admin Center under AI > External AI > External AI early access.",
+      "cost": "Available on Suite Team, Growth, Professional, Enterprise and Enterprise Plus, and on Support Team, Professional and Enterprise. Free during the EAP. Zendesk says plan packaging and pricing might change at general availability.",
+      "source": {
+        "url": "https://support.zendesk.com/hc/en-us/articles/11400026079130",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Create and update tickets",
+      "Look up users and organizations",
+      "Search your help center",
+      "Apply macros",
+      "Pull all open tickets for a customer and find similar issues that were resolved",
+      "Look at your ticket fields, macros and triggers and suggest a new escalation process",
+      "Open Admin Center for context, search admin settings and view usage summaries (read-only during the EAP)"
+    ],
+    "source": {
+      "url": "https://support.zendesk.com/hc/en-us/articles/11398710406554",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "By default an outside assistant has no access. It can use only the Zendesk tools an admin explicitly grants to its connection.",
+      "The admin also chooses who may use the connection: admins only, or selected agent groups.",
+      "The acting user's role, group access and permissions are checked each time a tool is called. A user who cannot do something in Zendesk cannot do it through the assistant.",
+      "The assistant signs in to Zendesk with its own identity using OAuth 2.1. It does not use a person's email and password or API token.",
+      "It can act on behalf of a user with that user's consent. Users can see which outside assistants have access to their data and can revoke that access at any time.",
+      "Transaction logs record which assistant did each action and on whose behalf.",
+      "An admin can update, restrict or turn off an assistant's access at any time."
+    ],
+    "source": {
+      "url": "https://support.zendesk.com/hc/en-us/articles/11398710406554",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "zendesk-mcp-server",
+      "label": "vendor-docs",
+      "needs": "A Zendesk admin, and a Zendesk account that has joined the External AI early access program.",
+      "steps": [
+        {
+          "text": "In Zendesk Admin Center, click AI in the sidebar, then select External AI."
+        },
+        {
+          "text": "Click Add connection in the upper right side of the page."
+        },
+        {
+          "text": "Under Select connection type, click Use a pre-built provider and click Next. Select the pre-built connection for your assistant (Claude Code is on the list) and click Next."
+        },
+        {
+          "text": "On the Connection details page, enter a Connection name and a Description, and under Select who should have access choose admins only or selected agent groups. Click Next."
+        },
+        {
+          "text": "On the Tools and Zendesk AI agents page, click Add tools and select the tools the assistant can use. A pre-built provider can have up to 150 tools and AI agents."
+        },
+        {
+          "text": "Click Next, review the details and click Save."
+        },
+        {
+          "text": "Back on the External AI page, select the connection and click the Setup tab. Copy the MCP server URL under Tools. It looks like `https://example.zendesk.com/mcp`."
+        },
+        {
+          "text": "If the Setup tab links to detailed setup instructions, open them and copy the command. Zendesk gives this example of the Claude CLI command.",
+          "code": "claude mcp add --scope user --client-id '<OAuth client ID from Setup>' --transport http zendesk '<MCP server URL from Setup>'",
+          "lang": "bash"
+        },
+        {
+          "text": "Test it. In Claude Code, run `/mcp` in your terminal and enter a request such as \"Use zendesk to show ticket 522325288.\" Claude Code asks you to confirm before it uses a Zendesk tool."
+        }
+      ],
+      "source": {
+        "url": "https://support.zendesk.com/hc/en-us/articles/11400026079130",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Sign-in (OAuth) worked but a tool call fails.",
+      "fix": "A tool call can still be blocked by the connection's tool grant, group access, the acting user's Zendesk permissions or another control. Check the connection's configuration, the user's role and groups, and the audit or transaction logs.",
+      "source": {
+        "url": "https://support.zendesk.com/hc/en-us/articles/11458059060250",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "A tool is missing from the assistant.",
+      "fix": "The tool may not have been granted to the connection, may be outside the selected tool set, or the assistant may limit how many tools it can discover. Start with the smallest set of tools the workflow needs.",
+      "source": {
+        "url": "https://support.zendesk.com/hc/en-us/articles/11458059060250",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "Setup shows 0/150 tools although Zendesk says there are more than 400.",
+      "fix": "0/150 means no tools are selected yet and you can assign up to 150 for that provider. It is not a limit on tool calls. Select the tools the workflow needs.",
+      "source": {
+        "url": "https://support.zendesk.com/hc/en-us/articles/11458059060250",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "limits": {
+    "items": [
+      "A pre-built provider connection can have up to 150 tools. The catalog has more than 400.",
+      "During the EAP, destructive actions, bulk exports and third-party integrations are not available.",
+      "During the EAP, Admin Center tools are read-only.",
+      "There are rate limits at account level and per assistant. Zendesk says the specific numbers for your account are confirmed during EAP enrollment.",
+      "For a second connection to the same provider, use the Bring your own provider option with its own OAuth client."
+    ],
+    "source": {
+      "url": "https://support.zendesk.com/hc/en-us/articles/11458059060250",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "Zendesk's own MCP server is only reachable through Zendesk Bridge, which is in an open early access program (the FAQ says it started November 10, 2026, by enrollment). Three Zendesk help articles were read (curl, HTML, 200; the first also through WebFetch): 11400026079130 (connecting), 11398710406554 (understanding Bridge), 11458059060250 (Bridge FAQ). The connecting article tells you to use your assistant's own documentation for the connect step and gives only one concrete client example: the Claude CLI command, plus a Claude Code test with /mcp. So only a claude-code block is written; no Claude web, ChatGPT, Cursor or VS Code steps although ChatGPT, Claude and Visual Studio Code are pre-built providers. The connector url is the article's example (https://example.zendesk.com/mcp), not a real endpoint: each account copies its own from the Setup tab. The articles do not publish tool names, only categories (tickets, messaging, users and organizations, knowledge, Admin Center, action flows), so there is no tools block. Changes need human confirmation: the connecting article says the assistant proposes a change and asks for confirmation before making it. Not opened: playbooks article 11469226584986 (ready-made prompts), monitoring and editing articles, partner AI plugins article 11469397822746. No community connector was researched because an official one exists; given the EAP gate the editor may want one added. The 'pre-built provider' step merges the article's sub-steps for selecting the provider."
+}

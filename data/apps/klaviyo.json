@@ -1,0 +1,267 @@
+{
+  "slug": "klaviyo",
+  "name": "Klaviyo",
+  "status": "ok",
+  "jobs": ["marketing"],
+  "about": "Klaviyo is an email and SMS marketing platform used mostly by online stores.",
+  "summary": "Once connected, your assistant can read your Klaviyo campaigns, flows, lists, segments and profiles, report on how they perform, and create or update campaigns, templates and profiles for you.",
+  "connectors": [
+    {
+      "id": "klaviyo-remote",
+      "name": "Klaviyo MCP server (remote)",
+      "kind": "official",
+      "maker": "Klaviyo",
+      "type": "hosted",
+      "url": "https://mcp.klaviyo.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in to Klaviyo in the browser and allow the permissions shown. No API key goes in the setup. Your Klaviyo user needs the Owner, Admin or Manager role.",
+      "docs": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server",
+      "stage": "unknown",
+      "stageNote": "Klaviyo calls this the recommended option. The docs page does not name a release stage.",
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "id": "klaviyo-local",
+      "name": "klaviyo-mcp-server (local)",
+      "kind": "official",
+      "maker": "Klaviyo",
+      "type": "package",
+      "package": { "registry": "pypi", "name": "klaviyo-mcp-server" },
+      "transport": "stdio",
+      "auth": "api-key",
+      "authNote": "Runs on your own computer with uv and needs a Klaviyo private API key that you create. The docs list the scopes the key needs for all tools.",
+      "docs": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server",
+      "stage": "unknown",
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List your campaigns and read the details of each one",
+      "Create, update, clone, schedule and send campaigns",
+      "Get reports on how campaigns and flows perform",
+      "List flows and turn a flow's status on or off",
+      "List and create lists and segments",
+      "Look up, create and update customer profiles",
+      "Subscribe or unsubscribe a profile from marketing",
+      "Create HTML email templates",
+      "Read and change catalog items",
+      "Query event data for a metric"
+    ],
+    "source": { "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server_available_tools", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "get_account_details", "does": "Gets details of your account." },
+      { "name": "get_campaigns", "does": "Lists your campaigns." },
+      { "name": "create_campaign", "does": "Creates a campaign." },
+      { "name": "send_campaign", "does": "Sends a campaign to its configured audience." },
+      { "name": "schedule_campaign_message", "does": "Schedules a campaign message to send. Asks for your confirmation." },
+      { "name": "get_campaign_report", "does": "Gets a report of your campaign performance." },
+      { "name": "get_flow_report", "does": "Gets a report of your flow performance." },
+      { "name": "get_flows", "does": "Lists your flows." },
+      { "name": "update_flow", "does": "Updates a flow's status." },
+      { "name": "get_lists", "does": "Lists your lists." },
+      { "name": "get_segments", "does": "Lists your segments." },
+      { "name": "get_profiles", "does": "Lists your profiles. Reads user-generated content." },
+      { "name": "create_profile", "does": "Creates a profile." },
+      { "name": "create_email_template", "does": "Creates an HTML email template." },
+      { "name": "query_metric_aggregates", "does": "Queries and totals event data linked to a metric." }
+    ],
+    "source": { "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server_available_tools", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Remote server: you sign in with OAuth in the browser. Only Klaviyo users with an Owner, Admin or Manager role can use it.",
+      "By default the server can both read and write. It has tools that send campaigns and delete campaigns, flows and catalog items.",
+      "Add `read-only=true` to the server URL to turn off every tool that can write to your Klaviyo account. This needs a custom connector. The listed Claude connector and the listed ChatGPT app do not take URL options.",
+      "Add `disable-tools-with-user-generated-content=true` to turn off tools that read content written by customers, such as profile properties, event data and reviews.",
+      "Add `toolsets=` with a list such as `profiles:read,campaigns:read` to limit the server to tools covered by those scopes.",
+      "Local server: uses a Klaviyo private API key. For all tools the docs ask for Read on Accounts, Catalogs, Flows, List, Metrics and Tags, and Full on Campaigns, Events, Images, Profiles, Segments, Subscriptions, Templates and Translations.",
+      "Local server: the config file holds the API key as plain text unless you start the app with the `run-claude` or `run-cursor` command, which asks for the key each time (macOS and Windows only)."
+    ],
+    "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "klaviyo-remote",
+      "label": "vendor-docs",
+      "needs": "A Klaviyo user with the Owner, Admin or Manager role. This is the listed connector, which Klaviyo recommends when you connect one Klaviyo account.",
+      "steps": [
+        { "text": "Log in to the Klaviyo account you want to use." },
+        { "text": "In Claude, go to Settings > Connectors." },
+        { "text": "Click Browse Connectors." },
+        { "text": "Search for Klaviyo and connect." },
+        { "text": "Review the Claude access and click Approve." },
+        { "text": "Review the permissions for your Klaviyo account and click Allow." }
+      ],
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "klaviyo-remote",
+      "label": "vendor-docs",
+      "needs": "A Claude Pro, Max, Team or Enterprise plan, and a Klaviyo user with the Owner, Admin or Manager role. This is the custom connector, which Klaviyo recommends when you connect several Klaviyo accounts. Repeat it for each account.",
+      "steps": [
+        { "text": "Log in to the Klaviyo account you want to use." },
+        { "text": "In Claude, go to Settings > Connectors." },
+        { "text": "Click Add custom connector." },
+        { "text": "For Name, enter Klaviyo. If you add several accounts, include the account name, for example \"Klaviyo - Example Company\"." },
+        { "text": "For Remote MCP server URL, enter this address. If you add several accounts, add the account name as a query parameter, for example `https://mcp.klaviyo.com/mcp?company=example-company`.", "code": "https://mcp.klaviyo.com/mcp", "lang": "text" },
+        { "text": "Click Add." },
+        { "text": "Next to the connector, click Connect." },
+        { "text": "Review the Claude access and click Approve." },
+        { "text": "Review the permissions for your Klaviyo account and click Allow." },
+        { "text": "For each new chat, click + > Connectors and make sure only the connector you need is turned on." }
+      ],
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "klaviyo-remote",
+      "label": "vendor-docs",
+      "needs": "A Klaviyo user with the Owner, Admin or Manager role. This is the custom MCP server route, which Klaviyo recommends for several Klaviyo accounts. For one account Klaviyo points to its Klaviyo ChatGPT App instead.",
+      "steps": [
+        { "text": "Log in to the Klaviyo account you want to use." },
+        { "text": "In ChatGPT, go to Settings > Apps." },
+        { "text": "In Advanced settings, turn Developer mode on." },
+        { "text": "Click Create app." },
+        { "text": "For Name, enter Klaviyo. If you add several accounts, include the account name, for example \"Klaviyo - Example Company\"." },
+        { "text": "For MCP Server URL, enter this address.", "code": "https://mcp.klaviyo.com/mcp", "lang": "text" },
+        { "text": "For Authentication, select OAuth." },
+        { "text": "Select I understand and want to continue, then click Create." },
+        { "text": "Review the ChatGPT access and click Approve." },
+        { "text": "If you are adding several accounts, choose the account you want to connect." },
+        { "text": "Review the permissions for your Klaviyo account and click Allow." },
+        { "text": "For each new chat, click + > More and select the correct server." }
+      ],
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "klaviyo-remote",
+      "label": "vendor-docs",
+      "needs": "Claude Code installed, and a Klaviyo user with the Owner, Admin or Manager role.",
+      "steps": [
+        { "text": "Log in to the Klaviyo account you want to use." },
+        { "text": "In a terminal, run this command. By default the server is only available in the current project. Add `--scope user` to make it available in all your projects.", "code": "claude mcp add --transport http klaviyo https://mcp.klaviyo.com/mcp", "lang": "bash" },
+        { "text": "Start Claude Code and run `/mcp`, then select klaviyo. You are asked to sign in to the server in your browser." },
+        { "text": "Run `/mcp` again to check that klaviyo is connected, then ask a question to test it." },
+        { "text": "To connect several Klaviyo accounts, add one server per account, each with its own name and a `company` query parameter. Then run `/mcp` and sign in to each one.", "code": "claude mcp add --transport http klaviyo-example-company \"https://mcp.klaviyo.com/mcp?company=example-company\"", "lang": "bash" }
+      ],
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "klaviyo-remote",
+      "label": "vendor-docs",
+      "needs": "A Klaviyo user with the Owner, Admin or Manager role.",
+      "steps": [
+        { "text": "Log in to the Klaviyo account you want to use." },
+        { "text": "Open Cursor. In Settings > Cursor Settings > MCP > New MCP Server, add this.", "code": "{\n  \"mcpServers\": {\n    \"klaviyo\": {\n      \"url\": \"https://mcp.klaviyo.com/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Save your changes and go to Settings > Cursor Settings > Tools & Integrations. Click Needs login. You are asked to sign in to the server." },
+        { "text": "Check the connection by asking a question." }
+      ],
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "klaviyo-remote",
+      "label": "vendor-docs",
+      "needs": "A Klaviyo user with the Owner, Admin or Manager role.",
+      "steps": [
+        { "text": "Log in to the Klaviyo account you want to use." },
+        { "text": "Open VS Code. Open the MCP user configuration (`Ctrl + Shift + P` > `MCP: Open User Configuration`) and add this. If you already have a `servers` entry, add the Klaviyo part to it.", "code": "{\n\t\"servers\": {\n\t\t\"klaviyo\": {\n\t\t\t\"url\": \"https://mcp.klaviyo.com/mcp\"\n\t\t}\n\t}\n}", "lang": "json" },
+        { "text": "Save your changes. From the command palette (Ctrl+Shift+P on Windows or Cmd+Shift+P on Mac), search for MCP: List Servers, then select klaviyo > Start Server. You are asked to sign in to the server." },
+        { "text": "Check the connection by asking a question." }
+      ],
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "klaviyo-local",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop, uv installed on your computer, and a Klaviyo private API key with the scopes the docs list.",
+      "steps": [
+        { "text": "Create a Klaviyo private API key with the permissions listed in the docs." },
+        { "text": "Open Claude Desktop. In Settings > Developer > Edit Config, add this, with your API key in place of YOUR_API_KEY.", "code": "{\n \"mcpServers\": {\n   \"klaviyo\": {\n     \"command\": \"uvx\",\n     \"args\": [\"klaviyo-mcp-server@latest\"],\n     \"env\": {\n       \"PRIVATE_API_KEY\": \"YOUR_API_KEY\",\n       \"READ_ONLY\": \"false\",\n       \"ALLOW_USER_GENERATED_CONTENT\": \"false\"\n     }\n   }\n }\n}", "lang": "json" },
+        { "text": "Save the file, close every Claude process and open Claude again." },
+        { "text": "Check the connection by asking a question." },
+        { "text": "Optional: to keep the API key out of the config file, store it in your password manager and start Claude with this command, pasting the key when asked. macOS and Windows only.", "code": "uvx --from klaviyo-mcp-server@latest run-claude", "lang": "bash" }
+      ],
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "klaviyo-local",
+      "label": "vendor-docs",
+      "needs": "uv installed on your computer and a Klaviyo private API key with the scopes the docs list.",
+      "steps": [
+        { "text": "Create a Klaviyo private API key with the permissions listed in the docs." },
+        { "text": "Open Cursor. In Settings > Cursor Settings > Tools & Integrations > Add Custom MCP, add this, with your API key in place of YOUR_API_KEY.", "code": "{\n  \"mcpServers\": {\n    \"klaviyo\": {\n      \"command\": \"uvx\",\n      \"args\": [\"klaviyo-mcp-server@latest\"],\n      \"env\": {\n        \"PRIVATE_API_KEY\": \"YOUR_API_KEY\",\n        \"READ_ONLY\": \"false\",\n        \"ALLOW_USER_GENERATED_CONTENT\": \"false\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Save the file, close every Cursor process and open Cursor again." },
+        { "text": "Check the connection by asking a question." }
+      ],
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "klaviyo-local",
+      "label": "vendor-docs",
+      "needs": "uv installed on your computer and a Klaviyo private API key with the scopes the docs list.",
+      "steps": [
+        { "text": "Create a Klaviyo private API key with the permissions listed in the docs." },
+        { "text": "Open VS Code. In settings (`Ctrl + Shift + P` > `Preferences: Open Settings (JSON)`), add this.", "code": "{\n  \"mcp\": {\n    \"servers\": {\n      \"klaviyo\": {\n        \"command\": \"uvx\",\n        \"args\": [\"klaviyo-mcp-server@latest\"],\n        \"env\": {\n          \"PRIVATE_API_KEY\": \"${input:klaviyo_api_key}\",\n          \"READ_ONLY\": \"false\",\n          \"ALLOW_USER_GENERATED_CONTENT\": \"false\"\n        }\n      }\n    },\n    \"inputs\": [\n      {\n        \"type\": \"promptString\",\n        \"id\": \"klaviyo_api_key\",\n        \"description\": \"Klaviyo API Key\",\n        \"password\": true\n      }\n    ]\n  }\n}", "lang": "json" },
+        { "text": "Save the file, close every VS Code process and open VS Code again." },
+        { "text": "Check the connection by asking a question." }
+      ],
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You cannot connect to the remote server.",
+      "fix": "Check that the URL is exactly `https://mcp.klaviyo.com/mcp` with no slash at the end, and that you have the Owner, Admin or Manager role on the Klaviyo account.",
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Your assistant cannot find any Klaviyo tools.",
+      "fix": "Go through the setup steps again to check the server is set up correctly. Then close every process of the app and open it again.",
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in fails in Cursor.",
+      "fix": "First log out of the MCP server in Cursor and sign in again. If that fails, sign out of your Cursor account and sign back in.",
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "In VS Code the server does not start or the first test question does not work.",
+      "fix": "The remote connection can take time to load all tools. You may need to restart VS Code a few times.",
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Claude Desktop shows errors on start with the local server.",
+      "fix": "Give the full path to the `uvx` program in the `command` line of the config. On macOS you can find it by running `which uvx`.",
+      "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Show me the performance of my email campaigns from the last 30 days.",
+      "Which flows are performing the best in terms of conversions?",
+      "Create an email campaign promoting our Memorial Day sale."
+    ],
+    "source": { "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "By default the remote server loads its full set of tools. Add `core-tools-only=true` to the URL to limit it to about 30 core tools.",
+      "The free version of Claude Desktop has a small context window and may have trouble with all tools turned on. Klaviyo suggests turning on only the tools you need or using read-only mode.",
+      "The `run-claude` and `run-cursor` start commands for the local server work on macOS and Windows only."
+    ],
+    "source": { "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server", "read": "2026-12-13" }
+  },
+  "notes": "Read 2026-12-13 as the vendor's own .md versions (developers.klaviyo.com/en/docs/<page>.md, 'lastUpdated 2026-12-08' for the connect page); the source URLs given are the matching HTML pages, which return 200. There are TWO claude blocks for klaviyo-remote (listed connector, and custom connector), because the vendor documents both; if the site allows only one block per assistant+connector the editor should pick. ChatGPT: Klaviyo also has a ready-made 'Klaviyo ChatGPT App' for single accounts; the docs page only links to a help article (help.klaviyo.com/hc/en-us/articles/44510690715931) which I did not open, so only the custom MCP server (Developer mode) steps are written. The page also has Codex CLI steps (not a v1 assistant, skipped). The available tools page says the server 'exposes over 300 tools' and that some (for example upload_image_from_file) are local-server only.Stage: no stage stated on the docs pages for either server; an older PyPI listing in search results called the local package beta but I did not open PyPI. The vendor text uses the words 'for security' and 'malicious instructions'; these were rephrased as plain facts. No rate limits are stated on these pages."
+}

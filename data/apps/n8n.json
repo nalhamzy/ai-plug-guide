@@ -1,0 +1,183 @@
+{
+  "slug": "n8n",
+  "name": "n8n",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "n8n is a workflow automation tool that links apps and services, run in n8n's cloud or on your own server.",
+  "summary": "Once connected, your assistant can search your n8n workflows, run the ones you switch on for it, and build or edit workflows and data tables.",
+  "connectors": [
+    {
+      "id": "n8n-instance-mcp",
+      "name": "n8n MCP server (instance-level MCP)",
+      "kind": "official",
+      "maker": "n8n",
+      "type": "package",
+      "package": { "registry": "other", "name": "Instance-level MCP (built into n8n)" },
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "OAuth sign-in is the recommended way. You can also use a personal access token from the API key tab of the Connect a client dialog. The address is your own n8n Server URL, which ends in `/mcp-server/http`.",
+      "docs": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server",
+      "stage": "unknown",
+      "stageNote": "The docs list features by n8n version: per-client setup steps need 2.33.0 or later, workflow building needs 2.13.0 or later, agent management needs 2.34.0 or later and agents are in Preview.",
+      "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "id": "n8n-mcp-community",
+      "name": "n8n-MCP",
+      "kind": "community",
+      "maker": "czlonkowski (an independent developer, not n8n)",
+      "type": "package",
+      "package": { "registry": "npm", "name": "n8n-mcp" },
+      "repo": "https://github.com/czlonkowski/n8n-mcp",
+      "transport": "stdio",
+      "auth": "api-key",
+      "authNote": "The node and template tools work without any n8n connection. The workflow management tools need your n8n URL and an n8n API key (`N8N_API_URL` and `N8N_API_KEY`), and your n8n must have the Public API on.",
+      "docs": "https://github.com/czlonkowski/n8n-mcp",
+      "stage": "unknown",
+      "cost": "Open source under the MIT license. The maker also runs a hosted version with a free tier of 100 tool calls a day.",
+      "source": { "url": "https://github.com/czlonkowski/n8n-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search your workflows (it gets previews, not the full workflow data)",
+      "Run workflows that you enabled for MCP",
+      "Create and edit workflows (n8n 2.13.0 or later)",
+      "Create and edit data tables",
+      "Manage agents (n8n 2.34.0 or later, in Preview)"
+    ],
+    "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "search_workflows", "does": "Searches workflows by filters and returns previews." },
+      { "name": "get_workflow_details", "does": "Returns detailed information on one workflow, including its trigger." },
+      { "name": "execute_workflow", "does": "Starts a workflow by ID and returns the execution ID right away." },
+      { "name": "test_workflow", "does": "Tests a workflow with pinned data, so outside services are not called." },
+      { "name": "publish_workflow", "does": "Activates a workflow from its current draft or a chosen version." },
+      { "name": "unpublish_workflow", "does": "Deactivates a workflow." },
+      { "name": "get_workflow_history", "does": "Lists the saved versions of a workflow, newest first." },
+      { "name": "get_workflow_versions_diff", "does": "Sums up the changes between two versions." },
+      { "name": "search_projects", "does": "Finds the projects you can access." },
+      { "name": "search_folders", "does": "Finds folders inside a project." },
+      { "name": "search_workflow_executions", "does": "Searches past runs with filters." },
+      { "name": "get_workflow_execution", "does": "Returns the details of one run." },
+      { "name": "list_credentials", "does": "Lists the credentials you can access, without their secret data." }
+    ],
+    "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "An instance owner or admin must first turn on MCP access for the whole n8n instance.",
+      "You sign in with OAuth, or use a personal access token that n8n creates for your account. The token is shown only once.",
+      "Nothing is exposed by default, except that workflow search returns previews. You switch on each workflow (or a project or folder) for MCP yourself.",
+      "Access is for the whole instance, not per assistant. Every connected assistant sees all MCP-enabled workflows that you can access. You cannot limit a workflow to one assistant.",
+      "Assistants that connect with an API key do not show up in the connected clients list.",
+      "Making a new token cancels the old one, so every assistant that used it must be updated."
+    ],
+    "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "n8n-instance-mcp",
+      "label": "vendor-docs",
+      "needs": "MCP access turned on in n8n by an instance owner or admin (Instance settings > Instance-level MCP > Enable MCP access), and the Server URL from the Connect a client dialog. These steps are the ones n8n gives for Claude Desktop.",
+      "steps": [
+        { "text": "In Claude Desktop, go to **Settings > Connectors**." },
+        { "text": "Click **Add custom connector**." },
+        { "text": "Set **Name** to `n8n MCP`. Set **Remote MCP Server URL** to the **Server URL** from n8n's **Connect a client** dialog. It ends in `/mcp-server/http`. Do not use the address from your browser's address bar." },
+        { "text": "Save the connector." },
+        { "text": "When asked, approve access for Claude Desktop." }
+      ],
+      "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-client-examples", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "n8n-instance-mcp",
+      "label": "vendor-docs",
+      "needs": "MCP access turned on in n8n by an instance owner or admin. Replace `<your-n8n-domain>` with your domain without `https://`, for example `your-instance.app.n8n.cloud`.",
+      "steps": [
+        { "text": "Run this command (the OAuth option, which n8n recommends).", "code": "claude mcp add --transport http n8n https://<your-n8n-domain>/mcp-server/http", "lang": "bash" },
+        { "text": "Or add this to `claude.json` instead.", "code": "{\n    \"mcpServers\": {\n        \"n8n\": {\n            \"type\": \"http\",\n            \"url\": \"https://<your-n8n-domain>/mcp-server/http\"\n        }\n    }\n}", "lang": "json" },
+        { "text": "Run `/mcp` in Claude Code, select **n8n** and finish the OAuth authorization." },
+        { "text": "To use an API key instead of OAuth, run this command with your token.", "code": "claude mcp add --transport http n8n-mcp https://<your-n8n-domain>/mcp-server/http \\\n  --header \"Authorization: Bearer <YOUR_N8N_MCP_TOKEN>\"", "lang": "bash" }
+      ],
+      "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-client-examples", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "n8n-instance-mcp",
+      "label": "vendor-docs",
+      "needs": "MCP access turned on in n8n by an instance owner or admin.",
+      "steps": [
+        { "text": "One click: in n8n's **Connect a client** dialog, select **Cursor** from **Your client**, then select **One-click setup**. Approve access when Cursor sends you back to n8n." },
+        { "text": "By hand: add this to `~/.cursor/mcp.json` or your project's `.cursor/mcp.json`. Replace `<your-n8n-domain>` with your domain.", "code": "{\n  \"mcpServers\": {\n    \"n8n\": {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://<your-n8n-domain>/mcp-server/http\"\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-client-examples", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "n8n-instance-mcp",
+      "label": "vendor-docs",
+      "needs": "MCP access turned on in n8n by an instance owner or admin.",
+      "steps": [
+        { "text": "One click: in n8n's **Connect a client** dialog, select **VS Code** from **Your client**, then select **One-click setup**. Approve access when VS Code sends you back to n8n." },
+        { "text": "By hand: add this to your workspace's `.vscode/mcp.json`. Replace `<your-n8n-domain>` with your domain.", "code": "{\n  \"servers\": {\n    \"n8n\": {\n      \"type\": \"http\",\n      \"url\": \"https://<your-n8n-domain>/mcp-server/http\"\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-client-examples", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "n8n-mcp-community",
+      "label": "vendor-docs",
+      "needs": "For the workflow management tools: your n8n URL and an n8n API key. Without them you get the documentation and validation tools only.",
+      "steps": [
+        { "text": "For the documentation tools only, run this (Linux, macOS, or Windows with WSL or Git Bash).", "code": "claude mcp add n8n-mcp \\\n  -e MCP_MODE=stdio \\\n  -e LOG_LEVEL=error \\\n  -e DISABLE_CONSOLE_OUTPUT=true \\\n  -- npx n8n-mcp", "lang": "bash" },
+        { "text": "To add the n8n management tools too, run this instead. Put in your own n8n URL and API key. For a local n8n use `http://localhost:5678`.", "code": "claude mcp add n8n-mcp \\\n  -e MCP_MODE=stdio \\\n  -e LOG_LEVEL=error \\\n  -e DISABLE_CONSOLE_OUTPUT=true \\\n  -e N8N_API_URL=https://your-n8n-instance.com \\\n  -e N8N_API_KEY=your-api-key \\\n  -- npx n8n-mcp", "lang": "bash" },
+        { "text": "Check that the server is listed.", "code": "claude mcp list", "lang": "bash" },
+        { "text": "In a conversation, run `/mcp` to see the server status and its tools." }
+      ],
+      "source": { "url": "https://github.com/czlonkowski/n8n-mcp/blob/main/docs/CLAUDE_CODE_SETUP.md", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "n8n-mcp-community",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "In your project root, create a `.cursor` folder and an `mcp.json` file inside it." },
+        { "text": "For the documentation tools only, put this in `mcp.json`.", "code": "{\n  \"mcpServers\": {\n    \"n8n-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"n8n-mcp\"],\n      \"env\": {\n        \"MCP_MODE\": \"stdio\",\n        \"LOG_LEVEL\": \"error\",\n        \"DISABLE_CONSOLE_OUTPUT\": \"true\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "To add the n8n management tools too, use this instead. Replace the URL with your n8n address and the key with your n8n API key.", "code": "{\n  \"mcpServers\": {\n    \"n8n-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"n8n-mcp\"],\n      \"env\": {\n        \"MCP_MODE\": \"stdio\",\n        \"LOG_LEVEL\": \"error\",\n        \"DISABLE_CONSOLE_OUTPUT\": \"true\",\n        \"N8N_API_URL\": \"https://your-n8n-instance.com\",\n        \"N8N_API_KEY\": \"your-api-key\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "Enable the MCP server in Cursor. Open Cursor Settings, search for `mcp` and check that it is running." }
+      ],
+      "source": { "url": "https://github.com/czlonkowski/n8n-mcp/blob/main/docs/CURSOR_SETUP.md", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You see \"You do not have sufficient permissions to authorize this request\".",
+      "fix": "MCP access is off for the instance. An instance owner or admin must turn it on under Instance settings > Instance-level MCP.",
+      "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The assistant cannot connect, or cannot run a workflow.",
+      "fix": "Check that the n8n instance can be reached from the internet (for cloud assistants), that MCP access is on, that the workflow is marked **Available in MCP**, and that the sign-in method is set up correctly in the assistant. Then check the server logs.",
+      "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Connections fail or fall back to an older protocol version behind a proxy or firewall.",
+      "fix": "Make sure the proxy or firewall does not strip the `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name` headers. The docs tie this to n8n 2.36.0 or later.",
+      "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server", "read": "2026-12-13" }
+    }
+  ],
+  "limits": {
+    "items": [
+      "`search_workflows` returns at most 200 results.",
+      "`execute_workflow` does not support human-in-the-loop steps or multi-step forms.",
+      "`test_workflow` stops after 5 minutes by default. The timeout can be raised to 60 minutes.",
+      "On a protected (read-only) instance only read-only tools are allowed, except `execute_workflow` in production mode (from n8n 2.47.0)."
+    ],
+    "source": { "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference", "read": "2026-12-13" }
+  },
+  "notes": "Official: read docs.n8n.io/connect/connect-to-n8n-mcp-server, /mcp-client-examples and /mcp-server-tools-reference today. The connector is built into n8n and the address is per instance (https://<your-n8n-domain>/mcp-server/http), so no fixed hosted URL: I used type 'package' with registry 'other' because the validator rejects a placeholder URL. Stage: the docs page I read did not label the feature beta or GA (an older community forum post called it Beta; not a source), so 'unknown'. The tools reference page is very long (348K chars); I read only the first 100K (workflow, execution, credential and instance-context tools). The workflow-building, data-table and agent tools further down were NOT read, so `tools` lists none of them and `can` items 3 to 5 rest on the overview page's own summary. The client examples page has no manual steps for Claude on the web or ChatGPT (it points to the in-app Connect a client dialog with One-click setup), so no chatgpt block; the claude block is n8n's Claude Desktop steps. n8n also gives a Claude Desktop API-key variant through `npx supergateway` (left out; OAuth is the recommended path). Community: czlonkowski/n8n-mcp, about 23.4k stars, last commit 2026-12-11, README says it is not an official n8n project. Its README has no install commands; steps come from its docs/CLAUDE_CODE_SETUP.md and docs/CURSOR_SETUP.md. Its VS Code guide (docs/VS_CODE_PROJECT_SETUP.md) and self-hosting guide were not opened, and the README has no Claude Desktop guide. The README has a warnings section (it can change real workflows; try on a copy first; writes replace the whole workflow) that could be worth a line on the page. Hosted version at dashboard.n8n-mcp.com not opened. Jobs: chose code-data only."
+}

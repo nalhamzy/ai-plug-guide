@@ -1,0 +1,207 @@
+{
+  "slug": "wix",
+  "name": "Wix",
+  "status": "ok",
+  "jobs": [
+    "online-stores"
+  ],
+  "about": "Wix is a website builder with built-in tools for stores, bookings, blogs and more.",
+  "summary": "Once connected, your assistant can act on your Wix sites: create and publish sites, call Wix services such as stores, bookings and blog on a site, and search the Wix documentation to write code for you.",
+  "connectors": [
+    {
+      "id": "wix-mcp",
+      "name": "Wix MCP",
+      "kind": "official",
+      "maker": "Wix",
+      "type": "hosted",
+      "url": "https://mcp.wix.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "By default the assistant signs in to your Wix account when it connects. You can use an API key and your Wix account ID instead.",
+      "docs": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp",
+      "stage": "unknown",
+      "source": {
+        "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Search and read the Wix documentation and Help Center",
+      "Write code for the Wix platform, with step-by-step instructions for longer tasks",
+      "Run API calls on a specific site, for example to change store products or bookings",
+      "Create a site from a template",
+      "Deploy and publish a site",
+      "Check whether a domain is available",
+      "Upload images to the Media Manager"
+    ],
+    "source": {
+      "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "By default the assistant signs in to your Wix account when it connects.",
+      "The other way is an API key plus your Wix account ID, sent as headers.",
+      "All the tools are on by default.",
+      "The tools can read and write. They can make API calls on your sites, create sites and publish sites.",
+      "This connector links your own assistant to your Wix account. Wix has separate tools (Wix Site MCP and Wix WebMCP) for letting visitors' AI agents use a single site."
+    ],
+    "source": {
+      "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "wix-mcp",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "Use the built-in Wix connector in Claude. It gives access to all Wix MCP tools and needs no configuration file.",
+          "code": "https://claude.com/connectors/wix",
+          "lang": "text"
+        }
+      ],
+      "source": {
+        "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "wix-mcp",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "Enable the Wix app in ChatGPT from the ChatGPT app directory. The app uses the Wix MCP."
+        }
+      ],
+      "source": {
+        "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "wix-mcp",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "Run this command to add the Wix MCP.",
+          "code": "claude mcp add --transport http wix-mcp-remote https://mcp.wix.com/mcp",
+          "lang": "bash"
+        },
+        {
+          "text": "Or add this by hand to your `~/.claude/settings.json`.",
+          "code": "{\n  \"mcpServers\": {\n    \"wix-mcp-remote\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.wix.com/mcp\"\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Another way is the Wix Plugin, which adds the Wix MCP and Wix Skills in one step. Wix's \"About the Wix Plugin\" page gives these two commands to run in Claude Code.",
+          "code": "/plugin marketplace add wix/skills\n/plugin install wix@wix",
+          "lang": "text"
+        }
+      ],
+      "source": {
+        "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "wix-mcp",
+      "label": "vendor-docs",
+      "steps": [
+        {
+          "text": "If you sign in with your Wix account (no API key), you do not need to configure anything by hand. On Wix's page, click the Install MCP Server button, or add the Wix MCP from the Cursor MCP library."
+        },
+        {
+          "text": "To use an API key instead, add this configuration with your own key and account ID.",
+          "code": "{\n  \"mcpServers\": {\n    \"wix-mcp\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.wix.com/mcp\",\n      \"headers\": {\n        \"Authorization\": \"<YOUR API KEY>\",\n        \"wix-account-id\": \"<YOUR ACCOUNT ID>\"\n      }\n    }\n  }\n}",
+          "lang": "json"
+        }
+      ],
+      "source": {
+        "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "wix-mcp",
+      "label": "vendor-docs",
+      "needs": "These steps install the Wix Plugin, which adds the Wix MCP and Wix Skills together.",
+      "steps": [
+        {
+          "text": "Open the Command Palette with Command+Shift+P on Mac, or Ctrl+Shift+P on Windows."
+        },
+        {
+          "text": "Select Chat: Install Plugin From Source."
+        },
+        {
+          "text": "Enter this address.",
+          "code": "https://github.com/wix/skills",
+          "lang": "text"
+        }
+      ],
+      "source": {
+        "url": "https://dev.wix.com/docs/overview/ai-the-wix-platform/the-wix-plugin",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "You get errors when the assistant runs the Wix MCP.",
+      "fix": "Check your assistant's logs, restart the assistant or IDE, then in its MCP settings log out of the Wix MCP server and log back in.",
+      "source": {
+        "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The connection drops after a long time unused, or after you switch the Wix account you sign in with (with an `npx` setup).",
+      "fix": "Delete `~/.mcp-auth` on Mac or `C:\\Users\\<username>\\.mcp-auth` on Windows, then connect again.",
+      "source": {
+        "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "An `npx` setup does not start.",
+      "fix": "Make sure the latest Node version is the default on your path, check that the `npx` arguments include `-y`, and try the full path to Node. Node.js 19.9.0 or higher is needed.",
+      "source": {
+        "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The assistant does not use the Wix MCP or gives poor results.",
+      "fix": "Use the word Wix in your prompt, name the Wix product you mean (for example Wix Stores or Wix Bookings), and say exactly what you want done.",
+      "source": {
+        "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/mcp-sample-prompts",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Apply a 15% discount to all products on the site Party Costume Store for 1 week starting from today.",
+      "What are the services on site Tax Consultation Business?",
+      "On site Joann's Salon, add a new staff member with Wix Bookings.",
+      "Could you create 5 new blog posts for me? Use the site DIY Activities and make the posts about various topics–fishing, video-making, and yoga. Then publish these posts for me.",
+      "Can you create a new Wix site for me?",
+      "Install Wix Blog for me on the site The Travel Writer.",
+      "Publish the site The Travel Writer."
+    ],
+    "source": {
+      "url": "https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/mcp-sample-prompts",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "Pages read 2026-12-13 (WebFetch, full article text returned): dev.wix.com 'About the Wix MCP' (fetched at /docs/api-reference/articles/wix-mcp/about-the-wix-mcp; the article gives its own link as /docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp, which is the address used here), 'The Wix Plugin' and 'MCP Sample Prompts'. NOTES: (1) Claude and ChatGPT each get one short step because that is all Wix's page says: it links the built-in Wix connector in Claude (claude.com/connectors/wix) and says to enable the Wix app from the ChatGPT app directory (its link goes to a Wix press post, not a setup page). I did not open an Anthropic or OpenAI help page for these, so there is no separate builtin entry. (2) Cursor: the plugin page also gives `/add-plugin wix` in the AI chat or the Cursor marketplace page. (3) VS Code: the About page sends VS Code users to the Wix Plugin; for plain MCP setup it only links to VS Code's own docs. (4) For agents without remote MCP support the page gives an npx proxy config with @wix/mcp-remote (Node.js 19.9.0 or higher). Not listed as its own connector. (5) The page also covers Codex, Gemini CLI, Antigravity, Gemini app and Microsoft 365 Copilot (not version 1). (6) No tool-name list (the page says to ask the agent to list tools), no plan requirement, no stage label and no rate limits found. (7) One sample prompt has an en dash copied as on the page. 2026-12-13 editor pass: the two /plugin commands are on https://dev.wix.com/docs/api-reference/articles/ai-tools/about-the-wix-plugin (re-read in a browser), not on the About the Wix MCP page; the step text now names that page."
+}

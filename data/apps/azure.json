@@ -1,0 +1,160 @@
+{
+  "slug": "azure",
+  "name": "Azure",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Azure is Microsoft's cloud platform, with services for apps, storage, databases, monitoring and more.",
+  "summary": "Once connected, your assistant can list your Azure subscriptions and resource groups, look inside storage accounts and databases, query logs and metrics, read app settings and work with many other Azure services, using your own Azure sign-in. The server runs on your own computer.",
+  "connectors": [
+    {
+      "id": "azure-mcp-server",
+      "name": "Azure MCP Server",
+      "kind": "official",
+      "maker": "Microsoft",
+      "type": "package",
+      "package": { "registry": "npm", "name": "@azure/mcp" },
+      "repo": "https://github.com/microsoft/mcp",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "No separate sign-in. You sign in to Azure on your computer first, for example with `az login` in the Azure CLI, and the server finds and uses those credentials. What it can reach is set by your Azure role assignments.",
+      "docs": "https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/get-started",
+      "stage": "ga",
+      "stageNote": "The README says Azure MCP Server 2.0 is generally available. Also published on NuGet as `Azure.Mcp`, on PyPI as `msmcp-azure`, as a Docker image, as a VS Code extension and as `.mcpb` bundles for Claude Desktop.",
+      "source": { "url": "https://github.com/microsoft/mcp/blob/main/servers/Azure.Mcp.Server/README.md", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "List your Azure subscriptions, resource groups and the resources in a group",
+      "Manage Azure Storage accounts, containers, blobs and tables",
+      "Work with Cosmos DB accounts, databases, containers and documents",
+      "Work with Azure SQL, PostgreSQL and MySQL servers, databases and tables",
+      "Query Azure Monitor logs and metrics",
+      "Manage App Service web apps and their settings",
+      "List and create keys, secrets and certificates in Key Vault",
+      "Get Azure prices, cost estimates and cost-saving recommendations",
+      "Check resource health and Azure Advisor recommendations",
+      "Get Azure best-practice guidance, Bicep schemas and Terraform help"
+    ],
+    "source": { "url": "https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/tools/", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "subscription", "does": "Tool group: lists Azure subscriptions." },
+      { "name": "group", "does": "Tool group: lists Azure resource groups and the resources in a group." },
+      { "name": "storage", "does": "Tool group: manages Azure Storage accounts, containers, blobs and tables." },
+      { "name": "cosmos", "does": "Tool group: works with Azure Cosmos DB accounts, databases, containers and documents." },
+      { "name": "sql", "does": "Tool group: works with Azure SQL Database servers, databases, firewall rules and elastic pools." },
+      { "name": "postgres", "does": "Tool group: manages Azure Database for PostgreSQL servers, databases and tables." },
+      { "name": "monitor", "does": "Tool group: queries Azure Monitor logs and metrics." },
+      { "name": "appservice", "does": "Tool group: manages web apps, database connections, diagnostics, deployments and application settings for Azure App Service." },
+      { "name": "keyvault", "does": "Tool group: lists and creates keys, secrets and certificates in Azure Key Vault." },
+      { "name": "appconfig", "does": "Tool group: manages centralized application settings and feature flags." },
+      { "name": "aks", "does": "Tool group: lists Azure Kubernetes Service clusters." },
+      { "name": "role", "does": "Tool group: views and manages Azure role-based access control assignments." },
+      { "name": "pricing", "does": "Tool group: gets Azure retail pricing, cost estimates and billing details." },
+      { "name": "resourcehealth", "does": "Tool group: checks availability status and health events for Azure resources." },
+      { "name": "deploy", "does": "Tool group: deploys and manages Azure resources using templates and scripts." }
+    ],
+    "source": { "url": "https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/tools/", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "The server uses your Azure user credentials or a managed identity. Access is controlled by Azure role-based access control (RBAC), so it can do what your role assignments allow.",
+      "The docs say the local server is meant strictly for developer use inside your organization, not for external applications.",
+      "The server has a read-only start option. When it is on, no write operations are allowed. It is off by default.",
+      "You can limit which Azure services are exposed with the Namespace start option (for example `storage`, `keyvault`, `cosmos`). The default is all of them.",
+      "Tools that can return secrets, such as Key Vault secrets, connection strings and passwords, ask you to confirm first. This uses MCP elicitation in your assistant.",
+      "Each tool carries hints such as Read only, Destructive and Secret that describe what it does."
+    ],
+    "source": { "url": "https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/tools/", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "vscode",
+      "connector": "azure-mcp-server",
+      "label": "vendor-docs",
+      "needs": "An Azure account with an active subscription, Visual Studio Code and the GitHub Copilot extension.",
+      "steps": [
+        { "text": "Open an empty folder or an existing project folder in Visual Studio Code." },
+        { "text": "At the root of the folder, create a `.vscode` folder if there is none." },
+        { "text": "Inside `.vscode`, create a file named `mcp.json`, add this JSON and save.", "code": "{\n  \"servers\": {\n    \"Azure MCP Server\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@azure/mcp@latest\",\n        \"server\",\n        \"start\"\n      ]\n    }\n  }\n}", "lang": "json" },
+        { "text": "Open GitHub Copilot and select Agent Mode." },
+        { "text": "Select the tools icon to see the available tools. Search for Azure MCP Server to filter the list." },
+        { "text": "Enter a prompt such as: List my Azure resource groups. If you are not signed in to Azure yet, Copilot asks you to sign in through the browser." },
+        { "text": "Other option: install the Azure MCP Server extension for Visual Studio Code from the Marketplace instead of writing `mcp.json`, then open GitHub Copilot, select Agent Mode and refresh the tools list." }
+      ],
+      "source": { "url": "https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/get-started/tools/visual-studio-code", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "azure-mcp-server",
+      "label": "vendor-docs",
+      "needs": "An Azure account with an active subscription, Cursor, and Node.js LTS installed.",
+      "steps": [
+        { "text": "In Cursor, go to File > Preferences > Cursor Settings." },
+        { "text": "Select Tools & Integrations from the left navigation." },
+        { "text": "In the MCP Tools section, select New MCP Server to open the `mcp.json` file." },
+        { "text": "Add this to the `mcpServers` JSON object.", "code": "\"Azure MCP Server\": {\n  \"command\": \"npx\",\n  \"args\": [\n    \"-y\",\n    \"@azure/mcp@latest\",\n    \"server\",\n    \"start\"\n  ]\n}", "lang": "json" },
+        { "text": "Sign in to Azure on your computer, for example with the Azure CLI.", "code": "az login", "lang": "bash" },
+        { "text": "Check which account and subscription you are signed in with.", "code": "az account show", "lang": "bash" },
+        { "text": "Open Cursor's AI chat with `Ctrl+L` and enter a prompt such as: List my Azure storage accounts. When Cursor asks to run a tool, select Run tool." }
+      ],
+      "source": { "url": "https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/get-started/tools/cursor", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "azure-mcp-server",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Install Claude Code." },
+        { "text": "Install the Azure plugin from Anthropic's official plugin marketplace by running this command in Claude Code. The plugin holds the Azure MCP Server plus Azure agents and skills.", "code": "/plugin install azure@claude-plugins-official", "lang": "text" }
+      ],
+      "source": { "url": "https://github.com/microsoft/mcp/blob/main/servers/Azure.Mcp.Server/README.md", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "azure-mcp-server",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app.",
+      "steps": [
+        { "text": "Download the `.mcpb` file for your system from the Assets section of the latest Azure.Mcp.Server release on the project's GitHub Releases page. For example `Azure.Mcp.Server-win-x64.mcpb` for Windows or `Azure.Mcp.Server-osx-arm64.mcpb` for an ARM Mac." },
+        { "text": "Recommended: drag the downloaded `.mcpb` file into the Claude Desktop app window to install it." },
+        { "text": "Or open the hamburger menu at the top left of Claude Desktop and go to File > Settings > Extensions > Advanced Settings > Install Extension. Select the downloaded `.mcpb` file and click Preview, then click Install." }
+      ],
+      "source": { "url": "https://github.com/microsoft/mcp/blob/main/servers/Azure.Mcp.Server/README.md", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "VS Code shows \"You may not include more than 128 tools in your request\".",
+      "fix": "Start the server with fewer tools: use `azmcp server start --mode consolidated`, or limit the services with `--namespace`, for example `--namespace storage`.",
+      "source": { "url": "https://github.com/microsoft/mcp/blob/main/servers/Azure.Mcp.Server/TROUBLESHOOTING.md", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You get 401 or 403 errors, or the server uses the wrong account.",
+      "fix": "Run `az login`, then `az account show` to confirm the account and subscription.",
+      "source": { "url": "https://github.com/microsoft/mcp/blob/main/servers/Azure.Mcp.Server/TROUBLESHOOTING.md", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in fails with error AADSTS500200.",
+      "fix": "This happens with a personal Microsoft account. Sign in with a work or school account from a Microsoft Entra ID tenant.",
+      "source": { "url": "https://github.com/microsoft/mcp/blob/main/servers/Azure.Mcp.Server/TROUBLESHOOTING.md", "read": "2026-12-13" }
+    },
+    {
+      "problem": "npx fails, for example with \"Cannot find module '@azure/mcp-linux-x64'\".",
+      "fix": "Run `npm cache clean --force`, then `npm install -g @azure/mcp@latest`. Check with `node --version` that Node is an LTS release.",
+      "source": { "url": "https://github.com/microsoft/mcp/blob/main/servers/Azure.Mcp.Server/TROUBLESHOOTING.md", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Show me all my resource groups",
+      "List blobs in my storage container named 'documents'",
+      "Query my log analytics workspace for errors in the last hour",
+      "Show me all my Cosmos DB databases"
+    ],
+    "source": { "url": "https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/tools/", "read": "2026-12-13" }
+  },
+  "notes": "Pages opened 2026-12-13: learn.microsoft.com/en-us/azure/developer/azure-mcp-server/get-started (hub), .../get-started/tools/cursor, .../get-started/tools/visual-studio-code, .../tools/ (all three returned in full, updated_at 2026-10-16), github.com/microsoft/mcp/blob/main/servers/Azure.Mcp.Server/README.md (WebFetch summary, then exact Claude sections from the raw README), and TROUBLESHOOTING.md in the same folder (WebFetch summary only). Points for the editor: 1) Microsoft Learn has pages for Cline, Cursor, Antigravity, IntelliJ, Visual Studio, VS Code, Windsurf and Copilot CLI. It has NO Claude or ChatGPT page. The Claude Code and Claude Desktop steps come from Microsoft's GitHub README. No ChatGPT steps anywhere, none written. 2) The Claude Desktop steps do not include an Azure sign-in step because the README's MCPB section has none; the general rule (sign in with `az login` first) is in the connector's authNote. The README's Claude Code section likewise has only the two steps. 3) The VS Code block uses the page's 'Directory install' tab; the 'Extension install' tab is folded into the last step. 4) `tools` lists tool GROUPS (namespaces) with the Learn page's own descriptions, not single tool names: in the default 'namespace' mode the server shows one tool per service. 15 of about 60 namespaces picked. 5) Fixes are from WebFetch's summary of TROUBLESHOOTING.md, not checked against the raw file: spot-check the flags (`--mode consolidated`, `--namespace`). 6) The README also describes remote hosting (self-hosted on Azure Container Apps); not covered. There is no Microsoft-hosted public endpoint on the pages I read. 7) The tools page's 'Developer credentials' heading contains a banned-list word only in Microsoft's own wording; nothing of it is quoted. 8) The exact flag spelling for read-only mode is not on the Learn tools page (it lists the option as 'Read only'), so no flag is given."
+}

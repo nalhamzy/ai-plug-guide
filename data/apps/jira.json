@@ -1,0 +1,199 @@
+{
+  "slug": "jira",
+  "name": "Jira",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Jira is Atlassian's app for tracking work items, bugs, sprints and projects.",
+  "summary": "Once connected, your assistant can look up Jira work items, search them with JQL, create and edit them, move them to a new status, add comments and manage sprints, using your own Jira permissions.",
+  "connectors": [
+    {
+      "id": "jira-atlassian",
+      "name": "Atlassian MCP server",
+      "kind": "official",
+      "maker": "Atlassian",
+      "type": "hosted",
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your Atlassian account (OAuth 2.1) and select the sites and workspaces the assistant may use. You can pick more than one site if they are in the same organization. Sign-in with an API token also exists, only if your organization admin has turned it on.",
+      "docs": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/",
+      "stage": "unknown",
+      "stageNote": "The docs name no release stage. This is version 2 of the server. Atlassian says that on March 1, 2027 any setup still on version 1 will start to use the version 2 tools.",
+      "cost": "The docs name no plan. They say enriched search and context tools called through Atlassian MCP use Rovo credits.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+    },
+    {
+      "id": "jira-mcp-atlassian-community",
+      "name": "mcp-atlassian",
+      "kind": "community",
+      "maker": "sooperset (GitHub)",
+      "type": "package",
+      "package": { "registry": "pypi", "name": "mcp-atlassian" },
+      "repo": "https://github.com/sooperset/mcp-atlassian",
+      "transport": "stdio",
+      "auth": "token",
+      "authNote": "Needs your Jira address, your email and an Atlassian API token that you create yourself. For Jira Server or Data Center it uses a Personal Access Token instead.",
+      "docs": "https://github.com/sooperset/mcp-atlassian",
+      "stage": "unknown",
+      "stageNote": "The README says it is not an official Atlassian product. It supports Jira Cloud and Jira Server/Data Center version 8.14 and later.",
+      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Get a Jira work item by its ID or key",
+      "Search work items using JQL",
+      "Create a new work item",
+      "Edit the fields of an existing work item",
+      "Move a work item to a new status, or assign it to a sprint or the backlog",
+      "Add a comment to a work item, or edit one",
+      "Log time on a work item",
+      "Link two work items",
+      "List the Jira spaces, boards and sprints you can see",
+      "Create, fill, start, update or close a sprint"
+    ],
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "getJiraIssue", "does": "Gets a Jira work item by ID or key." },
+      { "name": "searchJiraIssuesUsingJql", "does": "Searches Jira work items using JQL." },
+      { "name": "createJiraIssue", "does": "Creates a new Jira work item." },
+      { "name": "editJiraIssue", "does": "Edits an existing work item. Only fields that can be edited on that work item can be set." },
+      { "name": "transitionJiraIssue", "does": "Moves a work item to a new status, or assigns it to a sprint or the backlog." },
+      { "name": "addOrEditJiraIssueComment", "does": "Adds a comment or edits an existing one." },
+      { "name": "addOrEditJiraIssueWorklog", "does": "Logs time on a work item or edits an existing worklog." },
+      { "name": "createJiraIssueLink", "does": "Creates a link between two Jira work items." },
+      { "name": "listJiraProjects", "does": "Gets the Jira spaces the current user can see." },
+      { "name": "listJiraIssueTransitions", "does": "Lists the workflow transitions available for a work item." },
+      { "name": "listJiraIssueComments", "does": "Lists the comments on a work item, page by page." },
+      { "name": "listJiraBoards", "does": "Lists the boards the current user can see." },
+      { "name": "getJiraBoardSprintData", "does": "Gets a board and its sprint data in one call. Uses the active sprint by default." },
+      { "name": "manageJiraSprint", "does": "Creates, fills, starts, updates or closes a sprint." },
+      { "name": "lookupJiraAccountId", "does": "Looks up a Jira user's account ID by display name or email." }
+    ],
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Jira tools are sorted into five permission groups: read_jira, write_jira, search_jira, delete_jira and manage_jira. Organization admins grant or revoke access per group.",
+      "delete_jira is off by default. An admin must turn it on. Its tools permanently delete work items, comments and attachments, and this cannot be undone.",
+      "manage_jira is off by default. An admin must turn it on. Its tools create and update Jira spaces and work with workflows and screens.",
+      "Each group has its own scope, for example `read:jira:agent-interface` for reading and `write:jira:agent-interface` for writing.",
+      "All five Jira groups work with OAuth 2.1 sign-in and with API token sign-in.",
+      "The server shows the assistant a small set of main tools first. The assistant finds and runs the other tools when it needs them."
+    ],
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "jira-atlassian",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app. Atlassian's steps are written for Claude Desktop.",
+      "steps": [
+        { "text": "Open Claude Desktop." },
+        { "text": "Go to Settings, then Extensions." },
+        { "text": "Select Browse extensions, then select Plugins." },
+        { "text": "Search for Atlassian and install it." },
+        { "text": "Or, instead of the steps above, add this to your config file. Atlassian's page does not say which file.", "code": "{\n  \"mcpServers\": {\n    \"atlassian\": {\n      \"url\": \"https://mcp.atlassian.com/v2/mcp\"\n    }\n  }\n}", "lang": "json" },
+        { "text": "Sign in when the Atlassian sign-in starts, and select the sites and workspaces you want the assistant to use." }
+      ],
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "jira-atlassian",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Run this command in your terminal.", "code": "claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp", "lang": "bash" },
+        { "text": "Open a Claude Code session and run `/mcp` to sign in." },
+        { "text": "When you sign in, select the sites and workspaces you want the assistant to use." }
+      ],
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "jira-atlassian",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Go to Atlassian plugin for Cursor with MCP on the Cursor Marketplace." },
+        { "text": "Select Add to Cursor." },
+        { "text": "Sign in when the Atlassian sign-in starts, and select the sites and workspaces you want the assistant to use." }
+      ],
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "jira-atlassian",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Open the Extensions view and enter `@mcp Atlassian` in the search field." },
+        { "text": "Select the Atlassian MCP server from the gallery." },
+        { "text": "Select Install." },
+        { "text": "Sign in when the Atlassian sign-in starts, and select the sites and workspaces you want the assistant to use." }
+      ],
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "jira-mcp-atlassian-community",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app, and an Atlassian API token. The config runs the server with `uvx`.",
+      "steps": [
+        { "text": "Go to https://id.atlassian.com/manage-profile/security/api-tokens and create a token." },
+        { "text": "Add this to your Claude Desktop MCP configuration. Put in your own Jira address, email and token. The Confluence lines are for Confluence.", "code": "{\n  \"mcpServers\": {\n    \"mcp-atlassian\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-atlassian\"],\n      \"env\": {\n        \"JIRA_URL\": \"https://your-company.atlassian.net\",\n        \"JIRA_USERNAME\": \"your.email@company.com\",\n        \"JIRA_API_TOKEN\": \"your_api_token\",\n        \"CONFLUENCE_URL\": \"https://your-company.atlassian.net/wiki\",\n        \"CONFLUENCE_USERNAME\": \"your.email@company.com\",\n        \"CONFLUENCE_API_TOKEN\": \"your_api_token\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "On Jira Server or Data Center, use `JIRA_PERSONAL_TOKEN` in place of `JIRA_USERNAME` and `JIRA_API_TOKEN`." }
+      ],
+      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "jira-mcp-atlassian-community",
+      "label": "vendor-docs",
+      "needs": "An Atlassian API token. The config runs the server with `uvx`.",
+      "steps": [
+        { "text": "Go to https://id.atlassian.com/manage-profile/security/api-tokens and create a token." },
+        { "text": "Add this to your Cursor MCP configuration. Put in your own Jira address, email and token. The Confluence lines are for Confluence.", "code": "{\n  \"mcpServers\": {\n    \"mcp-atlassian\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-atlassian\"],\n      \"env\": {\n        \"JIRA_URL\": \"https://your-company.atlassian.net\",\n        \"JIRA_USERNAME\": \"your.email@company.com\",\n        \"JIRA_API_TOKEN\": \"your_api_token\",\n        \"CONFLUENCE_URL\": \"https://your-company.atlassian.net/wiki\",\n        \"CONFLUENCE_USERNAME\": \"your.email@company.com\",\n        \"CONFLUENCE_API_TOKEN\": \"your_api_token\"\n      }\n    }\n  }\n}", "lang": "json" },
+        { "text": "On Jira Server or Data Center, use `JIRA_PERSONAL_TOKEN` in place of `JIRA_USERNAME` and `JIRA_API_TOKEN`." }
+      ],
+      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The assistant gives no answer about Jira.",
+      "fix": "The tools may not be enabled or the session may not be authorized. Run the connection steps again and enable the Jira tools.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "You get access denied or other errors.",
+      "fix": "You may not have enough site or product permissions. Confirm in Atlassian Admin that you have access to Jira.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Results are empty or only partial.",
+      "fix": "The token may have expired or scopes may be missing. Sign in again and check the scopes you approve during login.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Sign-in loops or you get a redirect error.",
+      "fix": "The browser may be blocking pop-ups or the redirect address. Allow `http://localhost:3334` in your browser and firewall settings.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The assistant cannot reach a Jira site you have access to, or it uses the wrong site.",
+      "fix": "If the site is missing, you did not select it when you connected: disconnect, reconnect and select it. If the same work item key exists on two connected sites, include the site name or paste the work item's URL in your request.",
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "What's the status of PROJ-1234?",
+      "Create five Jira work items from these meeting notes.",
+      "Move PROJ-456 to 'In Review' and add a comment that the PR is up."
+    ],
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+  },
+  "notes": "Pages read 2026-12-13 on support.atlassian.com/atlassian-ai-gateway/docs/: get-started-with-the-atlassian-remote-mcp-server, supported-tools, set-up-clients, troubleshoot-and-verify-your-setup, authentication-and-authorization. The older /atlassian-rovo-mcp-server/ URLs redirect to these. The docs list OpenAI ChatGPT as a supported client but give no ChatGPT steps, so there is no chatgpt block (the 'Codex Desktop' and 'Codex' sections were skipped: not in version 1). The Cursor and VS Code sections also have 'Quick install' buttons whose link targets were not captured. The Claude Desktop config snippet names no file. No rate limits page was read. The v1 endpoint URL and the upgrade page were not read. Stage is 'unknown' because the docs name none. Community connector sooperset/mcp-atlassian: repo not archived, last push 2026-12-13, about 6,200 stars; README gives one config block for 'Claude Desktop, Cursor, or GitHub Copilot'; a vscode block was not written because the README does not name VS Code or its file format. Its fuller docs site (mcp-atlassian.soomiles.com) was not opened. Jira-only facts here; Confluence facts are in confluence.json."
+}

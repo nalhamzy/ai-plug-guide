@@ -1,0 +1,126 @@
+{
+  "slug": "discord",
+  "name": "Discord",
+  "status": "ok",
+  "jobs": ["sales-support"],
+  "about": "Discord is a chat app where communities and teams talk in servers made of text, voice and forum channels.",
+  "summary": "Discord itself has no connector for working inside a server. With the community connector on this page, your assistant works through a Discord bot you create: it can read and send messages, manage channels, roles and events, and moderate members in the servers that bot is in.",
+  "connectors": [
+    {
+      "id": "saseq-discord-mcp",
+      "name": "discord-mcp (SaseQ)",
+      "kind": "community",
+      "maker": "SaseQ (community project, not made by Discord)",
+      "type": "package",
+      "package": { "registry": "docker", "name": "saseq/discord-mcp" },
+      "repo": "https://github.com/SaseQ/discord-mcp",
+      "transport": "http",
+      "auth": "token",
+      "authNote": "Needs the token of a Discord bot that you create yourself. You run the connector on your own computer with Docker. The README recommends HTTP mode, where one container serves the address http://localhost:8085/mcp. An older stdio mode starts a new container for each client session.",
+      "docs": "https://github.com/SaseQ/discord-mcp",
+      "stage": "unknown",
+      "source": { "url": "https://github.com/SaseQ/discord-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Read the message history of a channel and search its most recent messages",
+      "Send, edit and delete messages in a channel, and add or remove reactions",
+      "Send and read private messages with a specific user",
+      "List, create, edit, move and delete channels and categories",
+      "List, create and edit roles, and assign a role to a member or remove it",
+      "Kick, ban, unban and time out members",
+      "Create, edit and list scheduled events",
+      "Create, list and delete invite links",
+      "Create forum posts and list threads",
+      "Get server information and look up members"
+    ],
+    "source": { "url": "https://github.com/SaseQ/discord-mcp", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "get_server_info", "does": "Gets detailed Discord server information." },
+      { "name": "read_messages", "does": "Reads message history from a channel, 1 to 100 messages at a time." },
+      { "name": "search_messages", "does": "Searches the most recent messages of a channel or thread for text. It scans up to 1000 messages, newest first." },
+      { "name": "send_message", "does": "Sends a message to a channel." },
+      { "name": "edit_message", "does": "Edits a message in a channel." },
+      { "name": "delete_message", "does": "Deletes a message from a channel." },
+      { "name": "send_private_message", "does": "Sends a private message to a user." },
+      { "name": "list_channels", "does": "Lists all channels." },
+      { "name": "create_text_channel", "does": "Creates a new text channel." },
+      { "name": "delete_channel", "does": "Deletes a channel." },
+      { "name": "search_members", "does": "Searches server members by ID, username, global name or nickname." },
+      { "name": "assign_role", "does": "Assigns a role to a user." },
+      { "name": "ban_member", "does": "Bans a user from the server." },
+      { "name": "create_guild_scheduled_event", "does": "Schedules a new event on the server (voice, stage or external)." },
+      { "name": "create_forum_post", "does": "Creates a new forum post with a first message in a forum channel." }
+    ],
+    "source": { "url": "https://github.com/SaseQ/discord-mcp", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "This connector is a community project. It is not made or published by Discord.",
+      "It works through a Discord bot. You create the bot and give its token to the connector in the `DISCORD_TOKEN` setting.",
+      "The connector runs on your own computer in Docker. In HTTP mode it listens on `http://localhost:8085/mcp`, which the README says is reachable only from your machine.",
+      "`DISCORD_GUILD_ID` is optional. It sets a default server so tools do not need a server ID each time.",
+      "The tool list includes actions that change or remove things: deleting messages, channels, roles and invites, and kicking, banning and timing out members.",
+      "The README does not list which Discord bot permissions or intents the bot needs."
+    ],
+    "source": { "url": "https://github.com/SaseQ/discord-mcp", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "saseq-discord-mcp",
+      "label": "vendor-docs",
+      "needs": "Docker, and a Discord bot with its token. The README links to a guide for creating a bot.",
+      "steps": [
+        { "text": "Set these values in your terminal. `DISCORD_GUILD_ID` is optional.", "code": "export DISCORD_TOKEN=\"YOUR_DISCORD_BOT_TOKEN\"\nexport DISCORD_GUILD_ID=\"OPTIONAL_DEFAULT_SERVER_ID\"\nexport SPRING_PROFILES_ACTIVE=http", "lang": "bash" },
+        { "text": "Run the Docker container.", "code": "docker run -d -i \\\n  --name discord-mcp \\\n  --restart unless-stopped \\\n  -p 8085:8085 \\\n  -e SPRING_PROFILES_ACTIVE \\\n  -e DISCORD_TOKEN \\\n  -e DISCORD_GUILD_ID \\\n  saseq/discord-mcp:latest", "lang": "bash" },
+        { "text": "Add the connector to Claude Code (recommended HTTP mode).", "code": "claude mcp add discord-mcp --transport http http://localhost:8085/mcp", "lang": "bash" },
+        { "text": "Or skip the first two steps and use the older stdio mode, which starts a new container for each session.", "code": "claude mcp add discord-mcp -- docker run --rm -i -e DISCORD_TOKEN=<YOUR_DISCORD_BOT_TOKEN> -e DISCORD_GUILD_ID=<OPTIONAL_DEFAULT_SERVER_ID> saseq/discord-mcp:latest", "lang": "bash" }
+      ],
+      "source": { "url": "https://github.com/SaseQ/discord-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "saseq-discord-mcp",
+      "label": "vendor-docs",
+      "needs": "Docker, and a Discord bot with its token. The README links to a guide for creating a bot.",
+      "steps": [
+        { "text": "Set these values in your terminal. `DISCORD_GUILD_ID` is optional.", "code": "export DISCORD_TOKEN=\"YOUR_DISCORD_BOT_TOKEN\"\nexport DISCORD_GUILD_ID=\"OPTIONAL_DEFAULT_SERVER_ID\"\nexport SPRING_PROFILES_ACTIVE=http", "lang": "bash" },
+        { "text": "Run the Docker container.", "code": "docker run -d -i \\\n  --name discord-mcp \\\n  --restart unless-stopped \\\n  -p 8085:8085 \\\n  -e SPRING_PROFILES_ACTIVE \\\n  -e DISCORD_TOKEN \\\n  -e DISCORD_GUILD_ID \\\n  saseq/discord-mcp:latest", "lang": "bash" },
+        { "text": "In Cursor go to `Settings` -> `Cursor Settings` -> `MCP` -> `Add new global MCP server`." },
+        { "text": "Paste this into your Cursor `~/.cursor/mcp.json` file. For one project only, create `.cursor/mcp.json` in the project folder instead.", "code": "{\n  \"mcpServers\": {\n    \"discord-mcp\": {\n      \"url\": \"http://localhost:8085/mcp\"\n    }\n  }\n}", "lang": "json" }
+      ],
+      "source": { "url": "https://github.com/SaseQ/discord-mcp", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "saseq-discord-mcp",
+      "label": "vendor-docs",
+      "needs": "The Claude Desktop app, Docker, and a Discord bot with its token.",
+      "steps": [
+        { "text": "Paste this into your Claude Desktop `claude_desktop_config.json` file. Put your bot token in place of `<YOUR_DISCORD_BOT_TOKEN>`. The server ID is optional.", "code": "{\n  \"mcpServers\": {\n    \"discord-mcp\": {\n      \"command\": \"docker\",\n      \"args\": [\n        \"run\",\n        \"--rm\",\n        \"-i\",\n        \"-e\",\n        \"DISCORD_TOKEN=<YOUR_DISCORD_BOT_TOKEN>\",\n        \"-e\",\n        \"DISCORD_GUILD_ID=<OPTIONAL_DEFAULT_SERVER_ID>\",\n        \"saseq/discord-mcp:latest\"\n      ]\n    }\n  }\n}", "lang": "json" },
+        { "text": "Other way, if you host the connector at a public HTTPS address: open Claude Desktop and go to `Settings` -> `Connectors`, add a custom connector, set the MCP URL to your server endpoint (for example `https://<PUBLIC_HOST>/mcp`), then save and reconnect." }
+      ],
+      "source": { "url": "https://github.com/SaseQ/discord-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Claude Desktop's Connectors screen cannot use `http://localhost:8085/mcp`.",
+      "fix": "That address is reachable only from your machine. For a Claude Desktop remote connector, expose the endpoint with public HTTPS (for example a tunnel or reverse proxy), or use the `claude_desktop_config.json` setup instead.",
+      "source": { "url": "https://github.com/SaseQ/discord-mcp", "read": "2026-12-13" }
+    }
+  ],
+  "limits": {
+    "items": [
+      "Reading messages returns 1 to 100 messages per request.",
+      "Message search scans at most the 1000 most recent messages of a channel or thread.",
+      "A custom emoji upload can be at most 256KB."
+    ],
+    "source": { "url": "https://github.com/SaseQ/discord-mcp", "read": "2026-12-13" }
+  },
+  "notes": "No official Discord connector for working inside a server was found. The only Discord-owned MCP endpoint that turned up is https://docs.discord.com/mcp, which search results describe as a search server for Discord's developer documentation (not for server data). It answers 405 to a normal page request and I found no Discord docs page describing it, so it is not listed. Community connector: SaseQ/discord-mcp, README read raw from raw.githubusercontent.com/SaseQ/discord-mcp/main/README.md. GitHub API today: 649 stars, not archived, last commit 2026-10-23. 'Widely used' is a judgement call at 649 stars; I did not compare other community Discord servers (for example barryyip0625/mcp-discord), so the editor may want a second one. The README has no troubleshooting section; the one fix is a note from its Claude Desktop section. The README has about 90 tools; 15 are listed. The README also gives Codex CLI, OpenClaw and n8n connections, skipped. The README links to discordjs.guide for creating a bot; I did not open that page. The README does not say which bot permissions or gateway intents are needed, and gives no stage or version statement. Docker Hub image name saseq/discord-mcp is taken from the README commands; the Docker Hub page was not opened. The Claude Code and Cursor blocks repeat the README's Docker steps before the client step."
+}

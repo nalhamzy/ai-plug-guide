@@ -1,0 +1,16 @@
+{
+ "first": "2026-12-13",
+ "events": [],
+ "endpoint": {
+  "state": "sign-in",
+  "http": 401,
+  "why": "",
+  "since": "2026-12-13",
+  "checked": "2026-12-13"
+ },
+ "docs": {
+  "state": "unchecked",
+  "missed": "2026-12-13",
+  "http": 403
+ }
+}

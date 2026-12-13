@@ -1,0 +1,164 @@
+{
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "about": "Cloudflare runs a network that speeds up and protects websites, plus developer services such as DNS, Workers and R2 storage.",
+  "summary": "Once connected, your assistant can look up and call any part of the Cloudflare API for your account, across DNS, Workers, R2, Zero Trust and the other products, and search the Cloudflare developer docs. Cloudflare hosts the servers; you sign in and pick the permissions.",
+  "connectors": [
+    {
+      "id": "cloudflare-api",
+      "name": "Cloudflare API MCP server",
+      "kind": "official",
+      "maker": "Cloudflare",
+      "type": "hosted",
+      "url": "https://mcp.cloudflare.com/mcp",
+      "altUrls": [
+        { "url": "https://mcp.cloudflare.com/mcp?codemode=false", "note": "Same server with Code Mode off: one tool per API operation in place of `search` and `execute`. For assistants that run their own Code Mode layer." }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "When you connect you are sent to Cloudflare to authorize with OAuth and choose which permissions to give. For automation you can send a Cloudflare API token as a bearer token in the `Authorization` header. User tokens and account tokens both work.",
+      "repo": "https://github.com/cloudflare/mcp",
+      "docs": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+      "stage": "unknown",
+      "stageNote": "The docs call it the only MCP server you need to work with Cloudflare. The product-specific servers below are optional.",
+      "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+    },
+    {
+      "id": "cloudflare-docs",
+      "name": "Cloudflare Documentation server",
+      "kind": "official",
+      "maker": "Cloudflare",
+      "type": "hosted",
+      "url": "https://docs.mcp.cloudflare.com/mcp",
+      "transport": "http",
+      "auth": "other",
+      "authNote": "The docs page does not say how this server handles sign-in. It gives up-to-date reference information on Cloudflare.",
+      "docs": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+      "stage": "unknown",
+      "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+    },
+    {
+      "id": "cloudflare-browser",
+      "name": "Cloudflare Browser Run server",
+      "kind": "official",
+      "maker": "Cloudflare",
+      "type": "hosted",
+      "url": "https://browser.mcp.cloudflare.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Cloudflare's managed servers connect with OAuth, the docs say. This one fetches web pages, converts them to markdown and takes screenshots.",
+      "docs": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+      "stage": "unknown",
+      "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+    },
+    {
+      "id": "cloudflare-containers",
+      "name": "Cloudflare Container server",
+      "kind": "official",
+      "maker": "Cloudflare",
+      "type": "hosted",
+      "url": "https://containers.mcp.cloudflare.com/mcp",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Cloudflare's managed servers connect with OAuth, the docs say. This one starts a sandbox development environment.",
+      "docs": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+      "stage": "unknown",
+      "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Find the right Cloudflare API endpoint for a task, out of more than 2,500",
+      "Call the Cloudflare API for your account: DNS, Workers, R2, Zero Trust and every other product",
+      "Read settings from your account and make changes for you",
+      "Search the Cloudflare developer documentation",
+      "Tell you which user or account the connection is signed in as",
+      "Fetch a web page, turn it into markdown or take a screenshot (Browser Run server)",
+      "Start a sandbox development environment (Container server)"
+    ],
+    "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "search", "does": "Finds endpoints and schemas in the Cloudflare API description. Makes no API calls." },
+      { "name": "execute", "does": "Calls the Cloudflare API with the connection's credentials. The assistant writes a small piece of JavaScript that runs in a sandbox." },
+      { "name": "docs", "does": "Searches Cloudflare developer documentation." },
+      { "name": "whoami", "does": "Returns a profile id and, if available, an email or name for the connected user or account." },
+      { "name": "submit_feedback", "does": "Sends a bug report, feature request or other feedback to Cloudflare. Available when enabled on the server." }
+    ],
+    "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "You sign in to Cloudflare with OAuth and choose which permissions to give your assistant.",
+      "OAuth connections start with the baseline `user:read` and `account:read` scopes. If a call needs a scope you did not give, the server can ask for it, or you reconnect and grant it.",
+      "The servers can read settings from your account and can also make changes for you.",
+      "The Cloudflare API MCP server reaches the whole Cloudflare API, within the permissions you granted.",
+      "For CI/CD or automation you can use a Cloudflare API token with the permissions you need, sent as a bearer token in the `Authorization` header.",
+      "The server attaches your credentials to API calls itself. You do not paste tokens into the chat.",
+      "Code the assistant writes for `execute` runs inside an isolated Dynamic Worker sandbox at Cloudflare."
+    ],
+    "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "cloudflare-api",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Install the Cloudflare Skills plugin, which bundles the Cloudflare MCP servers with skills and slash commands. In Claude Code, add it from the plugin marketplace with this command.", "code": "/plugin marketplace add cloudflare/skills", "lang": "text" },
+        { "text": "When the server connects, you are sent to Cloudflare to authorize with OAuth. Select the permissions to grant." }
+      ],
+      "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "cloudflare-api",
+      "label": "vendor-docs",
+      "steps": [
+        { "text": "Install the Cloudflare Skills plugin from the Cursor Marketplace. It bundles the Cloudflare MCP servers with skills and slash commands." },
+        { "text": "Or add it by hand: go to Settings > Rules > Add Rule > Remote Rule (Github) and enter this.", "code": "cloudflare/skills", "lang": "text" },
+        { "text": "When the server connects, you are sent to Cloudflare to authorize with OAuth. Select the permissions to grant." }
+      ],
+      "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "A tool call fails with `cloudflare is not defined` in `search`.",
+      "fix": "`search` only looks things up in the API description and has no network access. Use `search` to find the path, then call it with `cloudflare.request()` inside `execute`. Do not reconnect or add permissions for this error.",
+      "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Cloudflare API returns HTTP 401 (code 1000) from a token verification call, although the connection works.",
+      "fix": "The token verify endpoints check API tokens, not OAuth grants, so with OAuth they always return 401. Do not reconnect. Call `whoami` to see who is connected, and try the read endpoint you need in `execute` to check access.",
+      "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "A call fails with HTTP 403 `insufficient_scope`.",
+      "fix": "Approve the scope prompt if your assistant shows one. If none appears, read the needed scope from the error, then reconnect and grant that scope, or choose a broader access preset on the consent screen.",
+      "source": { "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The assistant shows a connection error for an address ending in `/sse`.",
+      "fix": "The `/sse` address is retired and answers `410 Gone`. Switch to the address ending in `/mcp`.",
+      "source": { "url": "https://github.com/cloudflare/mcp-server-cloudflare", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Claude shows \"Claude's response was interrupted\".",
+      "fix": "It has likely hit its context-length limit, which happens with long chains of tool calls. Keep questions specific and short, and split a request that calls many tools into smaller ones.",
+      "source": { "url": "https://github.com/cloudflare/mcp-server-cloudflare", "read": "2026-12-13" }
+    }
+  ],
+  "limits": {
+    "items": [
+      "Each `search` and `execute` result is capped at about 6,000 tokens. Cut-off output is marked `--- TRUNCATED ---`.",
+      "API tokens with Client IP Address Filtering switched on are not supported.",
+      "With Code Mode off, every API endpoint becomes its own tool (about 3,000), which costs about 244k tokens against about 1k with Code Mode on."
+    ],
+    "source": { "url": "https://github.com/cloudflare/mcp", "read": "2026-12-13" }
+  },
+  "notes": "Pages opened 2026-12-13: developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/ (WebFetch, then full page text; 'Last updated Nov 30, 2026'), github.com/cloudflare/mcp (WebFetch summary), github.com/cloudflare/mcp-server-cloudflare (WebFetch summary). Points for the editor: 1) Assistant steps are thin. The docs give one generic block ('Add the following configuration to your MCP client': {\"mcpServers\": {\"cloudflare-api\": {\"url\": \"https://mcp.cloudflare.com/mcp\"}}}) without naming an assistant, so I did not attach it to any. The only assistant-named steps are the Cloudflare Skills plugin installs for Claude Code (`/plugin marketplace add cloudflare/skills`, the single command the page gives; it adds the marketplace and the page shows no separate install command) and Cursor (Marketplace, or Settings > Rules > Add Rule > Remote Rule (Github)). The Cursor manual path adds the skills repository as a rule; whether that alone wires up the MCP server is not stated: needs an own-run check. The second/third step in each block (OAuth redirect) is from the page's 'Connect' section. No steps for Claude apps, ChatGPT or VS Code on any of the three pages; the docs page only says the servers work 'on clients like Claude, Windsurf, our own AI Playground'. 2) Four connectors listed as the brief allows: API (main), Documentation, Browser Run, Container. The docs table also has Digital Experience Monitoring (dex.mcp.cloudflare.com/mcp), Cloudflare One CASB (casb.mcp.cloudflare.com/mcp) and Agents SDK Documentation (agents.cloudflare.com/mcp). The GitHub README adds Blog and Demo Day servers and marks ten older ones as deprecated (AI Gateway, Audit Logs, AutoRAG, DNS Analytics, GraphQL, Logpush, Observability, Radar, Workers Bindings, Workers Builds) with a request to move to the API server. 3) Auth for the Documentation server is not stated on the page, so auth 'other'; for Browser Run and Container I wrote 'oauth' from the page's opening sentence that the managed servers connect 'using OAuth'. 4) Stage not stated anywhere. 5) The GitHub README says some features may need a paid Workers plan; not put in `cost` because it names no feature. 6) Limits are from the cloudflare/mcp README via WebFetch summary, not checked against the raw file."
+}

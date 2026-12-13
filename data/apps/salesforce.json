@@ -1,0 +1,295 @@
+{
+  "slug": "salesforce",
+  "name": "Salesforce",
+  "status": "ok",
+  "jobs": [
+    "sales-support"
+  ],
+  "about": "Salesforce is a customer relationship management (CRM) platform for sales, service and marketing teams.",
+  "summary": "Once connected, your assistant can look up, create and update Salesforce records and answer questions from live data, acting as you with your own Salesforce permissions. Admins and developers can also manage users, build custom objects and deploy Apex through the same connection.",
+  "connectors": [
+    {
+      "id": "salesforce-mcp-server",
+      "name": "Salesforce MCP Server (Salesforce Hosted MCP Servers)",
+      "kind": "official",
+      "maker": "Salesforce",
+      "type": "hosted",
+      "url": "https://api.salesforce.com/platform/mcp/v1/platform/headless",
+      "altUrls": [
+        {
+          "url": "https://api.salesforce.com/platform/mcp/v1/sandbox/platform/headless",
+          "note": "For sandbox and scratch orgs."
+        }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "For knowledge workers, admins and developers. One connection reaches the full breadth of Salesforce through a small set of tools backed by a library of Salesforce skills. Each user signs in with their own Salesforce account. An admin must first activate the server in Setup and register your assistant as an agent in the Headless Toolkit App. You paste that agent's consumer key into your assistant.",
+      "docs": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html",
+      "stage": "ga",
+      "stageNote": "Salesforce calls it the generally available replacement for the Headless 360 MCP Server (Beta), which retires on March 8, 2027.",
+      "cost": "In a production org it needs usage-based billing turned on, and Salesforce says you may be billed for server usage. To try it without usage-based billing, use a sandbox or other non-production org.",
+      "source": {
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/salesforce-mcp.html",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "salesforce-sobject-all",
+      "name": "SObject All (Salesforce Hosted MCP Servers)",
+      "kind": "official",
+      "maker": "Salesforce",
+      "type": "hosted",
+      "url": "https://api.salesforce.com/platform/mcp/v1/platform/sobject-all",
+      "altUrls": [
+        {
+          "url": "https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-all",
+          "note": "For sandbox and scratch orgs."
+        },
+        {
+          "url": "https://api.salesforce.com/platform/mcp/v1/platform/sobject-reads",
+          "note": "SObject Reads: the same record tools, read-only. It cannot create, update or delete anything."
+        }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "For people who only want to work with records. It covers every standard and custom object: create, read, update, delete, query and search. Salesforce also offers narrower servers: SObject Reads (read only), SObject Mutations (create and update, no delete) and SObject Deletes. Sign-in works the same way as for the Salesforce MCP Server.",
+      "docs": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/sobject-all.html",
+      "stage": "unknown",
+      "source": {
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/sobject-all.html",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "id": "salesforce-dx-mcp",
+      "name": "Salesforce DX MCP Server",
+      "kind": "official",
+      "maker": "Salesforce",
+      "type": "package",
+      "package": {
+        "registry": "npm",
+        "name": "@salesforce/mcp"
+      },
+      "repo": "https://github.com/salesforcecli/mcp",
+      "transport": "stdio",
+      "auth": "other",
+      "authNote": "For developers. It runs on your own computer and uses the orgs you have already authorized with the Salesforce CLI. Its tools run SOQL queries, deploy and retrieve metadata, run Apex tests, assign permission sets and work with DevOps Center.",
+      "docs": "https://github.com/salesforcecli/mcp",
+      "stage": "deprecated",
+      "stageNote": "The README says it reached end of life on November 2nd, 2026. The repository is archived. The end-of-life notice says the npm package stays installable but gets no more releases, and that Salesforce tooling is now delivered as skills in forcedotcom/sf-skills.",
+      "source": {
+        "url": "https://github.com/salesforcecli/mcp",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "can": {
+    "items": [
+      "Query, create and update Salesforce records",
+      "Answer questions about sales, service and marketing performance with live data, rankings and charts",
+      "Manage orders: search, change, cancel and return orders, and issue refunds and credit memos",
+      "Plan marketing campaigns from templates, with tactics, tasks and goals",
+      "Manage users and access: create, freeze and deactivate users, and assign permission sets and licenses",
+      "Create custom objects, fields, validation rules, record types, Lightning pages, tabs and apps",
+      "Write, test and deploy Apex",
+      "Build, test and monitor Agentforce agents",
+      "Monitor org health with Health Check and Scale Center"
+    ],
+    "source": {
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/salesforce-mcp.html",
+      "read": "2026-12-13"
+    }
+  },
+  "tools": {
+    "items": [
+      {
+        "name": "discover",
+        "does": "Finds the Salesforce skills your assistant can use for a request. Results are filtered by your permissions."
+      },
+      {
+        "name": "describe",
+        "does": "Returns the full specification for a skill: the APIs, parameters and ordered steps."
+      },
+      {
+        "name": "dispatch",
+        "does": "Runs the chosen action. Used to create, read, update and delete records and to run the other actions that skills describe."
+      },
+      {
+        "name": "dispatch_readonly",
+        "does": "Runs read-only actions. Salesforce stops and rolls back the request if anything in it tries to change data."
+      },
+      {
+        "name": "display_widget",
+        "does": "Shows a Salesforce widget in assistants that support rich UI."
+      },
+      {
+        "name": "salesforce_home",
+        "does": "Opens the Salesforce home view in the assistant. Salesforce says it drives a UI element in OpenAI clients such as ChatGPT."
+      }
+    ],
+    "source": {
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/salesforce-mcp.html",
+      "read": "2026-12-13"
+    }
+  },
+  "access": {
+    "items": [
+      "Every action runs as the signed-in Salesforce user, through the agent your admin registered in the Headless Toolkit App.",
+      "Object permissions, field-level security, sharing rules, profile permissions and permission sets all apply. If you cannot do something in Salesforce, your assistant cannot do it through the server.",
+      "The audit trail attributes every action to you.",
+      "Depending on the connected user's permissions, an assistant can write and deploy Apex, create and activate flows, install packages and run existing Apex and flows.",
+      "Apex, flows and packages that an assistant creates or installs keep running for other users after the session ends.",
+      "Apex and flows that run in system mode can reach data and do things that the connected user cannot.",
+      "Admins can turn the Dispatch tool off, or require the user to approve actions, with each approval lasting 15 minutes.",
+      "The server must be activated in your org by an admin before anyone can connect."
+    ],
+    "source": {
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/salesforce-mcp.html",
+      "read": "2026-12-13"
+    }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "salesforce-mcp-server",
+      "label": "vendor-docs",
+      "needs": "An admin must first activate the MCP server in Salesforce Setup and register Claude as an agent in the Headless Toolkit App, with the Redirect URL https://claude.ai/api/mcp/auth_callback. You need that agent's consumer key. The doc says these steps apply to Claude.ai and the Claude Desktop app, and that Claude Code picks up the same connector after you add it.",
+      "steps": [
+        {
+          "text": "In the left sidebar, click Customize."
+        },
+        {
+          "text": "Click Connectors, then click Add and select Add custom connector."
+        },
+        {
+          "text": "Enter a name for the connector."
+        },
+        {
+          "text": "Enter the server URL in this format. Replace `<SERVER-NAME>` with a name from Salesforce's list of available servers, for example `platform/sobject-all`. For a sandbox or scratch org, the address starts with `https://api.salesforce.com/platform/mcp/v1/sandbox/` instead.",
+          "code": "https://api.salesforce.com/platform/mcp/v1/<SERVER-NAME>",
+          "lang": "text"
+        },
+        {
+          "text": "Click Continue."
+        },
+        {
+          "text": "Under OAuth client, select Use your own OAuth client."
+        },
+        {
+          "text": "In OAuth Client ID, paste the consumer key that you copied from your registered agent."
+        },
+        {
+          "text": "Leave OAuth Client Secret blank, unless your authorization server requires one."
+        },
+        {
+          "text": "Click Connect next to the connector you created. Claude sends you to your Salesforce org to log in."
+        },
+        {
+          "text": "Optional: after sign-in, click Configure to set which tools are available and their permission settings."
+        }
+      ],
+      "source": {
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/claude.html",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "salesforce-mcp-server",
+      "label": "vendor-docs",
+      "needs": "An admin must first activate the MCP server in Salesforce Setup and register Cursor as an agent in the Headless Toolkit App. The doc says recent versions of Cursor use the Redirect URL http://localhost:8787/callback and some use cursor://anysphere.cursor-mcp/oauth/callback, so enter both if you can. You need that agent's consumer key.",
+      "steps": [
+        {
+          "text": "Select Cursor | Settings | Cursor Settings | Tools & MCP."
+        },
+        {
+          "text": "Click New MCP Server. This creates a file called `mcp.json`."
+        },
+        {
+          "text": "Replace the contents of the `mcp.json` file with this code.",
+          "code": "{\n  \"mcpServers\": {\n    \"Salesforce\": {\n      \"url\": \"https://api.salesforce.com/platform/mcp/v1/<SERVER-NAME>\",\n      \"auth\": {\n        \"CLIENT_ID\": \"CONSUMER-KEY\"\n      }\n    }\n  }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Replace `<SERVER-NAME>` with a server name, for example `platform/headless` or `platform/sobject-all`. For a sandbox or scratch org the address starts with `https://api.salesforce.com/platform/mcp/v1/sandbox/`."
+        },
+        {
+          "text": "Replace `CONSUMER-KEY` with the consumer key that you copied from your registered agent."
+        },
+        {
+          "text": "Test the connection in Cursor's sidebar chat."
+        }
+      ],
+      "source": {
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/cursor.html",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "The assistant cannot connect to the server.",
+      "fix": "Check the server URL. The server name must keep its `platform/` or `custom/` prefix, and sandbox and scratch orgs need `sandbox/` in the address. In the My Domain format, the URL needs `/d/` before the My Domain name.",
+      "source": {
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/connection-issues.html",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The URL is right but the connection still fails.",
+      "fix": "Confirm that an admin activated the server in Salesforce Setup. Then try connecting to `sobject-all`. If that works, your original server name or configuration is likely wrong. Also confirm that your org edition supports API access.",
+      "source": {
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/connection-issues.html",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "The assistant reaches the server but sign-in does not complete.",
+      "fix": "Make sure the callback (redirect) URL in your assistant exactly matches what is configured in Salesforce. Try the same sign-in in Postman or MCP Inspector to see if the problem is in your assistant's setup.",
+      "source": {
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/authentication-issues.html",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "You are connected but an action fails.",
+      "fix": "Check that you have the Salesforce permissions for that action, that the feature is turned on in your org, and that the record exists and your user can see it.",
+      "source": {
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/execution-issues.html",
+        "read": "2026-12-13"
+      }
+    },
+    {
+      "problem": "A server you just turned on does not respond.",
+      "fix": "Wait. It can take up to 2 minutes for a server to become active after an admin enables it.",
+      "source": {
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/activate-mcp-servers.html",
+        "read": "2026-12-13"
+      }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Tell me about what opportunities I should focus on today.",
+      "Log a call in Salesforce.",
+      "Create a user for our new sales rep and assign the Sales permission set.",
+      "Set up a named credential for our external inventory service."
+    ],
+    "source": {
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/salesforce-mcp.html",
+      "read": "2026-12-13"
+    }
+  },
+  "limits": {
+    "items": [
+      "On the SObject All server, queries return at most 50,000 records in total per transaction.",
+      "On the SObject All server, a text search returns at most 2,000 records.",
+      "Records deleted through the SObject All server go to the Recycle Bin and can be recovered in Salesforce for up to 15 days. There is no undelete tool through MCP."
+    ],
+    "source": {
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/sobject-all.html",
+      "read": "2026-12-13"
+    }
+  },
+  "notes": "developer.salesforce.com returns 403 to WebFetch. Every Salesforce page was read with curl as its .md twin (same path, .md instead of .html, all 200); the .html pages were then checked with curl and return 200 with the same text. Pages read: hosted-mcp-servers-overview, salesforce-mcp-server, setup-overview, client-connection-overview, claude, cursor, chatgpt, server-urls, activate-mcp-servers, mcp-solutions, connection-issues, authentication-issues, execution-issues, references/reference/salesforce-mcp, sobject-all, sobject-reads, servers-reference. ChatGPT: the Configure ChatGPT page only says ChatGPT cannot connect through the Headless Toolkit App and points to 'Set Up Salesforce in ChatGPT' in Salesforce Help (help.salesforce.com/s/articleView?id=platform.chatgpt_setup.htm). That help page did not load (script-rendered, WebFetch saw only a loading screen), so there are no ChatGPT steps. The admin prerequisites (prepare org, register agent in the Headless Toolkit App) are also on help.salesforce.com pages I could not open; I only state what the developer docs say about them. The Claude and Cursor steps in the docs use a <SERVER-NAME> placeholder; I filled the Claude step with the Salesforce MCP Server URL from its reference page and kept the Cursor code block exactly as printed. Steps are attached to the salesforce-mcp-server connector but apply equally to SObject All. Stage: the Salesforce MCP Server page calls it generally available; the SObject pages state no stage (a Salesforce developer blog post from April 2026, seen only in search results and not opened, says hosted MCP servers are GA), so SObject All is 'unknown'. Tools listed are the six tools of the Salesforce MCP Server; SObject All has its own tools (getObjectSchema, soqlQuery, find, getUserInfo, listRecentSobjectRecords, getRelatedRecords, createSobjectRecord, updateSobjectRecord, updateRelatedRecord, deleteSobjectRecord, deleteRelatedRecord). Salesforce DX MCP Server: README read raw from github.com/salesforcecli/mcp; end-of-life notice read at github.com/forcedotcom/mcp/issues/46 (opened October 5, 2026); the GitHub API shows both salesforcecli/mcp and forcedotcom/mcp archived. The README still has setup blocks for VS Code, Claude Code and Cursor; I wrote no steps for an end-of-life server. Salesforce's own MCP Solutions page still lists Salesforce DX without an end-of-life note. Editor may prefer to remove the DX connector entirely. 2026-12-13 editor pass: Claude and Cursor pages re-read in a browser (their code blocks sit in a shadow DOM that plain fetch cannot see). The Claude page gives the address as a format with <SERVER-NAME>, so the step now shows exactly that."
+}

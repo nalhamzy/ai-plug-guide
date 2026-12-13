@@ -1,0 +1,180 @@
+{
+  "slug": "google-sheets",
+  "name": "Google Sheets",
+  "status": "ok",
+  "jobs": ["notes-docs", "code-data"],
+  "about": "Google Sheets is Google's online spreadsheet app, part of Google Workspace.",
+  "summary": "Once connected, your assistant can read a spreadsheet, fill in values and formulas, add rows and clear ranges. Claude has a Google Sheets connector that edits the sheet live next to the chat, ChatGPT reaches Sheets through its Google Drive app, and Google runs its own Sheets MCP server.",
+  "connectors": [
+    {
+      "id": "google-sheets-claude-builtin",
+      "name": "Google Sheets connector in Claude",
+      "kind": "community",
+      "maker": "Anthropic",
+      "type": "builtin",
+      "assistant": "claude",
+      "auth": "oauth",
+      "authNote": "You sign in with your own Google account. Claude can open only the files that account can open, and the file's sharing settings still apply. It is a separate connector from Google Drive, which still does search, upload and sharing.",
+      "docs": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "stage": "ga",
+      "cost": "Available for all users on Claude and Claude Desktop. On Team and Enterprise plans an Owner or Primary Owner may need to enable it first.",
+      "source": { "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "read": "2026-12-13" }
+    },
+    {
+      "id": "google-sheets-chatgpt-builtin",
+      "name": "Google Drive app in ChatGPT",
+      "kind": "community",
+      "maker": "OpenAI",
+      "type": "builtin",
+      "assistant": "chatgpt",
+      "auth": "oauth",
+      "authNote": "ChatGPT has no separate Sheets app. Google Sheets files are handled through the Google Drive app. You sign in to the Google account that can open the files, and write actions need the matching Google permissions.",
+      "docs": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt",
+      "stage": "unknown",
+      "cost": "OpenAI's page lists no plans. It says availability depends on your ChatGPT plan, location, workspace settings and Google Workspace policies.",
+      "source": { "url": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "id": "google-sheets-google-mcp",
+      "name": "Google Sheets MCP server",
+      "kind": "official",
+      "maker": "Google",
+      "type": "hosted",
+      "url": "https://sheetsmcp.googleapis.com/mcp/v1",
+      "altUrls": [
+        { "url": "https://sheetsmcp.googleapis.com/mcp/v1self", "note": "For assistants that cannot show approval forms. It has the same 9 tools." }
+      ],
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "Google OAuth 2.0. You create your own OAuth client in a Google Cloud project and give its client ID and secret to the assistant. The server does not register clients by itself.",
+      "docs": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "stage": "ga",
+      "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-13" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Read a whole spreadsheet",
+      "Read the values in a range of cells",
+      "Write values into a range",
+      "Write formulas into a range",
+      "Append new values to a spreadsheet",
+      "Insert empty rows or columns at a chosen place",
+      "Clear one or more ranges",
+      "Copy one sheet into another spreadsheet",
+      "Apply other changes to a spreadsheet in one batch"
+    ],
+    "source": { "url": "https://developers.google.com/workspace/guides/mcp-server-tools", "read": "2026-12-13" }
+  },
+  "tools": {
+    "items": [
+      { "name": "get_spreadsheet", "does": "Gets a spreadsheet's content." },
+      { "name": "get_values", "does": "Gets a range of values." },
+      { "name": "update_values", "does": "Sets values in a range." },
+      { "name": "update_formulas", "does": "Sets formulas in a range." },
+      { "name": "append_values", "does": "Appends values to a spreadsheet." },
+      { "name": "insert_dimension", "does": "Inserts rows or columns at an index." },
+      { "name": "batch_clear_values", "does": "Clears one or more ranges of values." },
+      { "name": "copy_sheet_to_another_spreadsheet", "does": "Copies one sheet to another spreadsheet." },
+      { "name": "update_spreadsheet", "does": "Applies one or more updates to a spreadsheet." }
+    ],
+    "source": { "url": "https://developers.google.com/workspace/guides/mcp-server-tools", "read": "2026-12-13" }
+  },
+  "access": {
+    "items": [
+      "Google's Sheets MCP server uses Google OAuth 2.0 sign-in. The assistant acts within what your Google account is allowed to do.",
+      "It asks for four scopes: `drive.readonly`, `drive.file`, `spreadsheets.readonly` and `spreadsheets`.",
+      "The server asks for your approval before sensitive actions. Google lists as known issues that you cannot view or withdraw saved approvals, and that approvals end after 90 days.",
+      "Workspace admins can control OAuth app access, user review rules, data loss prevention and audit logs. Admin rules win over a user's approvals.",
+      "You must create an OAuth client in a Google Cloud project with the setting `Use this client for an AI-powered agent` selected."
+    ],
+    "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-13" }
+  },
+  "steps": [
+    {
+      "assistant": "claude",
+      "connector": "google-sheets-claude-builtin",
+      "label": "vendor-docs",
+      "needs": "For the live side pane: Claude on the web in Chrome, or Claude Desktop with the built-in browser turned on.",
+      "steps": [
+        { "text": "In a chat, click the plus sign (+), open Connectors and switch on the Sheets connector. If it is off, Claude asks you to connect it when it is needed." },
+        { "text": "Paste the link of a Google Sheets file, or ask Claude to create one by name. Say the word Google in your request. If you only ask for a spreadsheet, Claude makes a local file." },
+        { "text": "The file opens in a side pane next to the chat, and you and Claude can both edit it at the same time. Without the pane, use Open in Google on the file card." },
+        { "text": "In Claude Desktop, sign in to Google inside the pane when asked. Use the same Google account you connected." },
+        { "text": "Use the pane header to copy the Google link or open the file in Google." }
+      ],
+      "source": { "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "google-sheets-chatgpt-builtin",
+      "label": "vendor-docs",
+      "needs": "In a managed workspace, an admin may need to enable the app or approve its actions first.",
+      "steps": [
+        { "text": "Open Plugins or Apps, depending on your ChatGPT version." },
+        { "text": "Find Google Drive and select the option to connect your account. Google Sheets files come through this app." },
+        { "text": "Sign in to the Google account you want to use. Pick the one that can open the spreadsheets you need." },
+        { "text": "Review the Google permissions requested for the available actions." },
+        { "text": "Complete Google's authorization flow and return to ChatGPT." }
+      ],
+      "source": { "url": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt", "read": "2026-12-13" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "google-sheets-google-mcp",
+      "label": "vendor-docs",
+      "needs": "A Claude Pro, Max, Team or Enterprise plan and a Google Cloud project, the doc says.",
+      "steps": [
+        { "text": "For your own single account, open the Personal mode onboarding page in the Google Cloud console (the Quick setup link on Google's page). A Web application client is already picked." },
+        { "text": "Select a personal-mode project or create one." },
+        { "text": "Name the client and add this callback URI. Check that `Use this client for an AI-powered agent` is selected.", "code": "https://claude.ai/api/mcp/auth_callback", "lang": "text" },
+        { "text": "Accept the Google API Services User Data Policy and click Continue. The console turns on the APIs and MCP services and creates the client." },
+        { "text": "Copy the Client ID and Client Secret." },
+        { "text": "In Claude.ai or Claude Desktop, go to Settings > Connectors (or Admin settings > Connectors)." },
+        { "text": "Click Add custom connector." },
+        { "text": "Enter a Server name and this Remote MCP server URL.", "code": "https://sheetsmcp.googleapis.com/mcp/v1", "lang": "text" },
+        { "text": "In Advanced settings, enter the OAuth client ID and OAuth client secret." },
+        { "text": "Click Add." },
+        { "text": "Setting it up for several people? Google's page has a longer path in place of the first five steps: enable the Sheets MCP service and the Sheets API, set up the OAuth consent screen, add the Sheets scopes, then create a Web application client with the same callback URI." }
+      ],
+      "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-13" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "In ChatGPT you can view a spreadsheet but cannot update it.",
+      "fix": "The action may be unsupported or switched off, or the needed permission or scope may be missing. Ask your admin to check the enabled actions and approved scopes. You can still edit the file in Google.",
+      "source": { "url": "https://help.openai.com/en/articles/10408842-google-app-data-controls-faq", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Claude made a file to download when you wanted a Google Sheet.",
+      "fix": "Name the file type with the word Google, or paste a Google Sheets link. A request for a plain spreadsheet makes a local file.",
+      "source": { "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "read": "2026-12-13" }
+    },
+    {
+      "problem": "The side pane in Claude Desktop shows a different Google account.",
+      "fix": "The pane has its own Google sign-in. Sign in there with the same account you connected. If the accounts differ, Claude says so and offers to switch.",
+      "source": { "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "read": "2026-12-13" }
+    },
+    {
+      "problem": "Google's server lists its tools, but every tool call fails with 401 or 403 `The caller does not have permission`.",
+      "fix": "Listing tools works without sign-in, so this means the sign-in is not complete. Finish signing in, then check that the Sheets scopes are added, that the Sheets MCP service and the Sheets API are enabled, and that the client has the agent setting.",
+      "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-13" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Read sheet Sheet1 from Google Sheet Quarterly Sales."
+    ],
+    "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-13" }
+  },
+  "limits": {
+    "items": [
+      "Claude's live side pane works only on Claude on the web in Chrome and on Claude Desktop with the built-in browser on.",
+      "You and Claude can edit at the same time. Claude reads the content again before each change, so check the result in a busy file.",
+      "Rate limits follow Google's API quotas."
+    ],
+    "source": { "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "read": "2026-12-13" }
+  },
+  "notes": "Pages read 2026-12-13: developers.google.com/workspace/guides/configure-mcp-servers, developers.google.com/workspace/guides/mcp-server-tools, support.claude.com article 10166901, help.openai.com articles 10929079 and 10408842. GAPS: (1) Built-in connectors are made by Anthropic and OpenAI, not Google, so kind is community per rule 6. (2) Anthropic's page describes the Docs, Sheets and Slides connectors together; it does not list Sheets-only actions beyond live editing and creating files. The exact toggle label ('Sheets' or 'Google Sheets') was not quoted on the page summary I read; re-check in the app. (3) OpenAI's page does not list single Sheets actions; it gives 'comparing spreadsheets' as an example and says Sheets go through the Google Drive app. (4) Google's page gives client steps for Antigravity and Claude only. (5) No community connector listed because official ones exist. (6) Nobody on our team ran these steps."
+}
