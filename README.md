@@ -10,7 +10,7 @@ Version 1: 84 pages. 68 app pages at `/connect/<app>/`, 5 assistant hubs, 5 job 
 
 Status on 2026-12-13: **live** at https://ai-plug-guide.onrender.com (the owner said yes to publishing).
 Public repo https://github.com/nalhamzy/ai-plug-guide, Render static site, daily rebuild task on this PC.
-Search Console is the one step still open: it needs a Google sign-in.
+In Google Search Console since 2026-12-14, with the sitemap submitted.
 
 ## Build
 
@@ -54,7 +54,7 @@ The rebuild script and the business notes are in the studio repo:
 | Name | What it does | Default |
 |---|---|---|
 | `SITE_URL` | The site's address, used in canonical links, the sitemap and the history read-back | `https://ai-plug-guide.onrender.com` |
-| `GSC_TOKEN` | Google Search Console verification tag | empty (no tag) |
+| `GSC_TOKEN` | Google Search Console verification tag. Not needed: the site is verified through the GA tag | empty (no tag) |
 | `CHECK` | `off` builds from saved results without any network | on |
 | `GITHUB_TOKEN` | Optional. Lifts GitHub's limit of 60 lookups an hour. A secret: set it on the host, never in the repo | empty |
 | `LEADS_ENABLED` | `1` shows the "want this set up for you?" box and the contact page | off |
@@ -116,8 +116,10 @@ the seed for the first build and the backup. A local build refreshes it.
   and the build runs the check. Log: `%LOCALAPPDATA%\ai-plug-guide-rebuild.log`.
   **The task only runs while this PC is on.** A missed day is harmless: pages keep the last check with
   its real date.
-- Search Console: not added yet. When it is, put the verification code in `GSC_TOKEN` on Render and
-  submit `/sitemap.xml`.
+- Search Console: the URL-prefix property `https://ai-plug-guide.onrender.com/` was added on
+  2026-12-14 from the studio's main session. Google verified it through the Google Analytics tag, so
+  **the GA tag must stay on the site** and `GSC_TOKEN` stays empty. `sitemap.xml` was submitted and
+  Google found 84 pages.
 
 Build minutes: the first Render deploy took 24 seconds from start to live (2026-12-13), which bills
 as 1 minute. One rebuild a day is about 30 minutes a month, plus 1 minute per push. Render's free
