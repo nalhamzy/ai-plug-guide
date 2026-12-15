@@ -134,6 +134,7 @@ Field notes:
 - `connectors[].cost`: only what the docs say about plans or price. Leave it out if they say nothing.
 - `steps[].assistant`: `claude` (Claude web, desktop and phone apps), `claude-code`, `chatgpt`, `cursor`, `vscode` (VS Code with GitHub Copilot). Other assistants are not in version 1: skip them.
 - `steps[].label`: always `vendor-docs` unless a person on our team really connected it, then `own-run`.
+- `steps[].docsBy`: optional. When the steps come from someone else's docs than the connector maker's (for example the assistant's own page about that app), name them here, so the label reads "Steps from <docsBy>'s docs". Leave out when the source is the maker's own docs.
 - `steps[].needs`: plan, role, version or tool that the doc says you need first. Leave out if none.
 - `steps[].steps[].text` may use backticks for short inline code. `code` is a copyable block; `lang` is `json`, `bash`, `toml`, `yaml` or `text`.
 - `can.items`: 4 to 10 plain things the assistant can do once connected, from the docs' tool list. No developer words where a plain one exists.

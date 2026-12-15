@@ -138,7 +138,7 @@ ${blocks.map((s) => {
     return `${app.connectors.length > 1 ? `<p class="small muted">Using ${esc(c.name)} (${c.type === 'builtin' ? 'built in' : `${c.kind}, ${c.type === 'hosted' ? 'hosted' : 'on your computer'}`}).</p>` : ''}
 ${s.needs ? `<p><b>You need:</b> ${rich(s.needs)}</p>` : ''}
 ${stepsHtml(s.steps)}
-${sourceLine(s.label, c.maker, s.source)}`;
+${sourceLine(s.label, s.docsBy ?? c.maker, s.source)}`;
   }).join('\n')}
 <p class="small"><a href="${href(ASSISTANT_PATH[a.id])}">How ${esc(a.name)} adds any connector</a></p></section>`;
     }

@@ -107,6 +107,7 @@ export function validateApp(a) {
     if (!ASSISTANT_IDS.includes(s.assistant)) errs.push(`${w}.assistant: one of ${ASSISTANT_IDS.join(', ')}`);
     if (!ids.has(s.connector)) errs.push(`${w}.connector: must be one of this file's connector ids`);
     if (!LABELS.includes(s.label)) errs.push(`${w}.label: "vendor-docs" or "own-run"`);
+    if (s.docsBy !== undefined && !isText(s.docsBy)) errs.push(`${w}.docsBy: whose docs the steps come from, or leave it out`);
     checkSteps(s.steps, `${w}.steps`, errs);
     checkSource(s.source, w, errs);
   }
