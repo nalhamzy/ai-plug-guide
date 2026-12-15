@@ -58,7 +58,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .tile span{font-size:.86rem;color:var(--muted);display:block;margin-top:2px}
 .tile:hover{border-color:var(--acc)}
 .search{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.faq dt{font-weight:700;margin-top:1em}.faq dd{margin:.25em 0 0}
+.faq dt{font-weight:700;margin-top:1em}.faq dd{margin:.25em 0 0;overflow-wrap:anywhere}
 details{margin:.6em 0}summary{cursor:pointer;font-weight:600}
 .note{background:var(--warn-soft);border-radius:10px;padding:10px 14px;margin:12px 0}
 .lead-box{border:1px solid var(--acc);background:var(--acc-soft)}
