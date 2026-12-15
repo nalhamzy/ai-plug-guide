@@ -1,0 +1,181 @@
+{
+  "slug": "power-bi",
+  "name": "Power BI",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "related": ["excel", "snowflake", "bigquery", "google-sheets", "postgres", "google-analytics"],
+  "about": "Power BI is Microsoft's tool for business reports and dashboards, built on data models called semantic models.",
+  "summary": "Once connected, your assistant can build and change Power BI semantic models for you: tables, columns, DAX measures, relationships, translations and security roles, and it can run DAX queries to test them. Microsoft makes the connector in two forms: a hosted address (preview) and a local server (generally available).",
+  "connectors": [
+    {
+      "id": "powerbi-authoring-remote",
+      "name": "Power BI Authoring MCP server (hosted)",
+      "kind": "official",
+      "maker": "Microsoft",
+      "type": "hosted",
+      "url": "https://api.fabric.microsoft.com/v1/mcp/powerbi/authoring",
+      "transport": "http",
+      "auth": "oauth",
+      "authNote": "You sign in with your Microsoft Entra work account and the server acts as you. Your Fabric administrator must first switch on the tenant setting Users can use the Power BI Model Context Protocol server endpoint. Assistants that need their own OAuth client ID (Claude, ChatGPT) also need a Microsoft Entra app that you or your admin register.",
+      "docs": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp",
+      "stage": "preview",
+      "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp", "read": "2026-12-15" }
+    },
+    {
+      "id": "powerbi-authoring-local",
+      "name": "Power BI Authoring MCP server (local)",
+      "kind": "official",
+      "maker": "Microsoft",
+      "type": "package",
+      "package": { "registry": "npm", "name": "@microsoft/powerbi-modeling-mcp" },
+      "repo": "https://github.com/microsoft/powerbi-modeling-mcp",
+      "transport": "stdio",
+      "auth": "oauth",
+      "authNote": "Runs on your own computer. You sign in with Microsoft Entra ID in the browser, or use a service principal for automated runs. It can also work on a model open in Power BI Desktop and on Power BI Project files on your disk. It does not run on macOS.",
+      "docs": "https://github.com/microsoft/powerbi-modeling-mcp",
+      "stage": "ga",
+      "cost": "The README says use of the server is subject to the Power BI Authoring MCP Server EULA, and the npm version blocks every tool until you accept it. It names no price.",
+      "source": { "url": "https://github.com/microsoft/powerbi-modeling-mcp", "read": "2026-12-15" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Create, change and delete tables, columns, measures, relationships, hierarchies, calculation groups, perspectives, partitions and security roles",
+      "Change hundreds of objects at once, such as bulk renames, refactors and translations",
+      "Check a model against modeling best practices and apply the fixes",
+      "Write DAX queries and run them to test measures and explore the data",
+      "Work on TMDL and Power BI Project files, so changes go through your normal source control",
+      "Add plain-language descriptions to measures, columns and tables"
+    ],
+    "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp", "read": "2026-12-15" }
+  },
+  "tools": {
+    "items": [
+      { "name": "connection_operations", "does": "Connects to Power BI Desktop or a Fabric workspace." },
+      { "name": "database_operations", "does": "Lists, creates and updates semantic models, imports and exports TMDL folders, deploys to Fabric." },
+      { "name": "model_operations", "does": "Gets, updates, refreshes or renames the whole model and gets its stats." },
+      { "name": "table_operations", "does": "Creates, changes, deletes, lists and refreshes tables." },
+      { "name": "column_operations", "does": "Creates, changes, deletes and renames columns." },
+      { "name": "measure_operations", "does": "Creates, changes, deletes, renames and moves DAX measures." },
+      { "name": "relationship_operations", "does": "Creates, changes, deletes, turns on or off and finds relationships." },
+      { "name": "dax_query_operations", "does": "Runs and checks DAX queries against the model." },
+      { "name": "calculation_group_operations", "does": "Manages calculation groups and their items." },
+      { "name": "security_role_operations", "does": "Sets up security roles and row-level security." },
+      { "name": "object_translation_operations", "does": "Handles translations of model objects." },
+      { "name": "transaction_operations", "does": "Begins, commits or rolls back a transaction (local server only)." },
+      { "name": "trace_operations", "does": "Captures Analysis Services events (local server only)." }
+    ],
+    "source": { "url": "https://github.com/microsoft/powerbi-modeling-mcp", "read": "2026-12-15" }
+  },
+  "access": {
+    "items": [
+      "The server works with the signed-in user's own Fabric permissions. It needs Write permission on a semantic model to change it. With only Build permission it can only run DAX queries.",
+      "For models in a Fabric workspace, the local server needs the XMLA endpoint set to Read Write on the capacity.",
+      "The hosted server needs the tenant setting Users can use the Power BI Model Context Protocol server endpoint, switched on by a Fabric administrator.",
+      "No tenant setting blocks the local server. The only way to block it is to turn off the XMLA endpoint, which blocks every other tool that uses it too.",
+      "Model details and query results go to your assistant, and from there to the AI provider behind it, Microsoft notes.",
+      "Only the hosted server writes its activity to the Fabric audit log (`ModifiedByPowerBIMCP`, `ReadByPowerBIMCP`). The local server does not."
+    ],
+    "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp", "read": "2026-12-15" }
+  },
+  "steps": [
+    {
+      "assistant": "vscode",
+      "connector": "powerbi-authoring-remote",
+      "label": "vendor-docs",
+      "needs": "GitHub Copilot in agent mode, and the Fabric tenant setting switched on by your administrator.",
+      "steps": [
+        { "text": "On Microsoft's Power BI Authoring MCP server page, open the one-click install link for VS Code, and allow your browser to open VS Code. The link adds a server named `powerbi-authoring-remote` with this setting.", "code": "{\n  \"type\": \"http\",\n  \"url\": \"https://api.fabric.microsoft.com/v1/mcp/powerbi/authoring\"\n}", "lang": "json" },
+        { "text": "Follow the prompts in VS Code to finish the install." },
+        { "text": "Open the Command Palette (Ctrl+Shift+P), run MCP: List Servers, and check that `powerbi-authoring-remote` is listed." },
+        { "text": "Tell the agent which model to use, for example: `Connect to semantic model '[Semantic Model Name]' in Fabric workspace '[Workspace Name]'`." }
+      ],
+      "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp", "read": "2026-12-15" }
+    },
+    {
+      "assistant": "vscode",
+      "connector": "powerbi-authoring-local",
+      "label": "vendor-docs",
+      "needs": "VS Code with the GitHub Copilot Chat extension. The local server does not run on macOS.",
+      "steps": [
+        { "text": "Install the Power BI Authoring MCP extension for VS Code from the Visual Studio Marketplace (extension id `analysis-services.powerbi-modeling-mcp`)." },
+        { "text": "Open GitHub Copilot chat and check that powerbi-modeling-mcp is in the tool list and selected." },
+        { "text": "Connect to a model, for example: `Connect to '[File Name]' in Power BI Desktop`, or `Open semantic model from PBIP folder '[Path to the definition folder in the PBIP]'`." }
+      ],
+      "source": { "url": "https://github.com/microsoft/powerbi-modeling-mcp", "read": "2026-12-15" }
+    },
+    {
+      "assistant": "claude",
+      "connector": "powerbi-authoring-remote",
+      "label": "vendor-docs",
+      "needs": "Claude Desktop, the Fabric tenant setting switched on, and the right to register an app in Microsoft Entra (or an admin who does it for you).",
+      "steps": [
+        { "text": "In the Microsoft Entra admin center, go to App registrations > New registration. Give it a name such as `Power BI MCP - Claude Desktop`, choose Accounts in this organizational directory only (Single tenant), leave Redirect URI empty and select Register. Copy the Application (client) ID." },
+        { "text": "In the app, select Authentication > Add Redirect URI > Mobile and desktop applications, add this address, select Configure, then Save.", "code": "https://claude.ai/api/mcp/auth_callback", "lang": "text" },
+        { "text": "Select API permissions > Add a permission > Power BI Service > Delegated permissions, and add `Workspace.Read.All` and `SemanticModel.ReadWrite.All`. Grant admin consent if your tenant requires it." },
+        { "text": "In Claude Desktop, go to Settings > Connectors > Add custom connector. Name: `Power BI`. Remote MCP server URL: the address below. OAuth Client ID: the Application (client) ID you copied.", "code": "https://api.fabric.microsoft.com/v1/mcp/powerbi/authoring", "lang": "text" },
+        { "text": "Save. A browser window opens: sign in with your Microsoft Entra account and agree to the Power BI permissions." }
+      ],
+      "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/remote-mcp-server-external-clients", "read": "2026-12-15" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "powerbi-authoring-remote",
+      "label": "vendor-docs",
+      "needs": "The Fabric tenant setting switched on, and the right to register an app in Microsoft Entra (or an admin who does it for you).",
+      "steps": [
+        { "text": "Register a Microsoft Entra app the same way as for Claude: single tenant, a Mobile and desktop applications redirect URI, and the delegated Power BI Service permissions `Workspace.Read.All` and `SemanticModel.ReadWrite.All`. For the redirect URI use the exact address ChatGPT gives. Microsoft shows its form as below.", "code": "https://chatgpt.com/connector/oauth/<random_chars>", "lang": "text" },
+        { "text": "In ChatGPT, go to Settings > Apps > Create App. Name: `Power BI`. MCP Server URL: the address below. Authentication: OAuth.", "code": "https://api.fabric.microsoft.com/v1/mcp/powerbi/authoring", "lang": "text" },
+        { "text": "Open Advanced settings. Set Registration method to User-Defined OAuth Client and enter the app's Application (client) ID as the OAuth Client ID." },
+        { "text": "Select Create, then sign in with your Microsoft Entra account and agree to the Power BI permissions." }
+      ],
+      "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/remote-mcp-server-external-clients", "read": "2026-12-15" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "Sign-in to the hosted server fails.",
+      "fix": "Check that your Fabric administrator switched on Users can use the Power BI Model Context Protocol server endpoint. Assistants that rely on dynamic OAuth client registration cannot sign in, because Microsoft Entra ID does not support it: register your own Entra app, or use the local server.",
+      "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp", "read": "2026-12-15" }
+    },
+    {
+      "problem": "The assistant can read the model, but every change fails.",
+      "fix": "You probably have Build permission but not Write. For models in a Fabric workspace, also check that the XMLA endpoint is set to Read Write on the capacity.",
+      "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp", "read": "2026-12-15" }
+    },
+    {
+      "problem": "The server is not in the tool list in VS Code.",
+      "fix": "Make sure Copilot is in agent mode and the server is started. On GitHub.com, check that MCP servers in Copilot is turned on in your Copilot settings. Enterprise accounts have it off until an administrator turns it on.",
+      "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp", "read": "2026-12-15" }
+    },
+    {
+      "problem": "The assistant cannot find your Power BI Desktop file or PBIP folder.",
+      "fix": "The hosted server cannot reach your computer. Use the local server for Power BI Desktop and for project files on disk.",
+      "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp", "read": "2026-12-15" }
+    },
+    {
+      "problem": "You only want answers to business questions from Power BI data.",
+      "fix": "Microsoft says not to use the authoring server for that. It points to Fabric IQ, at `https://fabriciq.svc.cloud.microsoft/v1/mcp/FabricIQ`, which answers questions and keeps the model's row-level and object-level security.",
+      "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/mcp-servers-overview", "read": "2026-12-15" }
+    }
+  ],
+  "prompts": {
+    "items": [
+      "Analyze the naming convention of the 'Sales' table and apply the same pattern across the entire model.",
+      "Add descriptions to all measures, columns, and tables that explain their purpose and the logic behind the DAX in plain business terms.",
+      "Generate a French translation for my model, including tables, columns, and measures."
+    ],
+    "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp", "read": "2026-12-15" }
+  },
+  "limits": {
+    "items": [
+      "DAX query tools return at most 100,000 rows.",
+      "It changes semantic models only. It cannot change report pages or the model's diagram layout.",
+      "The local server does not run on macOS. On a Mac, use the hosted server.",
+      "The hosted server has no transactions or trace tools.",
+      "Microsoft advises against adding both the hosted and the local server at once: the assistant then sees two overlapping tool sets."
+    ],
+    "source": { "url": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp", "read": "2026-12-15" }
+  },
+  "notes": "Read 2026-12-15: Microsoft Learn overview (updated 2026-12-04), Power BI Authoring MCP server page (updated 2026-12-10), Register Power BI MCP servers for MCP clients (updated 2026-11-23), and the README of github.com/microsoft/powerbi-modeling-mcp (npm @microsoft/powerbi-modeling-mcp latest 1.0.1, published 2026-11-06). The npm package and repo still use the old name 'modeling'; Microsoft now calls it the Authoring server. Microsoft gives steps for VS Code, GitHub Copilot CLI, the GitHub Copilot App, Claude Desktop and ChatGPT. No steps for Claude Code or Cursor, so none written (the manual JSON is generic). The Claude and ChatGPT steps register the AUTHORING endpoint with the two scopes that page lists for the authoring server; the older Consumption endpoint (https://api.fabric.microsoft.com/v1/mcp/powerbi) is still documented for existing users but not listed here as a connector. The VS Code one-click link config was read from the page's HTML (insiders.vscode.dev/redirect/mcp/install?name=powerbi-authoring-remote). The pages say the local server does not support macOS; they do not say whether Linux works, so the page only says 'not on macOS'. The 'does not support macOS' fact is on the Learn page; the steps/needs blocks sourced to the README repeat it from there. Community servers (powerbi-analyst-mcp on PyPI, others on mcp.so) not opened, so not listed."
+}

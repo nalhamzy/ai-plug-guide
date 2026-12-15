@@ -1,0 +1,132 @@
+{
+  "slug": "xcode",
+  "name": "Xcode",
+  "status": "ok",
+  "jobs": ["code-data"],
+  "related": ["github", "sentry", "firebase", "chrome-devtools", "playwright", "unity"],
+  "about": "Xcode is Apple's app for building iPhone, iPad and Mac apps, and it runs only on a Mac.",
+  "summary": "Once connected, an assistant you run outside Xcode can read and change your project, build it, run its tests and look at SwiftUI previews, all through Xcode itself. Apple ships the connector inside Xcode as the `xcrun mcpbridge` command, so there is nothing extra to install.",
+  "connectors": [
+    {
+      "id": "xcode-mcpbridge",
+      "name": "Xcode MCP server (xcrun mcpbridge)",
+      "kind": "official",
+      "maker": "Apple",
+      "type": "package",
+      "package": { "registry": "other", "name": "xcrun mcpbridge (ships with Xcode)" },
+      "transport": "stdio",
+      "auth": "none",
+      "authNote": "No account sign-in. You allow outside agents in Xcode's Intelligence settings, and Xcode alerts you when an agent connects and while it is active. The bridge only works while Xcode is running with your project open.",
+      "docs": "https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode",
+      "stage": "unknown",
+      "source": { "url": "https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode", "read": "2026-12-15" }
+    }
+  ],
+  "can": {
+    "items": [
+      "Read, create, edit, move and delete files in your Xcode project",
+      "Search the project's files by name pattern or by text",
+      "Build the active scheme and read the build log, filtered by severity or file",
+      "List the tests, then run all of them or only the ones you pick",
+      "Show the warnings and errors from Xcode's Issue Navigator",
+      "Take a screenshot of a SwiftUI preview",
+      "Search Apple's documentation and WWDC session transcripts",
+      "Run a short Swift code snippet"
+    ],
+    "source": { "url": "https://docs.grok.com/build/agents-window/integrations/xcode", "read": "2026-12-15" }
+  },
+  "tools": {
+    "items": [
+      { "name": "XcodeRead", "does": "Reads a file, up to 600 lines per call." },
+      { "name": "XcodeWrite", "does": "Creates or overwrites a file." },
+      { "name": "XcodeUpdate", "does": "Makes a targeted edit in an existing file." },
+      { "name": "XcodeGrep", "does": "Searches file contents with a regular expression." },
+      { "name": "XcodeGlob", "does": "Finds files by name pattern." },
+      { "name": "BuildProject", "does": "Builds the active scheme." },
+      { "name": "GetBuildLog", "does": "Gets the build log, filtered by severity, pattern or file." },
+      { "name": "RunAllTests", "does": "Runs the full test suite." },
+      { "name": "RunSomeTests", "does": "Runs chosen test classes or methods." },
+      { "name": "GetTestList", "does": "Lists the tests that exist." },
+      { "name": "XcodeListNavigatorIssues", "does": "Shows warnings and errors from the Issue Navigator." },
+      { "name": "RenderPreview", "does": "Captures a screenshot of a SwiftUI preview." },
+      { "name": "DocumentationSearch", "does": "Searches Apple's documentation and WWDC transcripts." },
+      { "name": "ExecuteSnippet", "does": "Runs a Swift code snippet." },
+      { "name": "XcodeListWindows", "does": "Lists the open Xcode windows and tabs." }
+    ],
+    "source": { "url": "https://docs.grok.com/build/agents-window/integrations/xcode", "read": "2026-12-15" }
+  },
+  "access": {
+    "items": [
+      "Apple's page says an outside agent you allow can change your Xcode project and take actions such as building your app.",
+      "You choose the access in Xcode > Settings > Intelligence, under Model Context Protocol: Always, While Xcode is Open, or Never.",
+      "Xcode alerts you when an outside agent connects and while it is active.",
+      "Choosing Never in the same menu turns the feature off."
+    ],
+    "source": { "url": "https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode", "read": "2026-12-15" }
+  },
+  "steps": [
+    {
+      "assistant": "claude-code",
+      "connector": "xcode-mcpbridge",
+      "label": "vendor-docs",
+      "needs": "A Mac with Xcode and Claude Code installed.",
+      "steps": [
+        { "text": "In Xcode, choose Xcode > Settings and select Intelligence in the sidebar." },
+        { "text": "Under Model Context Protocol, set Allow External Agents to Use Xcode Tools to Always or While Xcode is Open." },
+        { "text": "In Terminal, run this command.", "code": "claude mcp add --transport stdio xcode -- xcrun mcpbridge", "lang": "bash" },
+        { "text": "Check that it was added.", "code": "claude mcp list", "lang": "bash" },
+        { "text": "Open your project in Xcode before you start prompting Claude Code." }
+      ],
+      "source": { "url": "https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode", "read": "2026-12-15" }
+    },
+    {
+      "assistant": "cursor",
+      "connector": "xcode-mcpbridge",
+      "label": "vendor-docs",
+      "docsBy": "Cursor",
+      "needs": "macOS with Xcode 26.3 or later, a paid Grok Build plan, and your project open in Xcode, the doc says.",
+      "steps": [
+        { "text": "In Xcode, go to Xcode > Settings > Intelligence and, under Model Context Protocol, turn on Xcode Tools." },
+        { "text": "Way 1: go to Customize > MCPs and click Add New MCP Server. Set the transport to stdio, name it `xcode-tools`, and enter this as the command.", "code": "xcrun mcpbridge", "lang": "text" },
+        { "text": "Way 2: add this to `~/.cursor/mcp.json` instead.", "code": "{\n  \"mcpServers\": {\n    \"xcode-tools\": {\n      \"command\": \"xcrun\",\n      \"args\": [\"mcpbridge\"]\n    }\n  }\n}", "lang": "json" },
+        { "text": "Keep the project open in Xcode while you work. Xcode shows a dialog asking you to confirm the connection." }
+      ],
+      "source": { "url": "https://docs.grok.com/build/agents-window/integrations/xcode", "read": "2026-12-15" }
+    }
+  ],
+  "fixes": [
+    {
+      "problem": "`xcrun: error: unable to find utility \"mcpbridge\"`",
+      "fix": "Your Mac points at the Command Line Tools instead of the full Xcode. Run `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`, then `sudo xcodebuild -runFirstLaunch`. `xcrun --find mcpbridge` should now print a file path.",
+      "source": { "url": "https://docs.grok.com/build/agents-window/integrations/xcode", "read": "2026-12-15" }
+    },
+    {
+      "problem": "The assistant cannot find the Xcode server.",
+      "fix": "Make sure Xcode is running with a project open. The bridge needs a running Xcode to talk to.",
+      "source": { "url": "https://docs.grok.com/build/agents-window/integrations/xcode", "read": "2026-12-15" }
+    },
+    {
+      "problem": "Tools fail with an error about a missing `tabIdentifier`.",
+      "fix": "Some tools need a workspace. Open a project or workspace in Xcode, not an empty window.",
+      "source": { "url": "https://docs.grok.com/build/agents-window/integrations/xcode", "read": "2026-12-15" }
+    },
+    {
+      "problem": "Build or test tools time out.",
+      "fix": "Large projects take longer to build. Check the build progress in Xcode itself: the bridge waits for Xcode, so a time-out usually means the build is still running.",
+      "source": { "url": "https://docs.grok.com/build/agents-window/integrations/xcode", "read": "2026-12-15" }
+    },
+    {
+      "problem": "The Model Context Protocol setting is missing in Xcode.",
+      "fix": "You need Xcode 26.3 or later. Check your version under Xcode > About Xcode and update from the Mac App Store or Apple's developer downloads.",
+      "source": { "url": "https://docs.grok.com/build/agents-window/integrations/xcode", "read": "2026-12-15" }
+    }
+  ],
+  "limits": {
+    "items": [
+      "XcodeRead returns at most 600 lines per call. Longer files are read in parts.",
+      "The bridge works only on a Mac, with Xcode 26.3 or later running and a project open."
+    ],
+    "source": { "url": "https://docs.grok.com/build/agents-window/integrations/xcode", "read": "2026-12-15" }
+  },
+  "notes": "Read 2026-12-15. Apple's article (developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode; the page is built with JavaScript, I read the same text from its .md version) gives the Intelligence setting, the Claude Code and Codex commands and the alerts, but no tool list and no Xcode version. The tool list (20 tools), the 26.3 version, the Grok Build plan need and all fixes come from Cursor's own Xcode page (cursor.com/docs/integrations/xcode redirects to docs.grok.com/build/agents-window/integrations/xcode). Cursor's doc calls the setting a toggle named Xcode Tools and, in a fix, 'Allow external agents'; Apple's page calls it the 'Allow External Agents to Use Xcode Tools' pop-up menu with Always / While Xcode is Open / Never. I kept each doc's own words in its block. No steps for Claude apps, ChatGPT or VS Code in either doc, so none written. Codex steps exist on Apple's page but Codex is not one of our assistants. Community servers seen in search (XcodeBuildMCP by Sentry, lapfelix/XcodeMCP, mcpbridge-wrapper) were not opened, so not listed. Stage left unknown: Apple's page does not say beta or final."
+}
