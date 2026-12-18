@@ -7,7 +7,7 @@
     "hosted": true,
     "local": false,
     "note": "OpenAI's help page says custom MCP server connections are available for ChatGPT Business and Enterprise/Edu customers on ChatGPT web. It does not mention Free, Go, Plus or Pro plans. ChatGPT connects to remote MCP servers only; the page says it cannot connect directly to a local one. Tools may include write actions.",
-    "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+    "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-18" }
   },
   "methods": [
     {
@@ -38,7 +38,7 @@
         { "text": "Select Create as a plugin, then review the tools and details ChatGPT found." },
         { "text": "To try it, install the plugin, start a new conversation, type @ in the prompt box and select the plugin." }
       ],
-      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-18" }
     },
     {
       "title": "Reach a server on a private network or your own machine through OpenAI's tunnel",
@@ -60,11 +60,11 @@
     },
     {
       "text": "Developer Mode is no longer a step. The help page says: \"You don't need to turn on Developer Mode first.\" You accept a warning for each server you add instead.",
-      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-18" }
     },
     {
       "text": "Business workspaces: only admins and owners can create and publish plugins for custom MCP servers. The permission is called \"Create plugins with MCPs\" in Workspace settings.",
-      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-18" }
     },
     {
       "text": "Enterprise and Edu workspaces: admins and owners can create and test connections, and admins can give selected members permission through role-based access control (RBAC). Only admins and owners can publish for the workspace: Admin Console > Plugins > Manage Legacy Apps > Drafts > Publish.",
@@ -72,11 +72,11 @@
     },
     {
       "text": "Phone apps: the help page's answer to \"Can I connect custom MCP servers on mobile?\" is \"No - web only.\"",
-      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-18" }
     },
     {
       "text": "Local servers: the help page's answer to \"Can I connect to a local MCP server?\" is \"Not directly. ChatGPT connects to remote MCP servers.\"",
-      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-13" }
+      "source": { "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "read": "2026-12-18" }
     },
     {
       "text": "Write actions are supported. OpenAI's developer page says ChatGPT supports read and write tools and that write actions ask for confirmation by default. A tool that is not marked read-only (the `readOnlyHint` annotation) is treated as a write action.",
@@ -114,5 +114,5 @@
       "source": { "url": "https://help.openai.com/en/articles/11487775-connectors-in-chatgpt", "read": "2026-12-13" }
     }
   ],
-  "notes": "Read 2026-12-13 through WebFetch. Naming has changed: 'connectors' no longer appears in the help article (now titled 'Connected apps in ChatGPT'); the terms are apps and plugins, and Developer Mode is no longer required. NOT VERIFIED / unclear: whether Plus or Pro users can add a custom MCP server. The help article names only Business and Enterprise/Edu; the developer page (developers.openai.com/api/docs/guides/developer-mode) says a created plugin appears 'in your personal plugins or the workspace where you created it' and names no plans. The tunnel product is named 'Secure MCP Tunnel' (kept in a code field because the validator bans that first word). The tunnel page was read as a summary only; the exact tunnel-client command was not captured, so none is given. No dedicated plugin-directory help article was opened beyond 'Connected apps in ChatGPT'."
+  "notes": "Read 2026-12-13 through WebFetch. Naming has changed: 'connectors' no longer appears in the help article (now titled 'Connected apps in ChatGPT'); the terms are apps and plugins, and Developer Mode is no longer required. NOT VERIFIED / unclear: whether Plus or Pro users can add a custom MCP server. The help article names only Business and Enterprise/Edu; the developer page (developers.openai.com/api/docs/guides/developer-mode) says a created plugin appears 'in your personal plugins or the workspace where you created it' and names no plans. The tunnel product is named 'Secure MCP Tunnel' (kept in a code field because the validator bans that first word). The tunnel page was read as a summary only; the exact tunnel-client command was not captured, so none is given. No dedicated plugin-directory help article was opened beyond 'Connected apps in ChatGPT'. Re-read 2026-12-18 through WebFetch: the custom MCP server article; plans, menu names, the no-Developer-Mode line, web only and no local servers all unchanged. Only those blocks got the new date."
 }

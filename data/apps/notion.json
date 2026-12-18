@@ -30,7 +30,7 @@
       "cost": "Notion MCP works on every Notion plan. Some features need Business or Enterprise: MCP tokens, search across connected apps (with Notion AI), unlimited SQL queries (with Notion AI), some search filters and higher request limits.",
       "source": {
         "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-        "read": "2026-12-13"
+        "read": "2026-12-18"
       }
     },
     {
@@ -71,7 +71,7 @@
     ],
     "source": {
       "url": "https://developers.notion.com/guides/mcp/tools-faqs",
-      "read": "2026-12-13"
+      "read": "2026-12-18"
     }
   },
   "tools": {
@@ -139,7 +139,7 @@
     ],
     "source": {
       "url": "https://developers.notion.com/guides/mcp/tools-faqs",
-      "read": "2026-12-13"
+      "read": "2026-12-18"
     }
   },
   "access": {
@@ -153,7 +153,7 @@
     ],
     "source": {
       "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-      "read": "2026-12-13"
+      "read": "2026-12-18"
     }
   },
   "steps": [
@@ -180,7 +180,7 @@
       ],
       "source": {
         "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-        "read": "2026-12-13"
+        "read": "2026-12-18"
       }
     },
     {
@@ -206,7 +206,7 @@
       ],
       "source": {
         "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-        "read": "2026-12-13"
+        "read": "2026-12-18"
       }
     },
     {
@@ -229,7 +229,7 @@
       ],
       "source": {
         "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-        "read": "2026-12-13"
+        "read": "2026-12-18"
       }
     },
     {
@@ -248,7 +248,7 @@
       ],
       "source": {
         "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-        "read": "2026-12-13"
+        "read": "2026-12-18"
       }
     },
     {
@@ -273,7 +273,7 @@
       ],
       "source": {
         "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-        "read": "2026-12-13"
+        "read": "2026-12-18"
       }
     }
   ],
@@ -283,7 +283,7 @@
       "fix": "An admin in your organization may restrict adding MCP servers. Ask your admin whether Notion MCP is allowed in your AI assistant. Notion workspace owners can also manage access in Notion's admin controls.",
       "source": {
         "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-        "read": "2026-12-13"
+        "read": "2026-12-18"
       }
     },
     {
@@ -291,7 +291,7 @@
       "fix": "Complete the OAuth sign-in when asked. Disconnect and reconnect the assistant: look for Clear authentication or Disconnect in its MCP settings. Check your permissions in the Notion workspace you are trying to reach.",
       "source": {
         "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-        "read": "2026-12-13"
+        "read": "2026-12-18"
       }
     },
     {
@@ -299,7 +299,7 @@
       "fix": "Use the mcp-remote bridge: set the server command to `npx` with the arguments `-y`, `mcp-remote`, `https://mcp.notion.com/mcp`.",
       "source": {
         "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-        "read": "2026-12-13"
+        "read": "2026-12-18"
       }
     },
     {
@@ -307,7 +307,7 @@
       "fix": "Notion will retire it on February 23, 2027. In the assistant's Notion server settings, change the transport from SSE to Streamable HTTP and the URL to `https://mcp.notion.com/mcp`. Save, sign in again if asked, and check that the Notion tools are listed.",
       "source": {
         "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-        "read": "2026-12-13"
+        "read": "2026-12-18"
       }
     },
     {
@@ -315,7 +315,7 @@
       "fix": "Ask the assistant to do fewer things at the same time, or try again later.",
       "source": {
         "url": "https://developers.notion.com/guides/mcp/rate-limits",
-        "read": "2026-12-13"
+        "read": "2026-12-18"
       }
     }
   ],
@@ -327,7 +327,7 @@
     ],
     "source": {
       "url": "https://developers.notion.com/guides/mcp/overview",
-      "read": "2026-12-13"
+      "read": "2026-12-18"
     }
   },
   "limits": {
@@ -337,8 +337,8 @@
     ],
     "source": {
       "url": "https://developers.notion.com/guides/mcp/rate-limits",
-      "read": "2026-12-13"
+      "read": "2026-12-18"
     }
   },
-  "notes": "Pages read 2026-12-13: developers.notion.com/guides/mcp/get-started-with-mcp, /overview, /mcp-supported-tools, /tools-faqs, /rate-limits, /mcp-security-best-practices (all read as the .md version of the same page), www.notion.com/help/notion-mcp, and the makenotion/notion-mcp-server README (repo not archived, last push 2026-12-10, but README says not actively maintained). No claude or chatgpt step block: Notion's page only says to find Notion in the assistant's own connector library and follow the prompts, with no per-assistant menu names. Its 'Codex (ChatGPT)' section is for the Codex CLI, not the ChatGPT app, so it was skipped. No builtin connector entry was added because Anthropic's and OpenAI's own help pages were not read. Stage is 'unknown' because the docs name no stage. The exact numbers for request limits are on developers.notion.com/reference/request-limits, which was not opened, so no numbers are given. No steps were written for the deprecated local server. 2026-12-13 editor pass: page re-read step by step in a browser; Claude Code, Cursor and VS Code blocks match. Added the \"Connect from your AI assistant\" route for Claude and ChatGPT, worded as Notion words it (no menu names)."
+  "notes": "Pages read 2026-12-13: developers.notion.com/guides/mcp/get-started-with-mcp, /overview, /mcp-supported-tools, /tools-faqs, /rate-limits, /mcp-security-best-practices (all read as the .md version of the same page), www.notion.com/help/notion-mcp, and the makenotion/notion-mcp-server README (repo not archived, last push 2026-12-10, but README says not actively maintained). No claude or chatgpt step block: Notion's page only says to find Notion in the assistant's own connector library and follow the prompts, with no per-assistant menu names. Its 'Codex (ChatGPT)' section is for the Codex CLI, not the ChatGPT app, so it was skipped. No builtin connector entry was added because Anthropic's and OpenAI's own help pages were not read. Stage is 'unknown' because the docs name no stage. The exact numbers for request limits are on developers.notion.com/reference/request-limits, which was not opened, so no numbers are given. No steps were written for the deprecated local server. 2026-12-13 editor pass: page re-read step by step in a browser; Claude Code, Cursor and VS Code blocks match. Added the \"Connect from your AI assistant\" route for Claude and ChatGPT, worded as Notion words it (no menu names). Re-read 2026-12-18: get-started-with-mcp, tools-faqs and rate-limits (.md versions); no change needed. The local package's README was not re-read."
 }

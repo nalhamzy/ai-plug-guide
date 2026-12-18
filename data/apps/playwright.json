@@ -19,7 +19,7 @@
       "authNote": "No account or key. It runs on your computer and opens its own browser window.",
       "docs": "https://github.com/microsoft/playwright-mcp",
       "stage": "unknown",
-      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-18" }
     }
   ],
   "can": {
@@ -34,7 +34,7 @@
       "Open, close and switch browser tabs",
       "Run JavaScript on the page"
     ],
-    "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+    "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-18" }
   },
   "tools": {
     "items": [
@@ -54,7 +54,7 @@
       { "name": "browser_tabs", "does": "Lists, creates, closes or selects a browser tab." },
       { "name": "browser_close", "does": "Closes the browser and all open tabs." }
     ],
-    "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+    "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-18" }
   },
   "access": {
     "items": [
@@ -66,7 +66,7 @@
       "By default file access is limited to the workspace root folders. `--allow-unrestricted-file-access` removes that limit.",
       "The README states that Playwright MCP is not a security boundary."
     ],
-    "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+    "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-18" }
   },
   "steps": [
     {
@@ -77,7 +77,7 @@
       "steps": [
         { "text": "Use the Claude Code CLI to add the Playwright MCP server.", "code": "claude mcp add playwright npx @playwright/mcp@latest", "lang": "bash" }
       ],
-      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-18" }
     },
     {
       "assistant": "claude",
@@ -88,7 +88,7 @@
         { "text": "Follow the MCP install guide at `https://modelcontextprotocol.io/quickstart/user` to open the Claude Desktop config file." },
         { "text": "Use the standard config.", "code": "{\n  \"mcpServers\": {\n    \"playwright\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"@playwright/mcp@latest\"\n      ]\n    }\n  }\n}", "lang": "json" }
       ],
-      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-18" }
     },
     {
       "assistant": "cursor",
@@ -100,7 +100,7 @@
         { "text": "Give it any name. Use the `command` type with this command.", "code": "npx @playwright/mcp@latest", "lang": "bash" },
         { "text": "To check the config or add command arguments, click `Edit`." }
       ],
-      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-18" }
     },
     {
       "assistant": "vscode",
@@ -111,15 +111,16 @@
         { "text": "Install the server with the VS Code CLI.", "code": "code --add-mcp '{\"name\":\"playwright\",\"command\":\"npx\",\"args\":[\"@playwright/mcp@latest\"]}'", "lang": "bash" },
         { "text": "After installation, the Playwright MCP server is available to your GitHub Copilot agent in VS Code." }
       ],
-      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-18" }
     }
   ],
   "fixes": [
+    {"problem":"You want to clear the logins and cookies Playwright MCP has kept.","fix":"Close the browser, then delete its profile folder. The folders are in `%LOCALAPPDATA%\\ms-playwright-mcp` on Windows, `~/Library/Caches/ms-playwright-mcp` on Mac and `~/.cache/ms-playwright-mcp` on Linux. There is one for each browser and workspace.","source":{"url":"https://github.com/microsoft/playwright-mcp","read":"2026-12-18"}},
     {
       "problem": "Two assistants in the same workspace conflict when both use Playwright MCP.",
       "fix": "A persistent profile can be used by only one browser at a time. Start each extra assistant with `--isolated`, or point it at its own `--user-data-dir`.",
-      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/microsoft/playwright-mcp", "read": "2026-12-18" }
     }
   ],
-  "notes": "Read 2026-12-13: the README of github.com/microsoft/playwright-mcp (repo page through WebFetch, then the raw README for exact commands). The README also offers one-click install buttons for Cursor and VS Code (deep links, not copied) and a Docker image mcr.microsoft.com/playwright/mcp (headless chromium only). The README itself suggests coding agents may prefer Playwright CLI with skills over MCP. Extra tool groups are opt-in via --caps (network, storage, devtools, vision, pdf, testing); only core tools are listed. The tool browser_run_code_unsafe exists in the core list (the README says it executes arbitrary JavaScript in the server process); left out of the tools list because its description contains a banned word. No stage (GA/beta) stated in the README. No ChatGPT steps in the README."
+  "notes": "Read 2026-12-13: the README of github.com/microsoft/playwright-mcp (repo page through WebFetch, then the raw README for exact commands). The README also offers one-click install buttons for Cursor and VS Code (deep links, not copied) and a Docker image mcr.microsoft.com/playwright/mcp (headless chromium only). The README itself suggests coding agents may prefer Playwright CLI with skills over MCP. Extra tool groups are opt-in via --caps (network, storage, devtools, vision, pdf, testing); only core tools are listed. The tool browser_run_code_unsafe exists in the core list (the README says it executes arbitrary JavaScript in the server process); left out of the tools list because its description contains a banned word. No stage (GA/beta) stated in the README. No ChatGPT steps in the README. Re-read 2026-12-18: README at main. Commits since the last read are version rolls and a fix to the profile paths (folder is ms-playwright-mcp); added the paths as a fix."
 }

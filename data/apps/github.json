@@ -18,7 +18,7 @@
       "authNote": "Sign in with OAuth where the assistant supports it for GitHub, such as VS Code. Other assistants send a GitHub Personal Access Token in an `Authorization: Bearer` header.",
       "docs": "https://github.com/github/github-mcp-server",
       "stage": "unknown",
-      "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-18" }
     },
     {
       "id": "github-local",
@@ -33,7 +33,7 @@
       "authNote": "Runs on your computer in Docker. On github.com it opens a browser login on first use and keeps the token in memory only. You can set `GITHUB_PERSONAL_ACCESS_TOKEN` to use a token instead.",
       "docs": "https://github.com/github/github-mcp-server",
       "stage": "unknown",
-      "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-18" }
     }
   ],
   "can": {
@@ -48,7 +48,7 @@
       "List and manage your notifications",
       "Read code scanning, secret scanning and Dependabot alerts"
     ],
-    "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+    "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-18" }
   },
   "tools": {
     "items": [
@@ -68,7 +68,7 @@
       { "name": "merge_pull_request", "does": "Merges a pull request." },
       { "name": "actions_list", "does": "Lists GitHub Actions workflows in a repository." }
     ],
-    "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+    "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-18" }
   },
   "access": {
     "items": [
@@ -79,7 +79,7 @@
       "The local server has a read-only mode (`--read-only`) that offers only tools that read.",
       "Lockdown mode limits what the server shows from public repositories to content from people with push access. The README says it is not an authorization boundary."
     ],
-    "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+    "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-18" }
   },
   "steps": [
     {
@@ -91,7 +91,7 @@
         { "text": "Add this block to your VS Code MCP configuration. It uses OAuth.", "code": "{\n  \"servers\": {\n    \"github\": {\n      \"type\": \"http\",\n      \"url\": \"https://api.githubcopilot.com/mcp/\"\n    }\n  }\n}", "lang": "json" },
         { "text": "Toggle Agent mode, located by the Copilot Chat text input, and the server will start." }
       ],
-      "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/github/github-mcp-server", "read": "2026-12-18" }
     },
     {
       "assistant": "claude-code",
@@ -104,7 +104,7 @@
         { "text": "Restart Claude Code." },
         { "text": "Run `claude mcp list` to see if the GitHub server is configured." }
       ],
-      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-18" }
     },
     {
       "assistant": "claude",
@@ -118,7 +118,7 @@
         { "text": "Save the file." },
         { "text": "Restart Claude Desktop." }
       ],
-      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-18" }
     },
     {
       "assistant": "cursor",
@@ -132,34 +132,34 @@
         { "text": "Save the file." },
         { "text": "Restart Cursor." }
       ],
-      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-cursor.md", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-cursor.md", "read": "2026-12-18" }
     }
   ],
   "fixes": [
     {
       "problem": "Authentication fails in Claude Code or Claude Desktop.",
       "fix": "Verify that the token has the `repo` scope and has not expired. For the remote server, verify the URL is `https://api.githubcopilot.com/mcp`.",
-      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-18" }
     },
     {
       "problem": "The Docker image will not pull.",
       "fix": "Make sure Docker Desktop is running. Try `docker pull ghcr.io/github/github-mcp-server`. If the pull fails, run `docker logout ghcr.io` and try again.",
-      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-18" }
     },
     {
       "problem": "The server does not start or tools do not show in Claude Code.",
       "fix": "Run `claude mcp list` to see the configured servers and check `/mcp`. If needed, run `claude mcp remove github` and set it up again with a different method.",
-      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md", "read": "2026-12-18" }
     },
     {
       "problem": "The remote server does not work in Cursor.",
       "fix": "Make sure you use Cursor v0.48.0 or later, check that the token has the correct scopes, and restart Cursor completely after changing the configuration. The server should show a green dot in the MCP settings.",
-      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-cursor.md", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-cursor.md", "read": "2026-12-18" }
     }
   ],
   "prompts": {
     "items": ["List my GitHub repositories"],
-    "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-cursor.md", "read": "2026-12-13" }
+    "source": { "url": "https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-cursor.md", "read": "2026-12-18" }
   },
-  "notes": "Read 2026-12-13: README of github.com/github/github-mcp-server and docs/installation-guides/install-claude.md and install-cursor.md (raw files; source URLs are the github.com pages of the same files). Not read: docs/remote-server.md, docs/policies-and-governance.md, docs/oauth-login.md, docs.github.com pages, and any Anthropic/OpenAI help page, so no builtin connector entry and no ChatGPT block (the README lists a Codex guide, not ChatGPT). The README writes the remote URL with a trailing slash (https://api.githubcopilot.com/mcp/) and the Claude guide without it; both are copied as written. VS Code also has one-click install buttons (deep links, not copied); the README does not name the config file for the manual JSON block. The install-claude guide's Claude Desktop section says some users reported compatibility issues with Docker-based servers there. The Claude Desktop steps in the guide are a little muddled (steps 4 to 7 mention opening the file outside the app and replacing YOUR_GITHUB_PAT, which only applies to the token variant); I kept the OAuth block and the clear steps. The cursor guide says the npm package @modelcontextprotocol/server-github is deprecated as of April 2025. No community connector listed since the official one exists. No rate limits stated in the pages read."
+  "notes": "Read 2026-12-13: README of github.com/github/github-mcp-server and docs/installation-guides/install-claude.md and install-cursor.md (raw files; source URLs are the github.com pages of the same files). Not read: docs/remote-server.md, docs/policies-and-governance.md, docs/oauth-login.md, docs.github.com pages, and any Anthropic/OpenAI help page, so no builtin connector entry and no ChatGPT block (the README lists a Codex guide, not ChatGPT). The README writes the remote URL with a trailing slash (https://api.githubcopilot.com/mcp/) and the Claude guide without it; both are copied as written. VS Code also has one-click install buttons (deep links, not copied); the README does not name the config file for the manual JSON block. The install-claude guide's Claude Desktop section says some users reported compatibility issues with Docker-based servers there. The Claude Desktop steps in the guide are a little muddled (steps 4 to 7 mention opening the file outside the app and replacing YOUR_GITHUB_PAT, which only applies to the token variant); I kept the OAuth block and the clear steps. The cursor guide says the npm package @modelcontextprotocol/server-github is deprecated as of April 2025. No community connector listed since the official one exists. No rate limits stated in the pages read. Re-read 2026-12-18: README, install-claude.md and install-cursor.md at main; all commands, versions and tool names match (one unrelated README commit since 2026-12-13)."
 }

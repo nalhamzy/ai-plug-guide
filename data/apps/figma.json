@@ -19,7 +19,7 @@
       "docs": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/",
       "stage": "unknown",
       "stageNote": "The docs do not label the server as a whole. They say only clients listed in the Figma MCP catalog can connect.",
-      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/", "read": "2026-12-13" }
+      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/", "read": "2026-12-18" }
     }
   ],
   "can": {
@@ -35,7 +35,7 @@
       "Turn a live web page into design layers",
       "Create and edit content in Figma files"
     ],
-    "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/", "read": "2026-12-13" }
+    "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/", "read": "2026-12-18" }
   },
   "tools": {
     "items": [
@@ -55,7 +55,7 @@
       { "name": "set_comment_resolved_state", "does": "Resolves or reopens a comment thread in a file. Remote server only." },
       { "name": "add_code_connect_map", "does": "Maps a Figma component to a code component." }
     ],
-    "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/", "read": "2026-12-13" }
+    "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/", "read": "2026-12-18" }
   },
   "access": {
     "items": [
@@ -66,9 +66,38 @@
       "`create_branch` works only for Figma Design files on Organization and Enterprise plans.",
       "Companies that use Okta can set up Okta Cross App Access for Claude, so members sign in once through Okta."
     ],
-    "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/", "read": "2026-12-13" }
+    "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/", "read": "2026-12-18" }
   },
   "steps": [
+    {
+      "assistant": "claude",
+      "connector": "figma-remote",
+      "label": "vendor-docs",
+      "needs": "The Claude desktop app. Figma says this works on all Figma plans.",
+      "steps": [
+        { "text": "In the left sidebar of the Claude desktop app, click Plugins." },
+        { "text": "In the search bar, search for Figma and click the entry." },
+        { "text": "In the upper-right corner, click Connect." },
+        { "text": "When prompted, click Agree & Allow Access, so Claude can reach your Figma account." },
+        { "text": "Click Open desktop app. You can now use Figma in Claude." }
+      ],
+      "source": { "url": "https://help.figma.com/hc/en-us/articles/39888612464151-Claude-and-Figma-Set-up-the-MCP-server", "read": "2026-12-18" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "figma-remote",
+      "label": "vendor-docs",
+      "needs": "The ChatGPT desktop app, and a Starter, Professional, Education, Organization or Enterprise plan at Figma.",
+      "steps": [
+        { "text": "In the upper-left corner of the ChatGPT desktop app, click Plugins." },
+        { "text": "Click the Figma entry." },
+        { "text": "Click Install Figma." },
+        { "text": "When prompted, click Allow access, so ChatGPT can reach your Figma account." },
+        { "text": "Go back to ChatGPT. The Figma plugin shows as connected." },
+        { "text": "On Figma Organization and Enterprise plans an admin may have to approve ChatGPT first. If you see Request access, click it, then open the approval notification and finish the connection." }
+      ],
+      "source": { "url": "https://help.figma.com/hc/en-us/articles/39888629089175-ChatGPT-Codex-CLI-and-Figma-Set-up-the-MCP-server", "read": "2026-12-18" }
+    },
     {
       "assistant": "claude-code",
       "connector": "figma-remote",
@@ -83,9 +112,10 @@
         { "text": "Press Enter again to start signing in. A browser page opens." },
         { "text": "Click Allow access." },
         { "text": "Go back to Claude Code and type `/plugin` again. On the Installed tab, the figma server shows as connected." },
-        { "text": "If you can't install plugins, add the server yourself with this command instead. Then start a new Claude Code session, type `/mcp`, select figma, select Authenticate and click Allow access in the browser.", "code": "claude mcp add --transport http figma https://mcp.figma.com/mcp", "lang": "bash" }
+        { "text": "If you can't install plugins, add the server yourself with this command instead. Then start a new Claude Code session, type `/mcp`, select figma, select Authenticate and click Allow access in the browser.", "code": "claude mcp add --transport http figma https://mcp.figma.com/mcp", "lang": "bash" },
+        {"text":"That command adds Figma to the current project only. To have it in all your projects, use this one.","code":"claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp","lang":"bash"}
       ],
-      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/", "read": "2026-12-13" }
+      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/", "read": "2026-12-18" }
     },
     {
       "assistant": "cursor",
@@ -102,7 +132,7 @@
         { "text": "When prompted, click Allow access." },
         { "text": "If you can't install plugins, go to Cursor Settings, then Tools & MCP, add a custom MCP server with this configuration, save the file and click Connect next to Figma.", "code": "{\n  \"mcpServers\": {\n    \"figma\": {\n      \"url\": \"https://mcp.figma.com/mcp\"\n    }\n  }\n}", "lang": "json" }
       ],
-      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/", "read": "2026-12-13" }
+      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/", "read": "2026-12-18" }
     },
     {
       "assistant": "vscode",
@@ -116,34 +146,35 @@
         { "text": "Above the Figma server name in the file, click Start." },
         { "text": "When prompted, click Allow access." }
       ],
-      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/", "read": "2026-12-13" }
+      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/", "read": "2026-12-18" }
     }
   ],
   "fixes": [
+    { "problem": "You can't see the Figma plugin or some of its tools in ChatGPT.", "fix": "Ask your OpenAI administrator to check that third-party plugins are allowed and that the Figma tools are approved.", "source": { "url": "https://help.figma.com/hc/en-us/articles/39888629089175-ChatGPT-Codex-CLI-and-Figma-Set-up-the-MCP-server", "read": "2026-12-18" } },
     {
       "problem": "The Figma tools are not loading with the remote server.",
       "fix": "Check that your assistant is set up with `https://mcp.figma.com/mcp`. Sign in to Figma again from your assistant, or reinstall the server. Then restart your assistant.",
-      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/tools-not-loading/", "read": "2026-12-13" }
+      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/tools-not-loading/", "read": "2026-12-18" }
     },
     {
       "problem": "Tools like `use_figma` or `generate_figma_design` are missing.",
       "fix": "These tools exist only on the remote server. Your assistant may be using the desktop server instead. Switch it to the remote server.",
-      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/tools-not-loading/", "read": "2026-12-13" }
+      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/tools-not-loading/", "read": "2026-12-18" }
     },
     {
       "problem": "Claude Code shows an error that the tool response exceeds the maximum allowed tokens.",
       "fix": "Select a smaller part of the design, or raise the limit by setting the `MAX_MCP_OUTPUT_TOKENS` environment variable before starting Claude Code, for example `export MAX_MCP_OUTPUT_TOKENS=50000`.",
-      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/mcp-clients-issues/", "read": "2026-12-13" }
+      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/mcp-clients-issues/", "read": "2026-12-18" }
     },
     {
       "problem": "Tool calls fail in Cursor.",
       "fix": "This is often caused by expired or corrupted sign-in tokens. Open the Command Palette, select Clear All MCP Tokens and follow the prompts to sign in again. If it still does not work, restart Cursor.",
-      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/mcp-clients-issues/", "read": "2026-12-13" }
+      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/mcp-clients-issues/", "read": "2026-12-18" }
     },
     {
       "problem": "You get an error saying a file or resource can't be accessed.",
       "fix": "Check that the link goes to a Figma Design, FigJam or Figma Make file. Ask your assistant to run `whoami` to see which account you are signed in with. Make sure that account belongs to the plan that owns the file.",
-      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/", "read": "2026-12-13" }
+      "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/", "read": "2026-12-18" }
     }
   ],
   "prompts": {
@@ -152,19 +183,19 @@
       "Capture the UI of my app homepage as frames in <Figma file URL>.",
       "Create a flowchart for the user authentication flow using the Figma MCP generate_diagram tool."
     ],
-    "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/", "read": "2026-12-13" }
+    "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/", "read": "2026-12-18" }
   },
   "limits": {
     "items": [
-      "View and Collab seats: up to 20 tool calls a month on every plan.",
-      "Full and Dev seats on Professional: up to 200 a day and 10 a minute.",
-      "Full and Dev seats on Organization: up to 200 a day and 15 a minute.",
-      "Full and Dev seats on Enterprise: up to 600 a day and 20 a minute.",
+      "Starter plan, and View or Collab seats on every plan: up to 20 tool calls a month.",
+      "Full seats: up to 5,000 a day on Professional, 7,500 on Organization and 10,000 on Enterprise.",
+      "Dev seats: up to 200 a day on Professional and Organization, and 600 on Enterprise.",
+      "Education plans have the same limits as Professional.",
       "The limits apply to tools that read data from Figma. Some tools are exempt, including tools that write to Figma files.",
-      "`generate_image`, `generate_vector_illustration` and `send_prompt` use Figma AI credits.",
+      "`generate_image`, `generate_vector_illustration` and `send_prompt` use Figma AI credits and don't count toward these limits.",
       "Figma says it may change rate limits at any time."
     ],
-    "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/", "read": "2026-12-13" }
+    "source": { "url": "https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/", "read": "2026-12-18" }
   },
-  "notes": "Read 2026-12-13: overview, remote-server-installation, tools-and-prompts, rate-limits-access, tools-not-loading, mcp-clients-issues (all developers.figma.com/docs/figma-mcp-server/...). Not included: the desktop server (runs inside the Figma desktop app on a local address, needs a Dev or Full seat on a paid plan; local-server-installation page was downloaded but not written up, and a local http address does not fit the hosted type). No Claude (web/desktop) or ChatGPT steps: the overview page lists 'Claude Desktop: Figma connector' in its client table but the setup page gives no steps for it, and I did not read Anthropic's or OpenAI's help pages. The Codex steps on the page mention ChatGPT access but are for the Codex app, so no chatgpt block. Cursor manual route on the page uses a deep link ('Add the Figma MCP server to Cursor') which I did not copy; the fallback JSON from the page's tip is given instead. Starter plan row for Full/Dev seats shows a dash in the limits table, so it is left out. Stage set to unknown because the docs do not say GA or beta for the server as a whole."
+  "notes": "Read 2026-12-13: overview, remote-server-installation, tools-and-prompts, rate-limits-access, tools-not-loading, mcp-clients-issues (all developers.figma.com/docs/figma-mcp-server/...). Not included: the desktop server (runs inside the Figma desktop app on a local address, needs a Dev or Full seat on a paid plan; local-server-installation page was downloaded but not written up, and a local http address does not fit the hosted type). No Claude (web/desktop) or ChatGPT steps: the overview page lists 'Claude Desktop: Figma connector' in its client table but the setup page gives no steps for it, and I did not read Anthropic's or OpenAI's help pages. The Codex steps on the page mention ChatGPT access but are for the Codex app, so no chatgpt block. Cursor manual route on the page uses a deep link ('Add the Figma MCP server to Cursor') which I did not copy; the fallback JSON from the page's tip is given instead. Starter plan row for Full/Dev seats shows a dash in the limits table, so it is left out. Stage set to unknown because the docs do not say GA or beta for the server as a whole. Re-read 2026-12-18: setup, tools, rate limits, tools-not-loading and client issues pages. The limits table had changed since 2026-12-13: Full and Dev seats are now separate (Full 5,000/7,500/10,000 a day, Dev 200/200/600) and the per-minute numbers are gone. Added the --scope user command from the setup page's tip. Correction 2026-12-18: the Claude (desktop app) and ChatGPT (desktop app) steps now come from two Figma help center articles, both updated 2026-12-18; the older note above that no such steps exist no longer holds. The figma.com/mcp-catalog page lists Claude, Claude Code, ChatGPT, Cursor and VS Code with read and write access."
 }
