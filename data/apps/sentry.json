@@ -18,7 +18,7 @@
       "authNote": "All connections use OAuth. The first connection starts a sign-in flow that connects your Sentry account.",
       "docs": "https://mcp.sentry.dev/",
       "stage": "unknown",
-      "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-13" }
+      "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-20" }
     },
     {
       "id": "sentry-cli-local",
@@ -27,14 +27,14 @@
       "maker": "Sentry",
       "type": "package",
       "package": { "registry": "npm", "name": "sentry" },
-      "repo": "https://github.com/getsentry/sentry-mcp",
+      "repo": "https://github.com/getsentry/toolkit",
       "transport": "stdio",
       "auth": "other",
       "authNote": "You install the Sentry CLI and run `sentry auth login` once. The local server uses that CLI login, so the MCP config needs no token.",
       "docs": "https://mcp.sentry.dev/",
       "stage": "unknown",
       "stageNote": "The page calls the older `npx @sentry/mcp-server` package legacy.",
-      "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-13" }
+      "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-20" }
     }
   ],
   "can": {
@@ -45,7 +45,7 @@
       "Read Sentry documentation",
       "Manage projects"
     ],
-    "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-13" }
+    "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-20" }
   },
   "access": {
     "items": [
@@ -55,7 +55,7 @@
       "Adding `?experimental=1` to the address turns on experimental features.",
       "The local server through the Sentry CLI can be limited the same way: `sentry mcp my-org/` or `sentry mcp my-org/my-project`."
     ],
-    "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-13" }
+    "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-20" }
   },
   "steps": [
     {
@@ -66,7 +66,20 @@
         { "text": "Run this command. Put your own organization and project names in place of `{organizationSlug}` and `{projectSlug}`.", "code": "claude mcp add --transport http sentry https://mcp.sentry.dev/mcp/{organizationSlug}/{projectSlug}", "lang": "bash" },
         { "text": "The first connection starts a sign-in flow to connect your Sentry account." }
       ],
-      "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-13" }
+      "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-20" }
+    },
+    {
+      "assistant": "claude-code",
+      "connector": "sentry-cli-local",
+      "label": "vendor-docs",
+      "needs": "The Sentry CLI. Sentry calls this the easiest way to use a Sentry you host yourself.",
+      "steps": [
+        { "text": "Install the Sentry CLI on Mac or Linux with this command. With npm, use `npm install -g sentry`. On Windows, use the PowerShell command on Sentry's page.", "code": "curl https://cli.sentry.dev/install -fsS | bash", "lang": "bash" },
+        { "text": "Sign in once. If you host Sentry yourself, add `--url` and your own address at the end.", "code": "sentry auth login", "lang": "bash" },
+        { "text": "Add the server to Claude Code. To limit it, put your organization or project after `mcp`, for example `sentry mcp my-org/my-project`.", "code": "claude mcp add sentry -- sentry mcp", "lang": "bash" },
+        { "text": "For a Sentry you host yourself, also set `SENTRY_HOST` to your Sentry's host name in the server's environment." }
+      ],
+      "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-20" }
     },
     {
       "assistant": "cursor",
@@ -76,7 +89,7 @@
         { "text": "Add this to your MCP settings. Put your own organization and project names in place of `{organizationSlug}` and `{projectSlug}`. The Sentry page lists this under the heading \"Grok Build (formerly Cursor)\".", "code": "{\n  \"mcpServers\": {\n    \"sentry\": {\n      \"url\": \"https://mcp.sentry.dev/mcp/{organizationSlug}/{projectSlug}\"\n    }\n  }\n}", "lang": "json" },
         { "text": "The first connection starts a sign-in flow to connect your Sentry account." }
       ],
-      "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-13" }
+      "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-20" }
     },
     {
       "assistant": "vscode",
@@ -87,21 +100,40 @@
         { "text": "Choose HTTP and enter this address, with your own organization and project names.", "code": "https://mcp.sentry.dev/mcp/{organizationSlug}/{projectSlug}", "lang": "text" },
         { "text": "The first connection starts a sign-in flow to connect your Sentry account." }
       ],
-      "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-13" }
+      "source": { "url": "https://mcp.sentry.dev/", "read": "2026-12-20" }
     }
   ],
   "fixes": [
     {
       "problem": "A tool returns a Rate Limited message.",
       "fix": "Tool calls fall under the Sentry API's rate limits. The message says when to try again. This happens most often when many Sentry tool calls run at the same time, so run them one at a time.",
-      "source": { "url": "https://github.com/getsentry/sentry-mcp", "read": "2026-12-13" }
+      "source": {
+        "url": "https://github.com/getsentry/toolkit",
+        "read": "2026-12-20"
+      }
+    },
+    {
+      "problem": "On the local server, the search tools (`search_errors`, `search_issues`, `search_logs`, `search_traces`) are missing.",
+      "fix": "These tools use an AI model to turn your question into a Sentry search. On the local server you must give it a key for OpenAI, Azure OpenAI, Anthropic or OpenRouter, for example in `ANTHROPIC_API_KEY`. If you set keys for more than one, also set `EMBEDDED_AGENT_PROVIDER`. The other tools work without a key.",
+      "source": {
+        "url": "https://github.com/getsentry/toolkit",
+        "read": "2026-12-20"
+      }
+    },
+    {
+      "problem": "You run the older `npx @sentry/mcp-server` and see a warning about the access token.",
+      "fix": "`--access-token` and `SENTRY_ACCESS_TOKEN` still work but are deprecated. Use `SENTRY_AUTH_TOKEN` instead, or sign in once with `npx @sentry/mcp-server@latest auth login`. Sentry now recommends the CLI command `sentry mcp` over this package.",
+      "source": {
+        "url": "https://github.com/getsentry/toolkit",
+        "read": "2026-12-20"
+      }
     }
   ],
   "limits": {
     "items": [
       "Tool calls are subject to the Sentry API's rate limits. The server retries rate-limited requests after a short wait."
     ],
-    "source": { "url": "https://github.com/getsentry/sentry-mcp", "read": "2026-12-13" }
+    "source": { "url": "https://github.com/getsentry/toolkit", "read": "2026-12-20" }
   },
-  "notes": "Read 2026-12-13: https://mcp.sentry.dev/ (static HTML of the page, plus /llms.txt with the same body), README of github.com/getsentry/sentry-mcp, cli.sentry.dev/commands/mcp/. docs.sentry.io/product/sentry-mcp/ and docs.sentry.io/ai/mcp/ both redirect (308) to mcp.sentry.dev, so that is the source. NEEDS EDITOR CHECK: the Sentry page and README title the Cursor section 'Grok Build (formerly Cursor)' and say 'Install in Grok Build'; I wrote it as the cursor block and said so in the step. No tool list block: I could not find a public page listing tool names with descriptions (the README only names the AI-powered search tools search_errors, search_traces, search_logs, search_issues and the skills inspect, triage, seer, project-management); the five 'can' items are the capability list from the first paragraph of mcp.sentry.dev, word for word, so they are thin. No Claude (web/desktop) or ChatGPT steps on the page ('Any MCP-compatible client can connect using the HTTP transport' is all it says). README also has a Claude Code plugin (claude plugin marketplace add getsentry/sentry-mcp; claude plugin install sentry-mcp@sentry-mcp), a 'Sentry-Bearer' header option for a direct Sentry token, and token scopes for the local server (org:read, project:read, project:write, team:read, team:write, event:write); not written into the page data. Local connector package given as npm 'sentry' because the page says the CLI installs with `npm install -g sentry`; the legacy package is @sentry/mcp-server. No plan/price statement found."
+  "notes": "Re-read 2026-12-20: mcp.sentry.dev and the README. The repository was renamed from getsentry/sentry-mcp to getsentry/toolkit (the old address redirects). Added steps for the local server (the file listed it without steps) and two README fixes. Read 2026-12-13: https://mcp.sentry.dev/ (static HTML of the page, plus /llms.txt with the same body), README of github.com/getsentry/sentry-mcp, cli.sentry.dev/commands/mcp/. docs.sentry.io/product/sentry-mcp/ and docs.sentry.io/ai/mcp/ both redirect (308) to mcp.sentry.dev, so that is the source. NEEDS EDITOR CHECK: the Sentry page and README title the Cursor section 'Grok Build (formerly Cursor)' and say 'Install in Grok Build'; I wrote it as the cursor block and said so in the step. No tool list block: I could not find a public page listing tool names with descriptions (the README only names the AI-powered search tools search_errors, search_traces, search_logs, search_issues and the skills inspect, triage, seer, project-management); the five 'can' items are the capability list from the first paragraph of mcp.sentry.dev, word for word, so they are thin. No Claude (web/desktop) or ChatGPT steps on the page ('Any MCP-compatible client can connect using the HTTP transport' is all it says). README also has a Claude Code plugin (claude plugin marketplace add getsentry/sentry-mcp; claude plugin install sentry-mcp@sentry-mcp), a 'Sentry-Bearer' header option for a direct Sentry token, and token scopes for the local server (org:read, project:read, project:write, team:read, team:write, event:write); not written into the page data. Local connector package given as npm 'sentry' because the page says the CLI installs with `npm install -g sentry`; the legacy package is @sentry/mcp-server. No plan/price statement found."
 }

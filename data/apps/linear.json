@@ -14,15 +14,14 @@
       "type": "hosted",
       "url": "https://mcp.linear.app/mcp",
       "altUrls": [
-        { "url": "https://mcp.linear.app/mcp/readonly", "note": "Read-only address. It only ever exposes read tools." },
-        { "url": "https://mcp.linear.app/sse", "note": "Deprecated SSE address, a fallback for assistants that do not support Streamable HTTP." }
+        { "url": "https://mcp.linear.app/mcp/readonly", "note": "Read-only address. It only ever exposes read tools." }
       ],
       "transport": "http",
       "auth": "oauth",
       "authNote": "The setup flow uses OAuth 2.1: you sign in to Linear in the browser. You can also send an OAuth token or a Linear API key in an `Authorization: Bearer` header.",
       "docs": "https://linear.app/docs/mcp",
       "stage": "unknown",
-      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
     }
   ],
   "can": {
@@ -34,7 +33,7 @@
       "Add comments to issues from your standup notes",
       "Summarize what a team finished in a cycle"
     ],
-    "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+    "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
   },
   "access": {
     "items": [
@@ -43,9 +42,9 @@
       "When you sign in you can give access to all the teams you can access or only some of them. This applies to team data only. Workspace data is still available.",
       "Each session signs in to one Linear workspace. Each workspace needs its own separate sign-in.",
       "A Linear API key with only the Read permission is another way to give read-only access.",
-      "Companies that use Okta can turn on enterprise-managed sign-in for MCP in their Linear settings."
+      "Admins can let members connect without a separate sign-in. ChatGPT Business and Enterprise and Claude Team and Enterprise (beta) both support this, either through those accounts or through Okta. Email addresses must match, and members keep the Linear permissions they already have."
     ],
-    "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+    "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
   },
   "steps": [
     {
@@ -56,7 +55,7 @@
         { "text": "On Team and Enterprise plans (Claude.ai): go to the connectors page at `https://claude.ai/customize/connectors` and connect Linear." },
         { "text": "On Free and Pro plans (Claude desktop): open Claude settings, then Connectors, and add the Linear connector." }
       ],
-      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
     },
     {
       "assistant": "claude-code",
@@ -66,7 +65,21 @@
         { "text": "Run this command.", "code": "claude mcp add --transport http linear-server https://mcp.linear.app/mcp", "lang": "bash" },
         { "text": "Open a Claude Code session and run `/mcp` to go through the sign-in flow." }
       ],
-      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
+    },
+    {
+      "assistant": "chatgpt",
+      "connector": "linear-remote",
+      "label": "vendor-docs",
+      "needs": "A ChatGPT Business or Enterprise workspace, and admin access in both ChatGPT and Linear. This connects the whole team. Linear's page has no steps for a personal ChatGPT account.",
+      "steps": [
+        { "text": "In ChatGPT, go to Workspace settings, then Plugins. Select Set up, then Set up next to Linear." },
+        { "text": "Under Managed authorization, select Set up. Choose OpenAI, then Continue, and copy the Issuer URL. (If members sign in to ChatGPT with Okta, choose Okta instead and follow the Okta part of Linear's page.)" },
+        { "text": "In Linear, go to Settings > Workspace > Security and enable Claude or ChatGPT authentication for MCP. Paste the address into Issuer URL and select Save." },
+        { "text": "Copy the Tenant ID from Linear and paste it into Tenant ID in ChatGPT. ChatGPT calls this field optional, but Linear needs it." },
+        { "text": "Select Run test. When it passes, choose who gets it and whether the plugin is installed for them, then select Enable or Enable and install." }
+      ],
+      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
     },
     {
       "assistant": "cursor",
@@ -75,7 +88,7 @@
       "steps": [
         { "text": "Search for Linear on Cursor's MCP tools page and install it from there. The Linear page also has a one-click install link for Cursor." }
       ],
-      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
     },
     {
       "assistant": "vscode",
@@ -88,35 +101,35 @@
         { "text": "Enter the name Linear and hit enter." },
         { "text": "Activate the server: use `MCP: List Servers`, select Linear, then select Start Server." }
       ],
-      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
     }
   ],
   "fixes": [
     {
       "problem": "You see an internal server error when trying to connect.",
       "fix": "Enter `rm -rf ~/.mcp-auth` in the Terminal to clear saved sign-in info, then try to connect again. You may also need a newer version of node.",
-      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
     },
     {
       "problem": "The connection dropped or is not responding.",
       "fix": "Disconnect and reconnect the server from your assistant's MCP settings. Linear says this does not affect your Linear data or sign-in session.",
-      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
     },
     {
-      "problem": "You use WSL on Windows and see an error.",
-      "fix": "If Streamable HTTP at `https://mcp.linear.app/mcp` does not work in WSL, use the SSE fallback address `https://mcp.linear.app/sse` with `mcp-remote` and `--transport sse-only`.",
-      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+      "problem": "Your setup uses `https://mcp.linear.app/sse` and no longer connects, or you see an error in WSL on Windows.",
+      "fix": "Linear has switched the old `/sse` address off. Change it to `https://mcp.linear.app/mcp` and remove any `sse-only` option. Older guides told WSL users to do the opposite. Your assistant must support Streamable HTTP.",
+      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
     },
     {
       "problem": "The server returns HTTP 401 with `invalid_token`.",
       "fix": "The token is no longer valid. If your assistant can't refresh its credentials, reconnect it to Linear. Standard connections start with a 25-day refresh window that can renew.",
-      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
     },
     {
       "problem": "You want to use more than one Linear workspace.",
       "fix": "Each workspace needs its own sign-in. With `mcp-remote`, point each workspace at a different folder with `MCP_REMOTE_CONFIG_DIR` and sign in to each one separately.",
-      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-13" }
+      "source": { "url": "https://linear.app/docs/mcp", "read": "2026-12-20" }
     }
   ],
-  "notes": "Read 2026-12-13: https://linear.app/docs/mcp (full page). Not read: the dedicated pages linear.app/integrations/claude, /integrations/cursor-mcp, /integrations/vs-code-mcp and linear.app/docs/connect-mcp-servers ('MCP connectors'). The docs page has no tool-name list, only 'tools available for finding, creating, and updating objects in Linear like issues, projects, and comments'; the first three 'can' items come from that sentence and the last three from the page's example use cases (roadmap planning, standup note automation, team cycle summarization). No tools block for that reason. Example prompts on the page are long multi-paragraph prompts, so no prompts block. The Claude steps name a 'Linear connector' inside Claude's own connector list; written under the official Linear connector, not as builtin, because no Anthropic help page was read. Cursor: the page gives only a deep link (cursor://...install?name=Linear...) and 'searching for Linear from Cursor's MCP tools page'; deep link not copied. VS Code: the page shows a JSON block with mcp-remote above the numbered steps; only the numbered steps are written. The page also has a 'Claude auto-connect (beta)' admin setup for Claude Team/Enterprise with Linear Business/Enterprise; not written up. No ChatGPT steps on the page (Codex only). No rate limits or plan requirement stated for the server itself."
+  "notes": "Re-read 2026-12-20: https://linear.app/docs/mcp (full page). Changed since 13 Dec: the /sse endpoint is 'no longer available' (our WSL fix pointed at it; rewritten, altUrl removed) and the page now has a ChatGPT section (managed authorization for Business/Enterprise admins). The older remarks below about SSE and 'No ChatGPT steps' are out of date. Read 2026-12-13: https://linear.app/docs/mcp (full page). Not read: the dedicated pages linear.app/integrations/claude, /integrations/cursor-mcp, /integrations/vs-code-mcp and linear.app/docs/connect-mcp-servers ('MCP connectors'). The docs page has no tool-name list, only 'tools available for finding, creating, and updating objects in Linear like issues, projects, and comments'; the first three 'can' items come from that sentence and the last three from the page's example use cases (roadmap planning, standup note automation, team cycle summarization). No tools block for that reason. Example prompts on the page are long multi-paragraph prompts, so no prompts block. The Claude steps name a 'Linear connector' inside Claude's own connector list; written under the official Linear connector, not as builtin, because no Anthropic help page was read. Cursor: the page gives only a deep link (cursor://...install?name=Linear...) and 'searching for Linear from Cursor's MCP tools page'; deep link not copied. VS Code: the page shows a JSON block with mcp-remote above the numbered steps; only the numbered steps are written. The page also has a 'Claude auto-connect (beta)' admin setup for Claude Team/Enterprise with Linear Business/Enterprise; not written up. No ChatGPT steps on the page (Codex only). No rate limits or plan requirement stated for the server itself."
 }

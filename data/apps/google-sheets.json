@@ -84,11 +84,11 @@
     "items": [
       "Google's Sheets MCP server uses Google OAuth 2.0 sign-in. The assistant acts within what your Google account is allowed to do.",
       "It asks for four scopes: `drive.readonly`, `drive.file`, `spreadsheets.readonly` and `spreadsheets`.",
-      "The server asks for your approval before sensitive actions. Google lists as known issues that you cannot view or withdraw saved approvals, and that approvals end after 90 days.",
+      "The server asks for your approval before sensitive actions. Approvals you save end after 90 days. You can see past approvals and remove saved ones in Google Workspace Studio settings, unless your admin has switched Workspace Studio off.",
       "Workspace admins can control OAuth app access, user review rules, data loss prevention and audit logs. Admin rules win over a user's approvals.",
       "You must create an OAuth client in a Google Cloud project with the setting `Use this client for an AI-powered agent` selected."
     ],
-    "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-13" }
+    "source": { "url": "https://developers.google.com/workspace/guides/configure-mcp-servers", "read": "2026-12-20" }
   },
   "steps": [
     {
@@ -176,5 +176,5 @@
     ],
     "source": { "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "read": "2026-12-13" }
   },
-  "notes": "Pages read 2026-12-13: developers.google.com/workspace/guides/configure-mcp-servers, developers.google.com/workspace/guides/mcp-server-tools, support.claude.com article 10166901, help.openai.com articles 10929079 and 10408842. GAPS: (1) Built-in connectors are made by Anthropic and OpenAI, not Google, so kind is community per rule 6. (2) Anthropic's page describes the Docs, Sheets and Slides connectors together; it does not list Sheets-only actions beyond live editing and creating files. The exact toggle label ('Sheets' or 'Google Sheets') was not quoted on the page summary I read; re-check in the app. (3) OpenAI's page does not list single Sheets actions; it gives 'comparing spreadsheets' as an example and says Sheets go through the Google Drive app. (4) Google's page gives client steps for Antigravity and Claude only. (5) No community connector listed because official ones exist. (6) Nobody on our team ran these steps."
+  "notes": "2026-12-20: only the access block was re-read (saved approvals can now be viewed and removed in Workspace Studio settings). Everything else is from 13 Dec. Pages read 2026-12-13: developers.google.com/workspace/guides/configure-mcp-servers, developers.google.com/workspace/guides/mcp-server-tools, support.claude.com article 10166901, help.openai.com articles 10929079 and 10408842. GAPS: (1) Built-in connectors are made by Anthropic and OpenAI, not Google, so kind is community per rule 6. (2) Anthropic's page describes the Docs, Sheets and Slides connectors together; it does not list Sheets-only actions beyond live editing and creating files. The exact toggle label ('Sheets' or 'Google Sheets') was not quoted on the page summary I read; re-check in the app. (3) OpenAI's page does not list single Sheets actions; it gives 'comparing spreadsheets' as an example and says Sheets go through the Google Drive app. (4) Google's page gives client steps for Antigravity and Claude only. (5) No community connector listed because official ones exist. (6) Nobody on our team ran these steps."
 }

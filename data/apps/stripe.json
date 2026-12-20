@@ -2,7 +2,9 @@
   "slug": "stripe",
   "name": "Stripe",
   "status": "ok",
-  "jobs": ["online-stores"],
+  "jobs": [
+    "online-stores"
+  ],
   "about": "Stripe is a service for taking payments online and running billing and subscriptions.",
   "summary": "Once connected, your assistant can look up customers, payments, invoices and subscriptions in your Stripe account, create things like payment links and invoices, and search Stripe's documentation.",
   "connectors": [
@@ -19,7 +21,10 @@
       "docs": "https://docs.stripe.com/mcp",
       "stage": "unknown",
       "stageNote": "The page does not label the server itself. It marks some tools as public preview (analytics, Treasury) or private preview (Stripe Directory).",
-      "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+      "source": {
+        "url": "https://docs.stripe.com/mcp",
+        "read": "2026-12-20"
+      }
     }
   ],
   "can": {
@@ -30,29 +35,81 @@
       "Create payment links, Checkout Sessions and invoices",
       "Create, update and cancel subscriptions",
       "Create a refund, after you approve it in the Stripe Dashboard",
-      "Find metrics and run financial reports (public preview)",
+      "Find metrics, build SQL queries from a plain question and run financial reports (public preview)",
       "Search Stripe's documentation and support articles"
     ],
-    "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+    "source": {
+      "url": "https://docs.stripe.com/mcp",
+      "read": "2026-12-20"
+    }
   },
   "tools": {
     "items": [
-      { "name": "stripe_api_search", "does": "Searches for Stripe API methods by keyword." },
-      { "name": "stripe_api_details", "does": "Gets the parameter details for one Stripe API method." },
-      { "name": "stripe_api_read", "does": "Reads data with any supported Stripe API GET method." },
-      { "name": "stripe_api_write", "does": "Writes data with any supported Stripe API POST, PATCH, PUT or DELETE method." },
-      { "name": "get_stripe_account_info", "does": "Retrieves the account." },
-      { "name": "stripe_analytics", "does": "Finds metrics, reporting tables and reports, and runs financial reports. Public preview." },
-      { "name": "get_balance_summary", "does": "Shows a balance summary across the Stripe balance and Treasury accounts. Public preview." },
-      { "name": "send_money", "does": "Sends money from a Treasury account to a recipient. Needs human confirmation. Public preview." },
-      { "name": "transfer_money", "does": "Transfers money between supported Stripe balances. Needs human confirmation. Public preview." },
-      { "name": "convert_currency", "does": "Converts funds between currencies within a Treasury account. Needs human confirmation. Public preview." },
-      { "name": "atlas_company_formation", "does": "Prepares or resumes an Atlas application for a Delaware C corporation or LLC." },
-      { "name": "search_stripe_documentation", "does": "Searches the Stripe documentation for a question." },
-      { "name": "stripe_implementation_planner", "does": "Guides you through Stripe products to plan an integration." },
-      { "name": "send_stripe_feedback", "does": "Sends feedback about Stripe's products." }
+      {
+        "name": "stripe_api_search",
+        "does": "Searches for Stripe API methods by keyword."
+      },
+      {
+        "name": "stripe_api_details",
+        "does": "Gets the parameter details for one Stripe API method."
+      },
+      {
+        "name": "stripe_api_read",
+        "does": "Reads data with any supported Stripe API GET method."
+      },
+      {
+        "name": "stripe_api_write",
+        "does": "Writes data with any supported Stripe API POST, PATCH, PUT or DELETE method."
+      },
+      {
+        "name": "get_stripe_account_info",
+        "does": "Retrieves the account."
+      },
+      {
+        "name": "stripe_analytics",
+        "does": "Finds metrics, reporting tables and reports, and runs financial reports. Public preview."
+      },
+      {
+        "name": "get_balance_summary",
+        "does": "Shows a balance summary across the Stripe balance and Treasury accounts. Public preview."
+      },
+      {
+        "name": "send_money",
+        "does": "Sends money from a Treasury account to a recipient. Needs human confirmation. Public preview."
+      },
+      {
+        "name": "setup_recipient",
+        "does": "Sets up a recipient so you can send money from a Treasury account. Public preview."
+      },
+      {
+        "name": "transfer_money",
+        "does": "Transfers money between supported Stripe balances. Needs human confirmation. Public preview."
+      },
+      {
+        "name": "convert_currency",
+        "does": "Converts funds between currencies within a Treasury account. Needs human confirmation. Public preview."
+      },
+      {
+        "name": "atlas_company_formation",
+        "does": "Prepares or resumes an Atlas application for a Delaware C corporation or LLC."
+      },
+      {
+        "name": "search_stripe_documentation",
+        "does": "Searches the Stripe documentation for a question."
+      },
+      {
+        "name": "stripe_implementation_planner",
+        "does": "Guides you through Stripe products to plan an integration."
+      },
+      {
+        "name": "send_stripe_feedback",
+        "does": "Sends feedback about Stripe's products."
+      }
     ],
-    "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+    "source": {
+      "url": "https://docs.stripe.com/mcp",
+      "read": "2026-12-20"
+    }
   },
   "access": {
     "items": [
@@ -65,7 +122,10 @@
       "You can end a connection in your user settings: find the client under OAuth sessions, click the overflow menu and select Revoke access.",
       "Stripe's page tells you to turn on your assistant's tool-approval setting so you can review tool calls before they run."
     ],
-    "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+    "source": {
+      "url": "https://docs.stripe.com/mcp",
+      "read": "2026-12-20"
+    }
   },
   "steps": [
     {
@@ -74,79 +134,155 @@
       "label": "vendor-docs",
       "needs": "On Team and Enterprise accounts, an owner must add the connector to the workspace before members can connect their Stripe accounts.",
       "steps": [
-        { "text": "Open the official Stripe connector in Claude. It works on the web and in Claude Desktop.", "code": "https://claude.ai/directory/de127013-63f1-43d0-8dd2-b6cb5b4e5d1b", "lang": "text" },
-        { "text": "Select Connect to Claude and add the connector to your account or workspace." },
-        { "text": "Sign in to your Stripe account and grant permissions to Claude in the OAuth window when asked." },
-        { "text": "In a conversation, select the plus icon, select Connectors, and enable Stripe." }
+        {
+          "text": "Open the official Stripe connector in Claude. It works on the web and in Claude Desktop.",
+          "code": "https://claude.ai/directory/de127013-63f1-43d0-8dd2-b6cb5b4e5d1b",
+          "lang": "text"
+        },
+        {
+          "text": "Select Connect to Claude and add the connector to your account or workspace."
+        },
+        {
+          "text": "Sign in to your Stripe account and grant permissions to Claude in the OAuth window when asked."
+        },
+        {
+          "text": "In a conversation, select the plus icon, select Connectors, and enable Stripe."
+        }
       ],
-      "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+      "source": {
+        "url": "https://docs.stripe.com/mcp",
+        "read": "2026-12-20"
+      }
     },
     {
       "assistant": "claude-code",
       "connector": "stripe-mcp",
       "label": "vendor-docs",
       "steps": [
-        { "text": "Run this command to add the Stripe MCP server.", "code": "claude mcp add --transport http stripe https://mcp.stripe.com/", "lang": "bash" },
-        { "text": "Start Claude Code and run the `/mcp` command to sign in to Stripe with OAuth." }
+        {
+          "text": "Run this command to add the Stripe MCP server.",
+          "code": "claude mcp add --transport http stripe https://mcp.stripe.com/",
+          "lang": "bash"
+        },
+        {
+          "text": "Start Claude Code and run the `/mcp` command to sign in to Stripe with OAuth."
+        },
+        {
+          "text": "Or use the way Stripe now recommends, its plugin. Install the Stripe CLI (the install command is on Stripe's page), then run this. It adds the MCP server and Stripe's skills, and keeps them up to date.",
+          "code": "stripe agent setup",
+          "lang": "bash"
+        }
       ],
-      "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+      "source": {
+        "url": "https://docs.stripe.com/mcp",
+        "read": "2026-12-20"
+      }
     },
     {
       "assistant": "chatgpt",
       "connector": "stripe-mcp",
       "label": "vendor-docs",
       "steps": [
-        { "text": "Open the official Stripe plugin in ChatGPT and install it.", "code": "https://chatgpt.com/plugins/plugin_connector_690ab09fa43c8191bca40280e4563238", "lang": "text" },
-        { "text": "Connect your Stripe account and grant permissions to ChatGPT in the OAuth window when asked." }
+        {
+          "text": "Open the official Stripe plugin in ChatGPT and install it.",
+          "code": "https://chatgpt.com/plugins/plugin_connector_690ab09fa43c8191bca40280e4563238",
+          "lang": "text"
+        },
+        {
+          "text": "Connect your Stripe account and grant permissions to ChatGPT in the OAuth window when asked."
+        }
       ],
-      "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+      "source": {
+        "url": "https://docs.stripe.com/mcp",
+        "read": "2026-12-20"
+      }
     },
     {
       "assistant": "cursor",
       "connector": "stripe-mcp",
       "label": "vendor-docs",
       "steps": [
-        { "text": "On Stripe's page, select Install in Cursor. This opens Cursor and adds the Stripe MCP server." },
-        { "text": "To set it up by hand instead, add this to `~/.cursor/mcp.json`.", "code": "{\n \"mcpServers\": {\n   \"stripe\": {\n     \"url\": \"https://mcp.stripe.com\"\n   }\n }\n}", "lang": "json" }
+        {
+          "text": "On Stripe's page, select Install in Cursor. This opens Cursor and adds the Stripe MCP server."
+        },
+        {
+          "text": "To set it up by hand instead, add this to `~/.cursor/mcp.json`.",
+          "code": "{\n \"mcpServers\": {\n   \"stripe\": {\n     \"url\": \"https://mcp.stripe.com\"\n   }\n }\n}",
+          "lang": "json"
+        },
+        {
+          "text": "Or use the way Stripe now recommends, its plugin. Install the Stripe CLI (the install command is on Stripe's page), then run this. It adds the MCP server and Stripe's skills, and keeps them up to date.",
+          "code": "stripe agent setup",
+          "lang": "bash"
+        }
       ],
-      "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+      "source": {
+        "url": "https://docs.stripe.com/mcp",
+        "read": "2026-12-20"
+      }
     },
     {
       "assistant": "vscode",
       "connector": "stripe-mcp",
       "label": "vendor-docs",
       "steps": [
-        { "text": "On Stripe's page, select Install in VS Code. This opens VS Code and adds the Stripe MCP server." },
-        { "text": "To set it up by hand instead, add this to `.vscode/mcp.json` in your workspace.", "code": "{\n \"servers\": {\n   \"stripe\": {\n     \"type\": \"http\",\n     \"url\": \"https://mcp.stripe.com\"\n   }\n }\n}", "lang": "json" }
+        {
+          "text": "On Stripe's page, select Install in VS Code. This opens VS Code and adds the Stripe MCP server."
+        },
+        {
+          "text": "To set it up by hand instead, add this to `.vscode/mcp.json` in your workspace.",
+          "code": "{\n \"servers\": {\n   \"stripe\": {\n     \"type\": \"http\",\n     \"url\": \"https://mcp.stripe.com\"\n   }\n }\n}",
+          "lang": "json"
+        }
       ],
-      "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+      "source": {
+        "url": "https://docs.stripe.com/mcp",
+        "read": "2026-12-20"
+      }
     }
   ],
   "fixes": [
     {
       "problem": "The Stripe MCP server does not connect on a work computer or work network.",
       "fix": "Your IT administrator might block outside MCP servers. Ask your IT department to allow `mcp.stripe.com`.",
-      "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+      "source": {
+        "url": "https://docs.stripe.com/mcp",
+        "read": "2026-12-20"
+      }
     },
     {
       "problem": "The connection stops working about two weeks after you set it up.",
       "fix": "OAuth sessions end 14 days after you first authorized. Reconnect your assistant to Stripe and authorize it again.",
-      "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+      "source": {
+        "url": "https://docs.stripe.com/mcp",
+        "read": "2026-12-20"
+      }
     },
     {
       "problem": "Requests with an API key get a 401 response.",
       "fix": "From January 11, 2027 the server no longer accepts full-access secret keys or restricted keys that are not agent keys. Switch to an agent API key or reconnect with OAuth.",
-      "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+      "source": {
+        "url": "https://docs.stripe.com/mcp",
+        "read": "2026-12-20"
+      }
     },
     {
       "problem": "You approved an action in the Dashboard but nothing happened.",
       "fix": "After you click Approve, tell the assistant to retry the operation. An approval that is not given within 24 hours expires.",
-      "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+      "source": {
+        "url": "https://docs.stripe.com/mcp",
+        "read": "2026-12-20"
+      }
     }
   ],
   "prompts": {
-    "items": ["Help me prepare a Stripe Atlas application for a Delaware C corporation with two founders. Check for an existing application before creating one."],
-    "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+    "items": [
+      "Help me prepare a Stripe Atlas application for a Delaware C corporation with two founders. Check for an existing application before creating one."
+    ],
+    "source": {
+      "url": "https://docs.stripe.com/mcp",
+      "read": "2026-12-20"
+    }
   },
   "limits": {
     "items": [
@@ -155,7 +291,10 @@
       "The server does not support OAuth when acting for connected accounts. A Connect platform must use an agent API key for that.",
       "The read and write tools cover a set list of API methods shown on Stripe's page, not the whole Stripe API."
     ],
-    "source": { "url": "https://docs.stripe.com/mcp", "read": "2026-12-13" }
+    "source": {
+      "url": "https://docs.stripe.com/mcp",
+      "read": "2026-12-20"
+    }
   },
-  "notes": "Everything here comes from one page, https://docs.stripe.com/mcp, read 2026-12-13 with WebFetch (full text returned). The Claude step uses Stripe's own directory link; the ChatGPT step uses Stripe's own plugin link. Stripe labels the Claude block 'Claude Desktop' but says it covers Claude on the web too. Not included: Codex steps (not a version 1 assistant), the `stripe agent setup` plugin route (Stripe marks it as recommended; it needs the Stripe CLI and the page gives a macOS or Linux install script only in what I read), and the Claude Code `.mcp.json` variant with an agent API key. I did not verify a local npm package (@stripe/mcp): the docs page read today does not mention one, so none is listed. No stage label for the server itself on the page. No rate limits stated."
+  "notes": "Re-read 2026-12-20: docs.stripe.com/mcp (Markdown version) and docs.stripe.com/agents/plugin. All commands, addresses, tools and dates still match. Added the plugin route Stripe now puts first, setup_recipient, and SQL building in stripe_analytics. Everything here comes from one page, https://docs.stripe.com/mcp, read 2026-12-13 with WebFetch (full text returned). The Claude step uses Stripe's own directory link; the ChatGPT step uses Stripe's own plugin link. Stripe labels the Claude block 'Claude Desktop' but says it covers Claude on the web too. Not included: Codex steps (not a version 1 assistant), the `stripe agent setup` plugin route (Stripe marks it as recommended; it needs the Stripe CLI and the page gives a macOS or Linux install script only in what I read), and the Claude Code `.mcp.json` variant with an agent API key. I did not verify a local npm package (@stripe/mcp): the docs page read today does not mention one, so none is listed. No stage label for the server itself on the page. No rate limits stated."
 }

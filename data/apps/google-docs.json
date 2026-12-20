@@ -99,13 +99,13 @@
     "items": [
       "Google's Docs MCP server uses Google OAuth 2.0 sign-in. The assistant acts within what your Google account is allowed to do.",
       "It asks for four scopes: `drive.readonly`, `drive.file`, `documents.readonly` and `documents`.",
-      "The server asks for your approval before sensitive actions. Google lists as known issues that you cannot view or withdraw saved approvals, and that approvals end after 90 days.",
+      "The server asks for your approval before sensitive actions. Approvals you save end after 90 days. You can see past approvals and remove saved ones in Google Workspace Studio settings, unless your admin has switched Workspace Studio off.",
       "Workspace admins can control OAuth app access, user review rules, data loss prevention and audit logs. Admin rules win over a user's approvals.",
       "You must create an OAuth client in a Google Cloud project with the setting `Use this client for an AI-powered agent` selected."
     ],
     "source": {
       "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
-      "read": "2026-12-13"
+      "read": "2026-12-20"
     }
   },
   "steps": [
@@ -261,5 +261,5 @@
       "read": "2026-12-13"
     }
   },
-  "notes": "Pages read 2026-12-13: developers.google.com/workspace/guides/configure-mcp-servers, developers.google.com/workspace/guides/mcp-server-tools, support.claude.com article 10166901, help.openai.com articles 10929079 and 10408842. GAPS: (1) Google's Docs MCP server has only 2 tools (read_doc, update_doc), so the 'can' list is taken from Anthropic's help page and describes Claude's built-in Docs connector, while the 'tools' block is Google's server. The editor should check this split reads clearly on the page. (2) no item. (3) Built-in connectors are made by Anthropic and OpenAI, not Google, so kind is community per rule 6. (4) The exact toggle label ('Docs' or 'Google Docs') was not quoted in what I read; re-check in the app. (5) OpenAI's page does not list single Docs actions; it gives 'updating a document with action items' as an example. (6) Google's page gives client steps for Antigravity and Claude only. (7) Nobody on our team ran these steps."
+  "notes": "2026-12-20: only the access block was re-read (saved approvals can now be viewed and removed in Workspace Studio settings). Everything else is from 13 Dec. Pages read 2026-12-13: developers.google.com/workspace/guides/configure-mcp-servers, developers.google.com/workspace/guides/mcp-server-tools, support.claude.com article 10166901, help.openai.com articles 10929079 and 10408842. GAPS: (1) Google's Docs MCP server has only 2 tools (read_doc, update_doc), so the 'can' list is taken from Anthropic's help page and describes Claude's built-in Docs connector, while the 'tools' block is Google's server. The editor should check this split reads clearly on the page. (2) no item. (3) Built-in connectors are made by Anthropic and OpenAI, not Google, so kind is community per rule 6. (4) The exact toggle label ('Docs' or 'Google Docs') was not quoted in what I read; re-check in the app. (5) OpenAI's page does not list single Docs actions; it gives 'updating a document with action items' as an example. (6) Google's page gives client steps for Antigravity and Claude only. (7) Nobody on our team ran these steps."
 }

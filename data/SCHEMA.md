@@ -140,7 +140,7 @@ Field notes:
 - `can.items`: 4 to 10 plain things the assistant can do once connected, from the docs' tool list. No developer words where a plain one exists.
 - `tools`: optional. The connector's real tool names with one line each. At most 15; pick the main ones.
 - `access.items`: what it asks for and what it can reach: sign-in method, scopes or permissions, read-only or read-write, admin approval, where data goes. Facts only.
-- `fixes`: 0 to 5, only ones the vendor's docs (or the maker's README or issue tracker FAQ) really list. No invented fixes.
+- `fixes`: 0 to 8, most common first, only ones the vendor's docs (or the maker's README or issue tracker FAQ) really list. No invented fixes.
 - `prompts`: optional, example prompts that the vendor's docs give. Not invented ones.
 - `limits`: optional, rate limits or plan limits that the docs state.
 

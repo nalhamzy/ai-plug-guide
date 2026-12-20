@@ -23,7 +23,7 @@
       "cost": "Available for all users on Claude and Claude Desktop. On Team and Enterprise plans an Owner or Primary Owner may need to enable it first.",
       "source": {
         "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     },
     {
@@ -39,7 +39,7 @@
       "stage": "unknown",
       "source": {
         "url": "https://help.openai.com/en/articles/10408842-google-app-data-controls-faq",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     },
     {
@@ -62,7 +62,7 @@
       "stage": "ga",
       "source": {
         "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     }
   ],
@@ -79,7 +79,7 @@
     ],
     "source": {
       "url": "https://developers.google.com/workspace/guides/mcp-server-tools",
-      "read": "2026-12-13"
+      "read": "2026-12-20"
     }
   },
   "tools": {
@@ -147,20 +147,20 @@
     ],
     "source": {
       "url": "https://developers.google.com/workspace/guides/mcp-server-tools",
-      "read": "2026-12-13"
+      "read": "2026-12-20"
     }
   },
   "access": {
     "items": [
       "Google's Gmail MCP server uses Google OAuth 2.0 sign-in. The assistant acts within what your Google account is allowed to do.",
       "It asks for these Gmail scopes: `gmail.readonly`, `gmail.compose` and `gmail.modify`. The `gmail.settings.basic` scope is needed only for the `create_filter` tool.",
-      "The server asks for your approval before sensitive actions. Google lists as known issues that you cannot view or withdraw saved approvals, and that approvals end after 90 days.",
+      "The server asks for your approval before sensitive actions. Approvals you save end after 90 days. You can see past approvals and remove saved ones in Google Workspace Studio settings, unless your admin has switched Workspace Studio off.",
       "Workspace admins can control OAuth app access, user review rules, data loss prevention and audit logs. Admin rules win over a user's approvals.",
       "You must create an OAuth client in a Google Cloud project with the setting `Use this client for an AI-powered agent` selected."
     ],
     "source": {
       "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
-      "read": "2026-12-13"
+      "read": "2026-12-20"
     }
   },
   "steps": [
@@ -185,7 +185,7 @@
       ],
       "source": {
         "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     },
     {
@@ -234,7 +234,7 @@
       ],
       "source": {
         "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     }
   ],
@@ -244,7 +244,7 @@
       "fix": "Check that your OAuth client has `Use this client for an AI-powered agent` selected. If you cannot change it, create a new client. Use a separate client if the old one also serves features that are not for an agent.",
       "source": {
         "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     },
     {
@@ -252,7 +252,7 @@
       "fix": "Listing tools works without sign-in, so this means the sign-in is not complete. Finish signing in, then check that the Gmail scopes are added, that the Gmail MCP service and the Gmail API are enabled, and that the client has the agent setting.",
       "source": {
         "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     },
     {
@@ -260,7 +260,15 @@
       "fix": "The server has no Dynamic Client Registration. Give the assistant a fixed client ID and client secret from your own OAuth client.",
       "source": {
         "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
+      }
+    },
+    {
+      "problem": "At work or school, Claude says \"Access blocked: your institution's admin needs to review Claude for Google Drive\", or it could not finish connecting.",
+      "fix": "Your Google Workspace admin has to approve Claude first. In the Google Admin console: Security > Access and data control > API controls > Manage third-party app access. Click Add app, select OAuth App Name, search for Claude and approve it (Claude's help page names the exact option). Wait about 15 minutes, then connect again.",
+      "source": {
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        "read": "2026-12-20"
       }
     },
     {
@@ -268,7 +276,7 @@
       "fix": "Go to Customize > Connectors, open your Google connector, click Disconnect and confirm. Sign in to Google again the next time you use it. If that fails, go to myaccount.google.com/connections, find the Claude connection and delete all connections, but keep the separate entry you use to sign in to Claude with Google.",
       "source": {
         "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     }
   ],
@@ -279,7 +287,7 @@
     ],
     "source": {
       "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
-      "read": "2026-12-13"
+      "read": "2026-12-20"
     }
   },
   "limits": {
@@ -291,8 +299,8 @@
     ],
     "source": {
       "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
-      "read": "2026-12-13"
+      "read": "2026-12-20"
     }
   },
-  "notes": "Pages read 2026-12-13: developers.google.com/workspace/guides/configure-mcp-servers, developers.google.com/workspace/guides/mcp-server-tools, developers.google.com/workspace/gmail/api/reference/mcp (tool names only), support.claude.com article 10166901, help.openai.com articles 10408842, 11487775, 10929079. GAPS: (1) The two built-in connectors are made by Anthropic and OpenAI, not Google, so kind is set to community per rule 6; the editor may want a display rule for type builtin. (2) ChatGPT Gmail app: OpenAI's help centre has no Gmail setup article today; the data controls FAQ confirms the app exists and its scope, and the general article 11487775 gives generic steps (Settings > Plugins). No ChatGPT steps block written (rule 4). Plan availability for the ChatGPT Gmail app is not stated on the pages read. (3) Google's page gives client steps for Antigravity and Claude only; for other apps it points to docs.cloud.google.com/mcp/configure-mcp-ai-application (generic Google guide with ChatGPT, Cursor, VS Code, Claude Code sections). Not used here because it does not mention Workspace servers. (4) Claude help page says an admin must set the Claude app to the full-access option in Google Admin (the word is on the banned list) when access is blocked; left out of fixes for that reason. (5) Google announced usage tiers for agent use of Gmail in a Workspace Updates blog post (Nov 2026); not read on a docs page, so not in limits."
+  "notes": "Re-read 2026-12-20: every source page of this file. Changed: Google no longer lists 'cannot view or withdraw saved approvals' as a known issue; saved permissions are managed in Workspace Studio settings. Added the Claude 'Access blocked' fix from the help page; the exact admin option name there is on the banned-word list, so the fix sends the reader to the page for it. Pages read 2026-12-13: developers.google.com/workspace/guides/configure-mcp-servers, developers.google.com/workspace/guides/mcp-server-tools, developers.google.com/workspace/gmail/api/reference/mcp (tool names only), support.claude.com article 10166901, help.openai.com articles 10408842, 11487775, 10929079. GAPS: (1) The two built-in connectors are made by Anthropic and OpenAI, not Google, so kind is set to community per rule 6; the editor may want a display rule for type builtin. (2) ChatGPT Gmail app: OpenAI's help centre has no Gmail setup article today; the data controls FAQ confirms the app exists and its scope, and the general article 11487775 gives generic steps (Settings > Plugins). No ChatGPT steps block written (rule 4). Plan availability for the ChatGPT Gmail app is not stated on the pages read. (3) Google's page gives client steps for Antigravity and Claude only; for other apps it points to docs.cloud.google.com/mcp/configure-mcp-ai-application (generic Google guide with ChatGPT, Cursor, VS Code, Claude Code sections). Not used here because it does not mention Workspace servers. (4) Claude help page says an admin must set the Claude app to the full-access option in Google Admin (the word is on the banned list) when access is blocked; left out of fixes for that reason. (5) Google announced usage tiers for agent use of Gmail in a Workspace Updates blog post (Nov 2026); not read on a docs page, so not in limits."
 }

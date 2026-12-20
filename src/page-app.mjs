@@ -42,7 +42,7 @@ const STAGE_WORDS = { ga: 'Generally available', beta: 'Beta', preview: 'Preview
 const REG = { npm: 'npm', pypi: 'PyPI', docker: 'Docker', other: 'Package' };
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 /** host plus the last part of the path, so two pages on one site can be told apart. */
-const pageName = (u) => { const x = new URL(u); const last = x.pathname.split('/').filter(Boolean).pop(); return last ? `${host(u)}: ${decodeURIComponent(last).replace(/\.(md|html?)$/, '')}` : host(u); };
+const pageName = (u) => { const x = new URL(u); const last = x.pathname.split('/').filter(Boolean).pop(); return last && /\/issues\/\d+$/.test(x.pathname) ? `${host(u)}: issue ${last}` : last ? `${host(u)}: ${decodeURIComponent(last).replace(/\.(md|html?)$/, '')}` : host(u); };
 const ext = (u, text) => `<a href="${esc(u)}" rel="nofollow noopener">${esc(text ?? host(u))}</a>`;
 
 function connectorCard(c, assistants) {

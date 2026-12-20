@@ -24,7 +24,7 @@
       "stageNote": "The docs name no release stage.",
       "source": {
         "url": "https://docs.slack.dev/ai/slack-mcp-server",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     },
     {
@@ -42,26 +42,26 @@
       "cost": "Available on Claude Team and Enterprise plans.",
       "source": {
         "url": "https://claude.com/docs/connectors/slack",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     }
   ],
   "can": {
     "items": [
       "Search messages and files, with filters for date, user and content type",
-      "Search for people in the workspace by name, email or user ID",
-      "Search public and private channels and list the channels you are in",
+      "Search for people and for public or private channels, and list the channels you are in",
+      "Look up Salesforce records and the Slack channels linked to them, if you have connected Salesforce to Slack",
       "Read the full message history of a channel or a thread",
       "Send a message to any type of conversation, or schedule one for later",
       "Draft a message for you to preview before it is sent",
       "Create a new channel, group DM or direct message conversation",
-      "Add an emoji reaction to a message",
+      "Add an emoji reaction to a message, or pin it to a channel",
       "Create, update and read canvases",
-      "List your to-dos, create one, and mark one complete"
+      "List your to-dos, create one, and mark it complete, move its date or snooze it"
     ],
     "source": {
       "url": "https://docs.slack.dev/ai/slack-mcp-server",
-      "read": "2026-12-13"
+      "read": "2026-12-20"
     }
   },
   "tools": {
@@ -77,7 +77,7 @@
     ],
     "source": {
       "url": "https://docs.slack.dev/ai/slack-mcp-server",
-      "read": "2026-12-13"
+      "read": "2026-12-20"
     }
   },
   "access": {
@@ -87,12 +87,13 @@
       "Only Marketplace apps and internal apps can use the Slack MCP server. Unlisted apps cannot.",
       "Each kind of tool needs its own scopes. Search needs `search:read.public`, `search:read.private`, `search:read.mpim` and `search:read.im`. Sending or scheduling a message needs `chat:write`.",
       "Reading a channel or thread needs `channels:history`, `groups:history`, `mpim:history` and `im:history`. Canvases need `canvases:read` and `canvases:write`. Uploading a file needs `files:write`.",
+      "If you have connected Salesforce to Slack, the assistant also gets tools for your Salesforce records. It sees only what you can see there and cannot edit the records. Disconnecting Salesforce from Slack removes these tools.",
       "MCP activity is recorded in Slack's audit logs.",
       "If the Slack app has allowed IP address ranges set, calls from other IP addresses are rejected."
     ],
     "source": {
       "url": "https://docs.slack.dev/ai/slack-mcp-server",
-      "read": "2026-12-13"
+      "read": "2026-12-20"
     }
   },
   "steps": [
@@ -120,7 +121,7 @@
       ],
       "source": {
         "url": "https://docs.slack.dev/ai/slack-skills-plugin",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     },
     {
@@ -139,7 +140,7 @@
       ],
       "source": {
         "url": "https://docs.slack.dev/ai/slack-skills-plugin",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     },
     {
@@ -166,17 +167,25 @@
       ],
       "source": {
         "url": "https://claude.com/docs/connectors/slack",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     }
   ],
   "fixes": [
     {
+      "problem": "You mention @Claude in Slack and it replies that the workspace isn't set up for Claude Tag.",
+      "fix": "The older Claude in Slack app, where each person linked their own Claude account, is retired. Now an admin sets up Claude Tag once for the whole team, on a Claude Team or Enterprise plan. The Slack connector on this page is a different thing: it lets Claude in claude.ai search your Slack.",
+      "source": {
+        "url": "https://claude.com/docs/connectors/slack",
+        "read": "2026-12-20"
+      }
+    },
+    {
       "problem": "You want to use the Slack MCP server in ChatGPT or another assistant without building a Slack app.",
       "fix": "Slack says to choose a partner app and follow that app's own setup instructions. Slack's list of MCP server partner apps is: ChatGPT, Claude, Credal AI, Cursor, Devin, Dropbox, Guru, Jasper, Notion, Open AI, Perplexity, Thoughtspot, Wordsmith and Workleap.",
       "source": {
         "url": "https://slack.com/help/articles/48855576908307-Guide-to-MCP-in-Slack",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     },
     {
@@ -184,7 +193,7 @@
       "fix": "Slack says the MCP server connection in the plugin only works with Claude Code and Cursor. In other coding agents the plugin installs the skills only, there is no OAuth sign-in, and the `slack-search` skill cannot work.",
       "source": {
         "url": "https://docs.slack.dev/ai/slack-skills-plugin",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     },
     {
@@ -192,7 +201,7 @@
       "fix": "Uninstall the first copy with `/plugin uninstall slack@claude-plugins-official`, then install from Slack's marketplace. Run `claude plugin list` to confirm that `slack@slack` is the only Slack plugin listed.",
       "source": {
         "url": "https://docs.slack.dev/ai/slack-skills-plugin",
-        "read": "2026-12-13"
+        "read": "2026-12-20"
       }
     }
   ],
@@ -202,21 +211,21 @@
     ],
     "source": {
       "url": "https://docs.slack.dev/ai/slack-skills-plugin",
-      "read": "2026-12-13"
+      "read": "2026-12-20"
     }
   },
   "limits": {
     "items": [
       "The same rate limits apply as for Slack's Web API. Limits are set per tool or kind of action.",
-      "Searching users, channels or emoji, creating a channel and creating a canvas: Tier 2, 20+ per minute.",
+      "Searching users, channels or emoji, creating a channel, creating a canvas and pinning a message: Tier 2, 20+ per minute.",
       "Reading a channel or thread, scheduling a message and adding or getting reactions: Tier 3, 50+ per minute.",
       "Reading files, reading a user profile, listing channel members and uploading a file: Tier 4, 100+ per minute.",
       "Searching messages and files, and sending a message, have special rate limits."
     ],
     "source": {
       "url": "https://docs.slack.dev/ai/slack-mcp-server",
-      "read": "2026-12-13"
+      "read": "2026-12-20"
     }
   },
-  "notes": "Pages read 2026-12-13: docs.slack.dev/ai/slack-mcp-server and docs.slack.dev/ai/slack-skills-plugin (as the .md version, exact text); slack.com/help/articles/48855576908307-Guide-to-MCP-in-Slack (through WebFetch, condensed rendering; it has the partner app list but no setup steps, no plan or role information); claude.com/docs/connectors/slack (Anthropic's page, through WebFetch, returned as markdown). Answer to the brief's question: Slack has an official hosted MCP server at https://mcp.slack.com/mcp. It is not open to any assistant: it needs a registered Slack app (Marketplace or internal), no DCR, no SSE. Slack's own docs give end-user steps only for Claude Code and Cursor (through the Slack plugin). For ChatGPT, Claude and other partner apps Slack says to follow the partner's own instructions. No chatgpt block: OpenAI's help page was not read. No vscode block. EDITOR CHECK 1: the Claude builtin connector is marked kind 'community' with maker Anthropic only because rule 6 says anything not made by the app's own company is community; Anthropic's page does not say whether it runs on Slack's MCP server (Slack lists Claude as a partner app). Change the label if the site has a better one for assistant-made connectors. EDITOR CHECK 2: the summary and can list describe Slack's MCP server; Anthropic's page for the Claude connector only describes search. EDITOR CHECK 3: type 'hosted' is used for the Slack server although a reader cannot paste the URL into most assistants. A web search snippet said an older Anthropic announcement offered the Slack connector to Pro and Max; the page read today says Team and Enterprise, and that is what the file says. Only two tool names appear in Slack's docs, so the tools block is short. No community connector was added: the well-known community Slack servers were not researched, since an official one exists."
+  "notes": "Re-read 2026-12-20: all four source pages. Every command, address, scope and the partner list still match. Added from Slack's docs: Salesforce record tools, pinning, to-do updates; from Anthropic's page: the per-user Claude in Slack app is retired. Pages read 2026-12-13: docs.slack.dev/ai/slack-mcp-server and docs.slack.dev/ai/slack-skills-plugin (as the .md version, exact text); slack.com/help/articles/48855576908307-Guide-to-MCP-in-Slack (through WebFetch, condensed rendering; it has the partner app list but no setup steps, no plan or role information); claude.com/docs/connectors/slack (Anthropic's page, through WebFetch, returned as markdown). Answer to the brief's question: Slack has an official hosted MCP server at https://mcp.slack.com/mcp. It is not open to any assistant: it needs a registered Slack app (Marketplace or internal), no DCR, no SSE. Slack's own docs give end-user steps only for Claude Code and Cursor (through the Slack plugin). For ChatGPT, Claude and other partner apps Slack says to follow the partner's own instructions. No chatgpt block: OpenAI's help page was not read. No vscode block. EDITOR CHECK 1: the Claude builtin connector is marked kind 'community' with maker Anthropic only because rule 6 says anything not made by the app's own company is community; Anthropic's page does not say whether it runs on Slack's MCP server (Slack lists Claude as a partner app). Change the label if the site has a better one for assistant-made connectors. EDITOR CHECK 2: the summary and can list describe Slack's MCP server; Anthropic's page for the Claude connector only describes search. EDITOR CHECK 3: type 'hosted' is used for the Slack server although a reader cannot paste the URL into most assistants. A web search snippet said an older Anthropic announcement offered the Slack connector to Pro and Max; the page read today says Team and Enterprise, and that is what the file says. Only two tool names appear in Slack's docs, so the tools block is short. No community connector was added: the well-known community Slack servers were not researched, since an official one exists."
 }

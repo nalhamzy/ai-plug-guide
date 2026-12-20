@@ -20,7 +20,7 @@
       "stage": "unknown",
       "stageNote": "The docs name no release stage. This is version 2 of the server. Atlassian says that on March 1, 2027 any setup still on version 1 will start to use the version 2 tools.",
       "cost": "The docs name no plan. They say enriched search and context tools called through Atlassian MCP use Rovo credits.",
-      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-20" }
     },
     {
       "id": "jira-mcp-atlassian-community",
@@ -36,7 +36,7 @@
       "docs": "https://github.com/sooperset/mcp-atlassian",
       "stage": "unknown",
       "stageNote": "The README says it is not an official Atlassian product. It supports Jira Cloud and Jira Server/Data Center version 8.14 and later.",
-      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-20" }
     }
   ],
   "can": {
@@ -52,7 +52,7 @@
       "List the Jira spaces, boards and sprints you can see",
       "Create, fill, start, update or close a sprint"
     ],
-    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-13" }
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-20" }
   },
   "tools": {
     "items": [
@@ -72,7 +72,7 @@
       { "name": "manageJiraSprint", "does": "Creates, fills, starts, updates or closes a sprint." },
       { "name": "lookupJiraAccountId", "does": "Looks up a Jira user's account ID by display name or email." }
     ],
-    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-13" }
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-20" }
   },
   "access": {
     "items": [
@@ -83,7 +83,7 @@
       "All five Jira groups work with OAuth 2.1 sign-in and with API token sign-in.",
       "The server shows the assistant a small set of main tools first. The assistant finds and runs the other tools when it needs them."
     ],
-    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-13" }
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/", "read": "2026-12-20" }
   },
   "steps": [
     {
@@ -99,7 +99,7 @@
         { "text": "Or, instead of the steps above, add this to your config file. Atlassian's page does not say which file.", "code": "{\n  \"mcpServers\": {\n    \"atlassian\": {\n      \"url\": \"https://mcp.atlassian.com/v2/mcp\"\n    }\n  }\n}", "lang": "json" },
         { "text": "Sign in when the Atlassian sign-in starts, and select the sites and workspaces you want the assistant to use." }
       ],
-      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-20" }
     },
     {
       "assistant": "claude-code",
@@ -110,7 +110,7 @@
         { "text": "Open a Claude Code session and run `/mcp` to sign in." },
         { "text": "When you sign in, select the sites and workspaces you want the assistant to use." }
       ],
-      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-20" }
     },
     {
       "assistant": "cursor",
@@ -121,7 +121,7 @@
         { "text": "Select Add to Cursor." },
         { "text": "Sign in when the Atlassian sign-in starts, and select the sites and workspaces you want the assistant to use." }
       ],
-      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-20" }
     },
     {
       "assistant": "vscode",
@@ -133,7 +133,7 @@
         { "text": "Select Install." },
         { "text": "Sign in when the Atlassian sign-in starts, and select the sites and workspaces you want the assistant to use." }
       ],
-      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-20" }
     },
     {
       "assistant": "claude",
@@ -145,7 +145,7 @@
         { "text": "Add this to your Claude Desktop MCP configuration. Put in your own Jira address, email and token. The Confluence lines are for Confluence.", "code": "{\n  \"mcpServers\": {\n    \"mcp-atlassian\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-atlassian\"],\n      \"env\": {\n        \"JIRA_URL\": \"https://your-company.atlassian.net\",\n        \"JIRA_USERNAME\": \"your.email@company.com\",\n        \"JIRA_API_TOKEN\": \"your_api_token\",\n        \"CONFLUENCE_URL\": \"https://your-company.atlassian.net/wiki\",\n        \"CONFLUENCE_USERNAME\": \"your.email@company.com\",\n        \"CONFLUENCE_API_TOKEN\": \"your_api_token\"\n      }\n    }\n  }\n}", "lang": "json" },
         { "text": "On Jira Server or Data Center, use `JIRA_PERSONAL_TOKEN` in place of `JIRA_USERNAME` and `JIRA_API_TOKEN`." }
       ],
-      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-20" }
     },
     {
       "assistant": "cursor",
@@ -157,34 +157,73 @@
         { "text": "Add this to your Cursor MCP configuration. Put in your own Jira address, email and token. The Confluence lines are for Confluence.", "code": "{\n  \"mcpServers\": {\n    \"mcp-atlassian\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-atlassian\"],\n      \"env\": {\n        \"JIRA_URL\": \"https://your-company.atlassian.net\",\n        \"JIRA_USERNAME\": \"your.email@company.com\",\n        \"JIRA_API_TOKEN\": \"your_api_token\",\n        \"CONFLUENCE_URL\": \"https://your-company.atlassian.net/wiki\",\n        \"CONFLUENCE_USERNAME\": \"your.email@company.com\",\n        \"CONFLUENCE_API_TOKEN\": \"your_api_token\"\n      }\n    }\n  }\n}", "lang": "json" },
         { "text": "On Jira Server or Data Center, use `JIRA_PERSONAL_TOKEN` in place of `JIRA_USERNAME` and `JIRA_API_TOKEN`." }
       ],
-      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-13" }
+      "source": { "url": "https://github.com/sooperset/mcp-atlassian", "read": "2026-12-20" }
     }
   ],
   "fixes": [
     {
-      "problem": "The assistant gives no answer about Jira.",
-      "fix": "The tools may not be enabled or the session may not be authorized. Run the connection steps again and enable the Jira tools.",
-      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+      "problem": "The Atlassian sign-in page stays blank, says it cannot show permissions, or the connection times out after you accept.",
+      "fix": "First see if Atlassian is having an outage: look at `rovo.status.atlassian.com`. On 21 and 22 October 2026 this exact problem was an Atlassian incident, and users reported that the general page, `status.atlassian.com`, still showed no problem. Once it is over, disconnect Atlassian in your assistant, connect again and sign in.",
+      "source": {
+        "url": "https://github.com/atlassian/atlassian-mcp-server/issues/281",
+        "read": "2026-12-20"
+      }
     },
     {
-      "problem": "You get access denied or other errors.",
-      "fix": "You may not have enough site or product permissions. Confirm in Atlassian Admin that you have access to Jira.",
-      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+      "problem": "The assistant gives no answer about Jira.",
+      "fix": "The tools may not be enabled or the session may not be authorized. Run the connection steps again and enable the Jira tools.",
+      "source": {
+        "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/",
+        "read": "2026-12-20"
+      }
+    },
+    {
+      "problem": "You get access denied, or \"You can't access this site because your organization's policy restricts external access\".",
+      "fix": "For plain access denied, confirm in Atlassian Admin that you have access to Jira. The policy message means the organization that owns the site has blocked outside users from the Atlassian MCP server. Only an admin of that organization can allow it.",
+      "source": {
+        "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/",
+        "read": "2026-12-20"
+      }
     },
     {
       "problem": "Results are empty or only partial.",
-      "fix": "The token may have expired or scopes may be missing. Sign in again and check the scopes you approve during login.",
-      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+      "fix": "The token may have expired or scopes may be missing. An expired token fails without a message. Sign in again and check the scopes you approve during login.",
+      "source": {
+        "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/",
+        "read": "2026-12-20"
+      }
     },
     {
       "problem": "Sign-in loops or you get a redirect error.",
       "fix": "The browser may be blocking pop-ups or the redirect address. Allow `http://localhost:3334` in your browser and firewall settings.",
-      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+      "source": {
+        "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/",
+        "read": "2026-12-20"
+      }
     },
     {
-      "problem": "The assistant cannot reach a Jira site you have access to, or it uses the wrong site.",
-      "fix": "If the site is missing, you did not select it when you connected: disconnect, reconnect and select it. If the same work item key exists on two connected sites, include the site name or paste the work item's URL in your request.",
-      "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/", "read": "2026-12-13" }
+      "problem": "You are signed in, but Cursor shows 0 Atlassian tools.",
+      "fix": "Atlassian's staff say Cursor can keep an old tool list, even after a new sign-in. Clear Cursor's tool cache so it loads the list again. If that does not help, add the server by hand in your MCP config with the address `https://mcp.atlassian.com/v2/mcp`.",
+      "source": {
+        "url": "https://github.com/atlassian/atlassian-mcp-server/issues/281",
+        "read": "2026-12-20"
+      }
+    },
+    {
+      "problem": "Your setup still uses an old address with `/v1/` in it, or Claude lists Atlassian as a \"Custom Web\" connector.",
+      "fix": "That is version 1. On March 1, 2027 Atlassian moves it to the version 2 tools, and some setups will have to sign in again. To move now: in Claude, remove the old connection and install the Atlassian connector again. In other assistants, change the address to `https://mcp.atlassian.com/v2/mcp` and sign in again.",
+      "source": {
+        "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/how-to-upgrade-from-atlassian-mcp-v1-to-atlassian-mcp-v2/",
+        "read": "2026-12-20"
+      }
+    },
+    {
+      "problem": "The assistant cannot reach a site you have access to, uses the wrong site, or lets you pick only one site.",
+      "fix": "If the same work item key exists on two connected sites, include the site name or paste the work item's URL. If a site is missing, you did not select it when you connected: disconnect, reconnect and select it. If you can pick only one, your admin has switched off access to several sites. Sites from another organization need a separate connection.",
+      "source": {
+        "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/troubleshoot-and-verify-your-setup/",
+        "read": "2026-12-20"
+      }
     }
   ],
   "prompts": {
@@ -193,7 +232,7 @@
       "Create five Jira work items from these meeting notes.",
       "Move PROJ-456 to 'In Review' and add a comment that the PR is up."
     ],
-    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-13" }
+    "source": { "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/", "read": "2026-12-20" }
   },
-  "notes": "Pages read 2026-12-13 on support.atlassian.com/atlassian-ai-gateway/docs/: get-started-with-the-atlassian-remote-mcp-server, supported-tools, set-up-clients, troubleshoot-and-verify-your-setup, authentication-and-authorization. The older /atlassian-rovo-mcp-server/ URLs redirect to these. The docs list OpenAI ChatGPT as a supported client but give no ChatGPT steps, so there is no chatgpt block (the 'Codex Desktop' and 'Codex' sections were skipped: not in version 1). The Cursor and VS Code sections also have 'Quick install' buttons whose link targets were not captured. The Claude Desktop config snippet names no file. No rate limits page was read. The v1 endpoint URL and the upgrade page were not read. Stage is 'unknown' because the docs name none. Community connector sooperset/mcp-atlassian: repo not archived, last push 2026-12-13, about 6,200 stars; README gives one config block for 'Claude Desktop, Cursor, or GitHub Copilot'; a vscode block was not written because the README does not name VS Code or its file format. Its fuller docs site (mcp-atlassian.soomiles.com) was not opened. Jira-only facts here; Confluence facts are in confluence.json."
+  "notes": "Re-read 2026-12-20: get-started, supported-tools, troubleshoot and the v1-to-v2 upgrade page on support.atlassian.com, the sooperset README, and issue 281 in atlassian/atlassian-mcp-server (119 comments, closed 2026-10-22 after Atlassian staff confirmed two incidents). Commands, addresses and tool names still match. The fixes list was rebuilt from the troubleshooting table, the upgrade page and the issue. Pages read 2026-12-13 on support.atlassian.com/atlassian-ai-gateway/docs/: get-started-with-the-atlassian-remote-mcp-server, supported-tools, set-up-clients, troubleshoot-and-verify-your-setup, authentication-and-authorization. The older /atlassian-rovo-mcp-server/ URLs redirect to these. The docs list OpenAI ChatGPT as a supported client but give no ChatGPT steps, so there is no chatgpt block (the 'Codex Desktop' and 'Codex' sections were skipped: not in version 1). The Cursor and VS Code sections also have 'Quick install' buttons whose link targets were not captured. The Claude Desktop config snippet names no file. No rate limits page was read. The v1 endpoint URL and the upgrade page were not read. Stage is 'unknown' because the docs name none. Community connector sooperset/mcp-atlassian: repo not archived, last push 2026-12-13, about 6,200 stars; README gives one config block for 'Claude Desktop, Cursor, or GitHub Copilot'; a vscode block was not written because the README does not name VS Code or its file format. Its fuller docs site (mcp-atlassian.soomiles.com) was not opened. Jira-only facts here; Confluence facts are in confluence.json."
 }
