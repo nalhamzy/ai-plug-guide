@@ -60,6 +60,7 @@ if (existsSync(out)) rmSync(out, { recursive: true });
 mkdirSync(out, { recursive: true });
 cpSync(new URL('assets/', root), new URL('assets/', out), { recursive: true });
 cpSync(new URL('assets/favicon.svg', root), new URL('favicon.svg', out));
+cpSync(new URL('assets/favicon.ico', root), new URL('favicon.ico', out)); // Googlebot asks for this path whatever the page says
 setAssetVersion(createHash('sha1').update(readFileSync(new URL('assets/site.js', root))).digest('hex').slice(0, 8));
 if (Buffer.byteLength(CSS) > 15000) throw new Error(`inline CSS is ${Buffer.byteLength(CSS)} bytes; keep it under 15 KB`);
 
